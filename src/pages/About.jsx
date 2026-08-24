@@ -1,10 +1,5 @@
 import PageMeta from '../components/PageMeta'
 import AboutHero from '../components/AboutHero'
-// AboutBackground ("My Story") is intentionally not rendered — kept as a
-// working component (src/components/AboutBackground.jsx) in case it's
-// wanted again later, just not invoked here. Removing it from the page
-// flow is what re-ordered ExperienceTimeline ahead of AboutSkills below,
-// so the page still reads as one arc with no gap where it used to sit.
 import AboutSkills from '../components/AboutSkills'
 import ExperienceTimeline from '../components/ExperienceTimeline'
 import AboutContact from '../components/AboutContact'

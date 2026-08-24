@@ -74,11 +74,12 @@ export const understanding = {
 }
 
 export const structuring = {
-  // Was `process.intro`, trimmed of its wireframing clause — wireframing
-  // is now discussed in `designingExperience` below, so this chapter can
-  // stay focused on the flow/IA decision alone.
-  intro:
-    'With a clear point of reference, the next step was structure: a simple, deliberate flow from homepage to menu to contact.',
+  // `intro` (was `process.intro`) removed — it added only a transitional
+  // "next step" framing clause; its one substantive claim ("a simple,
+  // deliberate flow from homepage to menu to contact") already duplicates
+  // `description` below almost verbatim, which itself sits right next to
+  // the Home → Menu → Contact diagram. Rendering both would have named
+  // the same three-step flow three times in one small section.
   flow: ['Home', 'Menu', 'Contact'],
   // Was `process.steps[0]` ("User flow") — this chapter's only real
   // content, now standing on its own instead of being the first of three

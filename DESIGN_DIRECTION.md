@@ -1,5 +1,7 @@
 # DESIGN DIRECTION
 
+> **Status: historical.** This is an early creative-direction document — the "Paper to Digital" concept, magnifying-glass cursor, and handshake contact animation described below were not carried into the final implementation. `BRAND_GUIDELINES.md` and `DESIGN_SYSTEM.md` describe direction that's still current; `src/index.css` is the source of truth for the actual implemented visual system. Kept as-is for reference, not rewritten to match the current build.
+
 ## Portfolio Concept
 
 ### Name of Concept

@@ -1,5 +1,7 @@
 # PROJECT REQUIREMENTS
 
+> **Status: historical.** This is the original planning brief, written before implementation. Several specifics here were not carried into the final build — most notably the magnifying-glass custom cursor, the contact-form handshake animation, and the "research board" visual direction for the Projects page. Where this document conflicts with the live site, the site is current; `src/index.css`'s `@theme` block and `README.md` describe what's actually implemented. Kept as-is for reference rather than rewritten, since it's a record of the original brief, not a spec of the current build.
+
 ## Portfolio Purpose
 
 This portfolio is a UX/UI Designer portfolio designed to showcase:

@@ -1,3 +1,5 @@
+> **Status: historical.** This document describes an earlier "Nature + Technology" colour concept (sage green, lavender purple, warm brown, soft cream) that was superseded by the "Violet Editorial" palette actually implemented — see `src/index.css`'s `@theme` block for the current colours (indigo ink, raspberry/pink accent, no sage or lavender). Kept as-is for reference, not rewritten to match the current build.
+
 # Colour Philosophy
 
 The colour system represents the connection between humans and technology.
