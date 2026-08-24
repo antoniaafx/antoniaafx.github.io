@@ -11,6 +11,10 @@ import { fadeInUp, staggerContainer } from '../../lib/motion'
 // own metadata row instead of repeating in a separate section further
 // down the page. Renders nothing when omitted, so every existing caller
 // is unaffected.
+// `spacing="caseHero"` (not the generic `"hero"` every other page's hero
+// uses) gives this section's bottom padding the same value as every later
+// case-study chapter's own top/bottom padding — hero → first chapter reads
+// as the same rhythm as chapter → chapter, not a one-off larger gap.
 function CaseHero({ title, description, role, timeline, tools = [], responsibilities, heroImage }) {
   const shouldReduceMotion = useReducedMotion()
   const containerMotion = shouldReduceMotion
@@ -19,7 +23,7 @@ function CaseHero({ title, description, role, timeline, tools = [], responsibili
   const itemMotion = shouldReduceMotion ? {} : { variants: fadeInUp }
 
   return (
-    <Section animate={false} spacing="hero">
+    <Section animate={false} spacing="caseHero">
       <motion.div {...containerMotion}>
         <motion.div {...itemMotion}>
           {/* The homepage's Work section (`id="work"`, see Home.jsx) is the

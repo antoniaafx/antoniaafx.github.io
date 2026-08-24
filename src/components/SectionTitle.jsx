@@ -9,6 +9,13 @@
 // marker; the story's sequence is carried by each section's own distinct
 // treatment and by spacing/typography instead, not a counter.
 //
+// Heading is `text-3xl sm:text-display-sm` (30px → 36px), not a flat
+// `text-display-sm` — measured live on Virtual Coach at 375px, 8 of its 13
+// chapter titles wrapped to two lines at a flat 36px (one to three), each
+// wrap costing an extra 40px of pure heading height on top of an already
+// long page. The smaller mobile size measurably reduces how often that
+// happens without shrinking the desktop/tablet scale at all.
+//
 // `onDark` is new — for the two sections that now sit on the dark `ink`
 // background (Featured Project, About Contact). The site's global base
 // style hard-codes every h1–h4 to `text-ink`, which is correct almost
@@ -32,7 +39,7 @@ function SectionTitle({ eyebrow, title, subtitle, onDark = false, as: Heading = 
           {eyebrow}
         </p>
       )}
-      <Heading className={`${eyebrow ? 'mt-3 ' : ''}text-display-sm ${onDark ? 'text-paper' : ''}`}>{title}</Heading>
+      <Heading className={`${eyebrow ? 'mt-3 ' : ''}text-3xl sm:text-display-sm ${onDark ? 'text-paper' : ''}`}>{title}</Heading>
       {subtitle && <p className={`mt-3 text-lg ${onDark ? 'text-paper/80' : 'text-ink-soft'}`}>{subtitle}</p>}
     </div>
   )

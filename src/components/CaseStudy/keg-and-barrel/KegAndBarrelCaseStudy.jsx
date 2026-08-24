@@ -46,9 +46,17 @@ import { challenge, understanding, structuring, designingExperience, finalWebsit
 //   Structuring(muted) → Designing(default) → Final Website(muted) →
 //   Outcome(default) → Reflection(muted) → ContactCta(ink, fixed sitewide).
 // Structuring now differs from both neighbors, which is what actually
-// signals "new chapter" — the extra margin tried in an earlier pass is
-// gone; the section-to-section gap is back to each Section's own plain
-// py-20/sm:py-28.
+// signals "new chapter" — an extra margin tried in an early pass is gone.
+//
+// Every chapter (Hero through ContactCta) uses `spacing="chapter"` (see
+// Section.jsx) — a 192px (desktop) / 128px (mobile) combined chapter-to-
+// chapter gap, not the sitewide `py-20 sm:py-28` default's 224px/160px.
+// Measured live: at 7 chapters that default rhythm already read as
+// generous; it's Virtual Coach's 13-chapter length where it dominated the
+// page. Both case studies now share the one `chapter` rhythm so this isn't
+// a K&B-specific value — it's the case-study system's own, distinct from
+// Home's larger `default` rhythm (Home is a page of large standalone
+// modules; a case study is one continuous narrative).
 function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }
@@ -120,7 +128,7 @@ function KegAndBarrelCaseStudy() {
           muted `text-ink-soft` body treatment too — the Challenge statement
           no longer gets its own heavier text-lg/font-medium/text-ink
           styling, so none of the three categories outweighs the others. */}
-      <Section background="muted" containerSize="content">
+      <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Project Foundations" />
         <div className="mt-10 max-w-3xl">
           <h3 className="font-sans font-medium tracking-normal text-ink">The Challenge</h3>
@@ -146,7 +154,7 @@ function KegAndBarrelCaseStudy() {
           finally Key Insight — the section's one pull-statement, styled
           as the conclusion of everything above it, set off by a single
           rule rather than another mid-section block. */}
-      <Section containerSize="content">
+      <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Understanding the Experience" subtitle={understanding.intro} />
         <div className="mt-12 max-w-3xl">
           <h3 className="font-sans font-medium tracking-normal text-ink">{understanding.research.heading}</h3>
@@ -197,7 +205,7 @@ function KegAndBarrelCaseStudy() {
           margin needed. The two Section boxes sit directly adjacent, so
           the color change happens right at their shared edge with no
           exposed body-background gap. */}
-      <Section background="muted" containerSize="content">
+      <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Structuring the Website" />
         <div className="mt-10 max-w-3xl">
           <SiteFlowDiagram steps={structuring.flow} />
@@ -229,7 +237,7 @@ function KegAndBarrelCaseStudy() {
           change. Background is `default` (not muted) to differ from
           Structuring right before it — see the top-of-file alternation
           note. */}
-      <Section containerSize="content">
+      <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Designing the Experience" />
         <div className="mt-10 grid gap-12 lg:grid-cols-[0.62fr_0.38fr] lg:items-start">
           <div className="max-w-3xl space-y-6">
@@ -260,7 +268,7 @@ function KegAndBarrelCaseStudy() {
           exact composition these are designed around. Background is
           `muted` (not default) to differ from Designing right before it —
           see the top-of-file alternation note. */}
-      <Section background="muted" containerSize="breakout" container={false}>
+      <Section background="muted" containerSize="breakout" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="Final Website" subtitle={finalWebsite.intro} />
         </Container>
@@ -306,7 +314,7 @@ function KegAndBarrelCaseStudy() {
           it; Reflection right after keeps its existing `muted`, so the
           two still differ from each other too — see the top-of-file
           alternation note. */}
-      <Section containerSize="content">
+      <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Outcome" />
         <div className="mt-10 max-w-3xl">
           <DotList items={outcome.improvements} />

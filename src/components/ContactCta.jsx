@@ -6,9 +6,11 @@ import Button from './Button'
 // Links to /#contact — the homepage's Contact section (AboutContact,
 // id="contact"), the site's one real contact destination now that About
 // is hidden from primary navigation.
+// `spacing="chapter"` — case-study-only component, so it shares the same
+// reduced case-study rhythm as every chapter before it (see Section.jsx).
 function ContactCta({ eyebrow }) {
   return (
-    <Section background="ink">
+    <Section background="ink" spacing="chapter">
       <div className="mx-auto max-w-2xl text-center">
         {eyebrow && <p className="text-caption font-medium uppercase tracking-wide text-paper/80">{eyebrow}</p>}
         <h2 className={`text-display-sm text-paper sm:text-display-md ${eyebrow ? 'mt-3' : ''}`}>

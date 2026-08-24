@@ -50,9 +50,32 @@ import {
 // "wide"` so the diagram gets more room, from the outside, without
 // touching the diagram itself.
 //
-// Chapter numbers (SectionTitle's `eyebrow`) run 01–13, stopping at the
-// redesigned-interface climax — "What I'd test next" and "Reflection" are
-// the closing beat, not more numbered chapters.
+// PHASE 4 — CASE-STUDY SYSTEM UNIFICATION. Numbered chapter eyebrows
+// ("01 — Where It Started" etc.) are removed — Keg & Barrel already made
+// this call for its own chapters, and a strong heading doesn't need a
+// counter in front of it to read as the start of a new chapter; that job
+// now belongs entirely to typography, spacing and the background rhythm
+// below. Tags (Badge) are kept only where they're a real short scannable
+// list (need/achievement/limitation examples) — the "original prototype"
+// disambiguation in Testing the original prototype moved from a Badge pill
+// to a plain caption line instead, since it's read once as a one-line
+// disambiguation, not scanned as a tag.
+//
+// Every chapter (Hero through ContactCta) uses `spacing="chapter"` (see
+// Section.jsx) — 192px (desktop) / 128px (mobile) combined chapter-to-
+// chapter gap, not the sitewide `py-20 sm:py-28` default's 224px/160px.
+// At 13 chapters, the default rhythm's cumulative page length (13 × up to
+// 224px of pure inter-chapter padding, before any content) was the
+// clearest sign the default rhythm — sized for Home's few large standalone
+// modules — wasn't right for a long continuous narrative. Keg & Barrel now
+// uses the same `chapter` rhythm, so this isn't a Virtual-Coach-specific
+// fix — both case studies share one rhythm, distinct from Home's.
+//
+// One `border-t pt-10` sub-topic rule was removed (personas → needs, in
+// Understanding the users) — that transition is a direct continuation of
+// the same two personas, not a real pivot in content type the way
+// research→decisions or Primary→Supporting mechanics are, so a divider
+// there was claiming more of a break than the content actually has.
 //
 // Background rhythm groups sections by narrative beat instead of
 // alternating every single one: Challenge + Understanding the users share
@@ -70,6 +93,27 @@ import {
 // Meet Coach V, Building progression, What I'd test next). The redesigned
 // interface's climax visual is the one deliberate exception (mt-14 sm:16),
 // matching Keg & Barrel's own Final Website climax spacing.
+//
+// PHASE 3 — CONSISTENCY WITH KEG & BARREL. Subsection headings that were
+// previously their own larger, semibold h3s (persona titles, the two
+// "Testing the original prototype" sub-headings) now use the same small
+// `font-sans font-medium tracking-normal text-ink` h3 treatment Keg &
+// Barrel's subsections use — spacing at each was already correct, only the
+// typography was inconsistent. The recurring "content block → next
+// sub-topic, marked by a rule" pattern (`border-t border-line pt-10`) is
+// now a uniform `mt-14` everywhere it appears (Understanding the users,
+// What the research told me, Building progression, Testing the original
+// prototype ×2) — it previously ranged from mt-12 to mt-16/sm:mt-20 for the
+// identical relationship; mt-14 matches Keg & Barrel's own Key Insight
+// precedent. "What the research told me" and "Building progression" no
+// longer split their heading (`content` Container) from their body (`wide`
+// Container) — that mismatch (max-w-6xl vs max-w-[74rem], each centered
+// independently) is the exact bug Keg & Barrel's Designing-the-Experience
+// pass fixed, and it was drifting `decisions.intro` and `motivation.intro`
+// 16px left of their chapter headings above ~1184px. Mapping the
+// experience, Designing how users learn, and The redesigned interface keep
+// their wide/breakout Containers — genuine large-visual cases with no
+// stray paragraph to drift.
 function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }
@@ -87,7 +131,10 @@ function DotList({ items, textColor = 'text-ink-soft' }) {
   )
 }
 
-// Crop windows into the same real screens — see PhoneScreen's own comment
+// Crop windows into the same real screens, rendered at `sm` (not `xs`) —
+// these are meant to show a specific interaction, not just accent a
+// caption the way the Secondary-support screens in Building progression
+// do, so they need enough width to actually read. See PhoneScreen's own comment
 // for how `focus` maps to a position in the source image.
 const LESSON_CROPS = [
   { aspect: '3/4', focus: 10 }, // Learn — "What is Protein?"
@@ -162,21 +209,8 @@ function LearningLoopDiagram({ steps }) {
 }
 
 function VirtualCoachCaseStudy() {
-  const recipesFinding = research.stats.find((stat) => stat.note.includes('Recipes'))
   const masteryDriver = motivation.drivers.find((driver) => driver.label === 'Mastery')
   const otherDrivers = motivation.drivers.filter((driver) => driver.label !== 'Mastery')
-
-  const decisionPairs = decisions.pairs.map((pair) => ({
-    evidenceLabel: pair.top,
-    evidenceText: pair.topText,
-    responseText: pair.bottomText,
-    visual:
-      pair.bottomText === 'Recipes' && recipesFinding ? (
-        <div className="text-center">
-          <PhoneScreen screen={screens.recipes} size="xs" />
-        </div>
-      ) : undefined,
-  }))
 
   const limitationPairs = prototypeLimitations.pairs.map((pair) => ({
     evidenceLabel: 'Designed',
@@ -193,8 +227,8 @@ function VirtualCoachCaseStudy() {
           divider-separated list (dt/dd, matching the hero's own metadata
           pattern) instead of three bordered cards — this is light context,
           not content that needs a container. */}
-      <Section background="muted" containerSize="content">
-        <SectionTitle eyebrow="01 — Where It Started" title="Where it started" />
+      <Section background="muted" containerSize="content" spacing="chapter">
+        <SectionTitle title="Where it started" />
         <div className="mt-10 grid gap-12 lg:grid-cols-[0.6fr_0.4fr] lg:items-start">
           <div className="max-w-2xl space-y-4">
             {context.intro.map((paragraph) => (
@@ -214,89 +248,138 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 02 — The challenge. NARROW. The "How might we" pull-quote is
-          preserved exactly. Objectives drop their bordered-card treatment
-          for a plain three-column list — three one-sentence items don't
-          need a box each. */}
-      <Section containerSize="narrow">
-        <SectionTitle eyebrow="02 — The Challenge" title="The challenge" />
-        <div className="mt-10">
+      {/* 02 — The challenge. `content` container, not `narrow` — `narrow`
+          (max-w-3xl/768px) and `content` (max-w-6xl/1152px) each center
+          independently, so at 1280px `narrow`'s left edge sits roughly
+          190px further right than every other chapter's. Prose stays
+          readable via its own `max-w-3xl` wrapper instead — alignment and
+          measure are two different jobs now, not one container doing both.
+          The "How might we" pull-quote is preserved exactly (wording
+          untouched) — only its typography changed, from a display-font
+          heading-scale treatment (`font-display text-2xl/3xl`, competing
+          with the chapter heading itself) down to the same `text-lg
+          font-medium text-ink` tier Keg & Barrel's Key Insight uses for
+          "the one statement that matters most" — still visually distinct
+          via the accent rule and weight, no longer a second heading.
+          Objectives (Understand/Balance/Identify) are learning objectives
+          — what the experience needed to teach, not challenges in their
+          own right — so a one-line lead-in now states that relationship
+          instead of leaving three unexplained mini-columns under "The
+          challenge." Still plain typography, not cards. */}
+      <Section containerSize="content" spacing="chapter">
+        <SectionTitle title="The challenge" />
+        <div className="mt-10 max-w-3xl">
           <p className="text-ink-soft">{challenge.body}</p>
-          <p className="mt-8 border-l-2 border-accent pl-6 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            {challenge.question}
-          </p>
+          <p className="mt-8 border-l-2 border-accent pl-6 text-lg font-medium leading-snug text-ink">{challenge.question}</p>
         </div>
-        <div className="mt-14 grid gap-8 sm:grid-cols-3">
-          {challenge.objectives.map((objective) => (
-            <div key={objective.label}>
-              <p className="text-caption font-medium uppercase tracking-wide text-accent-dark">{objective.label}</p>
-              <p className="mt-2 text-ink-soft">{objective.body}</p>
-            </div>
-          ))}
+        <div className="mt-8">
+          <p className="max-w-3xl text-ink-soft">To answer that, the experience needed to help users:</p>
+          <div className="mt-4 grid gap-8 sm:grid-cols-3">
+            {challenge.objectives.map((objective) => (
+              <div key={objective.label}>
+                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{objective.label}</p>
+                <p className="mt-2 text-ink-soft">{objective.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
-      {/* 03 — Understanding the users. NARROW — same background-group as
-          the Challenge above (both are "framing the problem"), so no
-          background alternation between them. Personas lose their full
-          bordered-card treatment for a left accent rule — enough to keep
-          the two clearly separate without a box inside a box inside the
-          section container. */}
-      <Section containerSize="narrow">
-        <SectionTitle eyebrow="03 — Understanding the Users" title="Understanding the users" subtitle={users.intro} />
+      {/* 03 — Understanding the users. `content` container, not `narrow`
+          — same alignment fix as The Challenge above (see its comment for
+          the root cause). Personas lose their full bordered-card treatment
+          for a left accent rule — enough to keep the two clearly separate
+          without a box inside a box inside the section container. Shared
+          needs render as a real `<ul>` (reusing `Dot`, the same marker
+          `DotList` uses elsewhere in this file) instead of `Badge` pills —
+          this is research synthesis to read as a list, not a set of tags
+          to scan. Two columns at `sm:` keep seven short items compact
+          without the single-column list running unnecessarily long. */}
+      <Section containerSize="content" spacing="chapter">
+        <SectionTitle title="Understanding the users" subtitle={users.intro} />
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {users.personas.map((persona) => (
             <div key={persona.label} className="border-l-2 border-line pl-5">
               <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{persona.label}</p>
-              <h3 className="mt-2 text-xl">{persona.title}</h3>
+              <h3 className="mt-3 font-sans font-medium tracking-normal text-ink">{persona.title}</h3>
               <div className="mt-4">
                 <DotList items={persona.points} />
               </div>
             </div>
           ))}
         </div>
-        <div className="mt-12 border-t border-line pt-10">
+        {/* No rule here (unlike the other "next sub-topic" transitions in
+            this file) — needs is a direct continuation of the two personas
+            just above it, not a real pivot in content type the way
+            research→decisions or Primary→Supporting are. Plain mt-10
+            (the ordinary content-group spacing) reads as the honest
+            relationship without a divider claiming more of a break than
+            actually exists. */}
+        <div className="mt-10 max-w-3xl">
           <p className="font-medium text-ink">{users.needsIntro}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
             {users.needs.map((need) => (
-              <Badge key={need}>{need}</Badge>
+              <li key={need} className="flex gap-2 text-ink-soft">
+                <Dot />
+                {need}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </Section>
 
-      {/* 04 — What the research told me. WIDE. StatCallout's big-number
-          pattern is already the model "evidence looks like evidence"
-          treatment (Phase 1 kept it); the decisions half now uses
-          EvidenceResponse instead of ArrowPair's bordered cards, and the
-          Recipes screen sits directly in its matching row's response
-          column — not off in a corner — so it reads as proof of that one
-          decision, not a product showcase.
-          `container={false}` + two explicit Containers: the chapter
-          eyebrow/heading/intro anchors to the same `content` width/left-
-          edge as the homepage and every Standard section, while the
-          evidence below keeps the wider `wide` column — otherwise a
-          single ambient Wide Container drags the heading to Wide's own
-          (further-left) edge too. Same pattern at every other Wide/
-          Breakout section below. */}
-      <Section background="muted" containerSize="wide" container={false}>
-        <Container size="content">
-          <SectionTitle eyebrow="04 — What The Research Told Me" title="What the research told me" subtitle={research.intro} />
-        </Container>
-        <Container size="wide">
-          <div className="mt-12 grid gap-10 sm:grid-cols-3">
-            {research.stats.map((stat) => (
-              <StatCallout key={stat.value + stat.label} {...stat} />
+      {/* 04 — What the research told me. StatCallout's big-number pattern
+          is still the model "evidence looks like evidence" treatment
+          (Phase 1 kept it). The decisions half no longer uses
+          EvidenceResponse (still used by Testing the original prototype,
+          just not here) — that component's repeated divide-y rows plus an
+          embedded phone screenshot read as a mechanical INSIGHT → arrow →
+          DESIGN RESPONSE sequence, and this section is meant to be
+          research synthesis, not an interface preview. Removed per direct
+          feedback after reviewing the live page. See the block below for
+          the replacement: a stacked, editorial finding/response pattern
+          with no screenshot and no arrows.
+          `content` Container for the whole section (heading and the
+          evidence below) — this used to split `content` (heading) from
+          `wide` (evidence), the same pattern that caused Keg & Barrel's
+          Designing-the-Experience misalignment: `content` (max-w-6xl/
+          1152px) and `wide` (max-w-[74rem]/1184px) each center
+          independently, so above ~1184px they land at different left
+          edges. The StatCallout grid doesn't depend on the extra 32px
+          `wide` provided either, so one shared Container removes the
+          drift at the source. */}
+      <Section background="muted" containerSize="content" spacing="chapter">
+        <SectionTitle title="What the research told me" subtitle={research.intro} />
+        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+          {research.stats.map((stat) => (
+            <StatCallout key={stat.value + stat.label} {...stat} />
+          ))}
+        </div>
+
+        {/* No screenshot here — the Recipes phone that used to sit in this
+            row moved out entirely (screens belong to the sections that
+            show the resulting interface, not the reasoning that led to
+            it). No repeated INSIGHT → arrow → DESIGN RESPONSE rows either
+            — `decisions.intro` already states the Insight/Design-goal
+            distinction once in prose, so each row only needs its own
+            small type tag, not a restated structural label. The response
+            is set off by the same border-l-2 accent rule the HMW
+            statement above uses, at plain `font-medium text-ink` (no size
+            bump) — distinguishing "the decision" from "the finding" is
+            enough; four repeated large statements would read as loud as
+            the row-and-arrow pattern this replaces. */}
+        <div className="mt-14 max-w-3xl border-t border-line pt-10">
+          <p className="text-ink-soft">{decisions.intro}</p>
+          <div className="mt-8 space-y-8">
+            {decisions.pairs.map((pair) => (
+              <div key={pair.topText}>
+                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{pair.top}</p>
+                <p className="mt-2 text-ink-soft">{pair.topText}</p>
+                <p className="mt-3 border-l-2 border-accent pl-4 font-medium text-ink">{pair.bottomText}</p>
+              </div>
             ))}
           </div>
-
-          <div className="mt-16 border-t border-line pt-10 sm:mt-20">
-            <p className="max-w-2xl text-ink-soft">{decisions.intro}</p>
-            <div className="mt-8">
-              <EvidenceResponse pairs={decisionPairs} />
-            </div>
-          </div>
-        </Container>
+        </div>
       </Section>
 
       {/* 05 — Mapping the experience. WIDE — the one change to this
@@ -304,9 +387,9 @@ function VirtualCoachCaseStudy() {
           Section wrapping it, are otherwise untouched: same component,
           same desktop/tablet/mobile logic. The onboarding sequence stays
           compressed to one supporting line, as Phase 1 left it. */}
-      <Section background="muted" containerSize="wide" container={false}>
+      <Section background="muted" containerSize="wide" container={false} spacing="chapter">
         <Container size="content">
-          <SectionTitle eyebrow="05 — Mapping The Experience" title="Mapping the experience" subtitle={flow.intro} />
+          <SectionTitle title="Mapping the experience" subtitle={flow.intro} />
           <p className="mt-6 max-w-2xl text-sm text-ink-muted">{flow.steps.map((step) => step.label).join(' → ')}</p>
         </Container>
         <Container size="wide">
@@ -321,9 +404,9 @@ function VirtualCoachCaseStudy() {
           instead of a linear Timeline, which implied a one-way sequence
           it isn't. Same background group as Building progression below
           (both are "how the system works"). */}
-      <Section containerSize="wide" container={false}>
+      <Section containerSize="wide" container={false} spacing="chapter">
         <Container size="content">
-          <SectionTitle eyebrow="06 — Designing How Users Learn" title="Designing how users learn" subtitle={learningSystem.intro} />
+          <SectionTitle title="Designing how users learn" subtitle={learningSystem.intro} />
         </Container>
         <Container size="wide">
           <div className="mt-12">
@@ -332,102 +415,106 @@ function VirtualCoachCaseStudy() {
         </Container>
       </Section>
 
-      {/* 07 — Building progression. WIDE. Hierarchy is now explicit in
-          scale, not just section order: Levels (Primary) gets the largest
-          screen and the most space; the four motivation mechanics
-          (Supporting) compress into one compact row, Streak included
-          inline rather than as its own centred block; Achievements
-          (Detail) is badges only, folded into Mastery; Habit Tracker and
-          Friends/Leaderboard (Secondary support) close the section as the
-          smallest, quietest items on the page — `xs`-sized screens, not
-          `sm`. This is the section Phase 1 measured at ~3,167px on
-          desktop; the goal here is the same information taking
-          meaningfully less height and reading faster, not less
-          information. */}
-      <Section containerSize="wide" container={false}>
-        <Container size="content">
-          <SectionTitle eyebrow="07 — Building Progression" title="Building progression" subtitle={learningSystem.levelsIntro} />
-        </Container>
-        <Container size="wide">
-          {/* Primary */}
-          <div className="mt-12 grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:items-center">
-            <PhoneScreen screen={screens.levels} size="lg" className="mx-auto" />
-            <div>
-              <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {learningSystem.levelsList.map((level, index) => (
-                  <li key={level} className="rounded-control border border-line px-3 py-2 text-sm text-ink-soft">
-                    <span className="mr-1.5 text-ink-muted">{index + 1}.</span>
-                    {level}
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-6">
-                <DotList items={learningSystem.levelsCallouts} />
-              </div>
+      {/* 07 — Building progression. Hierarchy is explicit in scale, not
+          just section order: Levels (Primary) gets the largest screen and
+          the most space; the four motivation mechanics (Supporting)
+          compress into one compact row, Streak included inline rather than
+          as its own centred block; Achievements (Detail) is badges only,
+          folded into Mastery; Habit Tracker and Friends/Leaderboard
+          (Secondary support) close the section as the smallest, quietest
+          items on the page — `xs`-sized screens, not `sm`. This is the
+          section Phase 1 measured at ~3,167px on desktop; the goal here is
+          the same information taking meaningfully less height and reading
+          faster, not less information.
+          Single `content` Container for the whole section — same fix as
+          "What the research told me" above: this used to split `content`
+          (heading) from `wide` (body), which drifted the Supporting
+          block's `motivation.intro` paragraph 16px left of the heading
+          above ~1184px. The Primary phone is a fixed-width frame (`lg` =
+          w-56/w-64, not stretched to fill its column), so it doesn't
+          depend on the extra 32px `wide` provided either — one shared
+          Container removes the drift without affecting how any of this
+          content actually renders. */}
+      <Section containerSize="content" spacing="chapter">
+        <SectionTitle title="Building progression" subtitle={learningSystem.levelsIntro} />
+        {/* Primary */}
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:items-center">
+          <PhoneScreen screen={screens.levels} size="lg" className="mx-auto" />
+          <div>
+            <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {learningSystem.levelsList.map((level, index) => (
+                <li key={level} className="rounded-control border border-line px-3 py-2 text-sm text-ink-soft">
+                  <span className="mr-1.5 text-ink-muted">{index + 1}.</span>
+                  {level}
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6">
+              <DotList items={learningSystem.levelsCallouts} />
             </div>
           </div>
+        </div>
 
-          {/* Supporting — compact mechanism row */}
-          <div className="mt-14 border-t border-line pt-10">
-            <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Motivation mechanics</p>
-            <p className="mt-2 max-w-2xl text-ink-soft">{motivation.intro}</p>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex min-w-0 items-start gap-3">
-                <PhoneScreen screen={screens.streak} size="xs" className="shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Consistency</p>
-                  <p className="mt-1 font-medium text-ink">Daily streak</p>
-                  <p className="mt-1 text-ink-soft">Encourages users to return.</p>
+        {/* Supporting — compact mechanism row */}
+        <div className="mt-14 border-t border-line pt-10">
+          <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Motivation mechanics</p>
+          <p className="mt-2 max-w-2xl text-ink-soft">{motivation.intro}</p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex min-w-0 items-start gap-3">
+              <PhoneScreen screen={screens.streak} size="xs" className="shrink-0" />
+              <div className="min-w-0">
+                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Consistency</p>
+                <p className="mt-1 font-medium text-ink">Daily streak</p>
+                <p className="mt-1 text-ink-soft">Encourages users to return.</p>
+              </div>
+            </div>
+            {otherDrivers
+              .filter((driver) => driver.label !== 'Consistency')
+              .map((driver) => (
+                <div key={driver.label}>
+                  <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{driver.label}</p>
+                  <p className="mt-1 font-medium text-ink">{driver.title}</p>
+                  <p className="mt-1 text-ink-soft">{driver.body}</p>
+                </div>
+              ))}
+            {masteryDriver && (
+              <div>
+                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{masteryDriver.label}</p>
+                <p className="mt-1 font-medium text-ink">{masteryDriver.title}</p>
+                <p className="mt-1 text-ink-soft">{masteryDriver.body}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {motivation.achievementsExamples.slice(0, 4).map((achievement) => (
+                    <Badge key={achievement}>{achievement}</Badge>
+                  ))}
                 </div>
               </div>
-              {otherDrivers
-                .filter((driver) => driver.label !== 'Consistency')
-                .map((driver) => (
-                  <div key={driver.label}>
-                    <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{driver.label}</p>
-                    <p className="mt-1 font-medium text-ink">{driver.title}</p>
-                    <p className="mt-1 text-ink-soft">{driver.body}</p>
-                  </div>
-                ))}
-              {masteryDriver && (
-                <div>
-                  <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{masteryDriver.label}</p>
-                  <p className="mt-1 font-medium text-ink">{masteryDriver.title}</p>
-                  <p className="mt-1 text-ink-soft">{masteryDriver.body}</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {motivation.achievementsExamples.slice(0, 4).map((achievement) => (
-                      <Badge key={achievement}>{achievement}</Badge>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-            <p className="mt-6 max-w-md text-sm text-ink-soft">
-              <strong className="font-medium text-ink">{motivation.social.title}</strong> — {motivation.social.body}
-            </p>
+            )}
           </div>
+          <p className="mt-6 max-w-md text-sm text-ink-soft">
+            <strong className="font-medium text-ink">{motivation.social.title}</strong> — {motivation.social.body}
+          </p>
+        </div>
 
-          {/* Secondary support — smallest, quietest tier */}
-          <div className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
-            <div className="flex min-w-0 gap-3">
-              <PhoneScreen screen={screens.habits} size="xs" className="shrink-0" />
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-ink">{beyondLesson.items[1].label}</p>
-                <p className="mt-0.5 text-sm text-ink-soft">{beyondLesson.items[1].body}</p>
-              </div>
-            </div>
-            <div className="flex min-w-0 gap-3">
-              <div className="flex shrink-0 -space-x-4">
-                <PhoneScreen screen={screens.friends} size="xs" />
-                <PhoneScreen screen={screens.leaderboard} size="xs" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-ink">Friends + Leaderboard</p>
-                <p className="mt-0.5 text-sm text-ink-soft">{social.intro}</p>
-              </div>
+        {/* Secondary support — smallest, quietest tier */}
+        <div className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
+          <div className="flex min-w-0 gap-3">
+            <PhoneScreen screen={screens.habits} size="xs" className="shrink-0" />
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-ink">{beyondLesson.items[1].label}</p>
+              <p className="mt-0.5 text-sm text-ink-soft">{beyondLesson.items[1].body}</p>
             </div>
           </div>
-        </Container>
+          <div className="flex min-w-0 gap-3">
+            <div className="flex shrink-0 -space-x-4">
+              <PhoneScreen screen={screens.friends} size="xs" />
+              <PhoneScreen screen={screens.leaderboard} size="xs" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-ink">Friends + Leaderboard</p>
+              <p className="mt-0.5 text-sm text-ink-soft">{social.intro}</p>
+            </div>
+          </div>
+        </div>
       </Section>
 
       {/* 08 — From lesson to challenge. STANDARD. The three detail crops
@@ -436,8 +523,8 @@ function VirtualCoachCaseStudy() {
           weight to the full screen — and read as a stacked list on
           mobile (image left, caption right) rather than the fixed
           3-column grid the Phase 1 fix already moved away from. */}
-      <Section background="muted" containerSize="content">
-        <SectionTitle eyebrow="08 — From Lesson To Challenge" title="From lesson to challenge" subtitle={lesson.intro} />
+      <Section background="muted" containerSize="content" spacing="chapter">
+        <SectionTitle title="From lesson to challenge" subtitle={lesson.intro} />
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.5fr_0.5fr] lg:items-start">
           <Timeline items={lesson.steps} />
           <div>
@@ -447,7 +534,7 @@ function VirtualCoachCaseStudy() {
                 <div key={detail.caption} className="flex items-center gap-3 sm:flex-col sm:text-center">
                   <PhoneScreen
                     screen={{ ...screens.level2, alt: '' }}
-                    size="xs"
+                    size="sm"
                     crop={LESSON_CROPS[index]}
                     className="mx-auto shrink-0"
                   />
@@ -465,12 +552,12 @@ function VirtualCoachCaseStudy() {
       {/* 09 — Meet Coach V. STANDARD. Unchanged from Phase 1's structure —
           already a deliberate, restrained pair (Welcome + Introduction),
           UI-focused, no decorative additions. */}
-      <Section background="muted" containerSize="content">
-        <SectionTitle eyebrow="09 — Meet Coach V" title="Meet Coach V" subtitle={coachV.subtitle} />
+      <Section background="muted" containerSize="content" spacing="chapter">
+        <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
         <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
             <p className="text-ink-soft">{coachV.intro}</p>
-            <div className="mt-5">
+            <div className="mt-6">
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
                 {coachV.roles.map((role) => (
                   <li key={role} className="flex gap-2 text-ink-soft">
@@ -499,11 +586,15 @@ function VirtualCoachCaseStudy() {
           before any finding. The platform-limitations half now uses
           EvidenceResponse instead of ArrowPair's cards, matching the
           research section's evidence treatment. */}
-      <Section containerSize="content">
-        <SectionTitle eyebrow="10 — Testing The Original Prototype" title="Testing the original prototype" />
-        <div className="mt-6">
-          <Badge>{testing.badge}</Badge>
-        </div>
+      <Section containerSize="content" spacing="chapter">
+        <SectionTitle title="Testing the original prototype" />
+        {/* Plain caption, not a Badge — this is a one-line disambiguation
+            for the whole section (everything below is about the original
+            prototype, not the redesign), read once and then held in mind,
+            not a short scannable tag the way `needs`/achievement examples
+            are. Matches the same caption treatment used for every other
+            label on this page. */}
+        <p className="mt-6 text-caption font-medium uppercase tracking-wide text-ink-muted">{testing.badge}</p>
         <p className="mt-6 max-w-2xl text-ink-soft">{testing.intro}</p>
         <div className="mt-10 grid gap-10 sm:grid-cols-3">
           {testing.stats.map((stat) => (
@@ -512,15 +603,15 @@ function VirtualCoachCaseStudy() {
         </div>
         <p className="mt-6 text-sm text-ink-muted">{testing.note}</p>
 
-        <div className="mt-16 max-w-2xl border-t border-line pt-10 sm:mt-20">
-          <h3 className="text-xl sm:text-2xl">{testing.limitationsHeading}</h3>
+        <div className="mt-14 max-w-2xl border-t border-line pt-10">
+          <h3 className="font-sans font-medium tracking-normal text-ink">{testing.limitationsHeading}</h3>
           <div className="mt-4">
             <DotList items={testing.limitations} />
           </div>
         </div>
 
         <div className="mt-14 border-t border-line pt-10">
-          <h3 className="text-xl sm:text-2xl">Where the platform fell short</h3>
+          <h3 className="font-sans font-medium tracking-normal text-ink">Where the platform fell short</h3>
           <p className="mt-3 max-w-2xl text-ink-soft">{prototypeLimitations.intro}</p>
           <div className="mt-8">
             <EvidenceResponse pairs={limitationPairs} />
@@ -544,8 +635,8 @@ function VirtualCoachCaseStudy() {
           above is the original project, everything below is the response
           to it. Then/Now styling is UNCHANGED — same accent-tinted "Now"
           card, same content, per the brief. */}
-      <Section background="muted" containerSize="content">
-        <SectionTitle eyebrow="11 — Original → Redesign" title="Revisiting Virtual Coach" />
+      <Section background="muted" containerSize="content" spacing="chapter">
+        <SectionTitle title="Revisiting Virtual Coach" />
         <div className="mt-10 max-w-2xl space-y-4">
           {revisit.body.map((paragraph) => (
             <p key={paragraph} className="text-ink-soft">
@@ -585,9 +676,9 @@ function VirtualCoachCaseStudy() {
           shared component forcing it), and simply stack below it on
           mobile. Still exactly the curated set Phase 1 established — no
           screens added to fill the wider space. */}
-      <Section background="muted" containerSize="breakout" container={false}>
+      <Section background="muted" containerSize="breakout" container={false} spacing="chapter">
         <Container size="content">
-          <SectionTitle eyebrow="12 — The Redesigned Interface" title="The redesigned interface" subtitle={showcase.intro} />
+          <SectionTitle title="The redesigned interface" subtitle={showcase.intro} />
         </Container>
         <Container size="breakout">
           <div className="relative mt-14 flex flex-col items-center sm:mt-16 sm:pb-10">
@@ -608,7 +699,7 @@ function VirtualCoachCaseStudy() {
           list (top rule + number per item) instead of a card grid — still
           the same 4 themes Phase 1 curated. No chapter number of its own:
           from here on, this and Reflection are the closing beat. */}
-      <Section containerSize="narrow">
+      <Section containerSize="narrow" spacing="chapter">
         <SectionTitle title="What I'd test next" subtitle={nextSteps.intro} />
         <div className="mt-12 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {nextSteps.items.map((question, index) => (

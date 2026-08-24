@@ -25,7 +25,7 @@ function ContactCard({ label, value, href, onDark = false }) {
       className={`block cursor-pointer rounded-panel border p-4 transition-colors duration-150 sm:p-5 ${surface}`}
     >
       <p className={`text-caption font-medium uppercase tracking-wide ${labelColor}`}>{label}</p>
-      <p className={`mt-1.5 break-words font-medium ${valueColor}`}>
+      <p className={`mt-1 break-words font-medium ${valueColor}`}>
         {value}
         {isExternal && <span className="sr-only"> (opens in new tab)</span>}
       </p>

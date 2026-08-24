@@ -225,7 +225,7 @@ function Navbar() {
             className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-paper sm:hidden"
           >
             <Container>
-              <ul className="flex flex-col pb-3 pt-4">
+              <ul className="flex flex-col pb-4 pt-4">
                 {NAV_LINKS.map((link, index) => {
                   const isActive = isHome && activeSection === link.id
                   return (

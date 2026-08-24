@@ -14,8 +14,14 @@ import ImagePlaceholder from '../../ImagePlaceholder'
 // Friends/Leaderboard — paired inline with a caption rather than standing
 // as their own block) and `xl` (the one breakout-climax anchor, "The
 // redesigned interface"). `sm`/`md`/`lg` are unchanged from Phase 1.
+// Phase 4 widens `xs` from w-20/w-24 (80px/96px) to w-24/w-28 (96px/112px)
+// — measured live at the smaller value, a real 390px-wide screenshot
+// rendered as small as 79px, below where its layout and color read
+// clearly even as a quiet accent. Every `xs` use is still always paired
+// with real explanatory text carrying the actual claim — this widens the
+// image enough to support that text, not to replace it.
 const SIZES = {
-  xs: 'w-20 sm:w-24',
+  xs: 'w-24 sm:w-28',
   sm: 'w-32 sm:w-36',
   md: 'w-44 sm:w-52',
   lg: 'w-56 sm:w-64',
