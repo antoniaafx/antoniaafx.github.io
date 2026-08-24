@@ -9,9 +9,7 @@ import { Link } from 'react-router-dom'
 // below), not as a fixed per-card identity.
 //
 // Reduced to exactly what was asked for — image, title, one line, "Open
-// Project →" — nothing else. The project number, category tab, and every
-// other field this card used to carry now live only on the case study
-// page itself.
+// Project →" — nothing else. No project number or category tab.
 function ProjectCard({ id, title, description, problemStatement, heroImage }) {
   const summary = problemStatement || description
 

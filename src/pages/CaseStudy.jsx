@@ -8,12 +8,10 @@ import projects from '../data/projects'
 
 // Every published case study gets its own dedicated component reading its
 // own data file (src/data/kegAndBarrel.js, src/data/virtualCoach.js) —
-// neither project's story fit a single generic overview/research/process/
-// uiDesign/results/reflection template (that renderer, and the six
-// section components behind it, were retired in the Phase 1 structural
-// refactor once Keg & Barrel moved off it too). Adding a project's full
-// case study means adding it here, not filling in more fields on the
-// projects.js entry.
+// neither project's story fits a single generic overview/research/process/
+// uiDesign/results/reflection template, so there's no shared case-study
+// renderer to reuse. Adding a project's full case study means adding it
+// here, not filling in more fields on the projects.js entry.
 const CASE_STUDIES = {
   'keg-and-barrel': KegAndBarrelCaseStudy,
   'virtual-coach': VirtualCoachCaseStudy,

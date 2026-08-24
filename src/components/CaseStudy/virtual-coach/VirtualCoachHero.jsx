@@ -15,13 +15,9 @@ import { hero } from '../../../data/virtualCoach'
 // composition had to.
 // `spacing="caseHero"` — see CaseHero's own comment; gives this hero's
 // bottom padding the same value as this case study's later chapter→chapter
-// transitions. `hero.positioning` ("Academic Group Project → Independent
-// Redesign") is deliberately not rendered here — removed per direct
-// feedback after reviewing the live page, not converted to a caption/
-// badge/metadata item. The attribution it carried (this began as a
-// four-person academic project) is still stated in prose in "Where it
-// started" right below, so nothing it communicated is lost, only this
-// one extra line at the very top. Back link → h1 is `mt-6`, the same gap
+// transitions. No "Academic Group Project → Independent Redesign"
+// positioning line here — that attribution is stated in prose in "Where it
+// started" right below instead. Back link → h1 is `mt-6`, the same gap
 // the back link itself already had above the section's own content start
 // — a plain "related-content" step now that there's no label between them
 // to anchor a tighter `mt-3`.

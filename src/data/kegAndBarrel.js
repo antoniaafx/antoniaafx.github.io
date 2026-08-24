@@ -1,4 +1,4 @@
-// Full case-study content for Keg & Barrel — Phase 1 structural refactor.
+// Full case-study content for Keg & Barrel.
 // Card/hero-level fields (title, role, timeline, tools, responsibilities,
 // heroImage) stay in projects.js; everything below is the deep case-study
 // content, restructured from the old six-section overview/research/

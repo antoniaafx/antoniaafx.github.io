@@ -21,21 +21,6 @@
 // figure below is copied from that source data, not invented. Findings
 // from section `testing` describe the *original prototype* specifically
 // and must stay labelled as such — never attribute them to the redesign.
-//
-// PHASE 1 STRUCTURAL REFACTOR — most exports below keep their original
-// shape and wording (moving *where* content renders, not rewriting it).
-// The exceptions, each noted at the field itself, are:
-//   `context.facts`   — 6 → 3, dropping facts already stated in `hero`
-//   `coachV.states`    — 3 → 2, Streak removed (now shown once, in
-//                         Building Progression; Coach V's celebratory role
-//                         is already covered in `coachV.roles` as text)
-//   `showcase`         — reshaped from a 3-tier, 15-screen gallery into a
-//                         single curated anchor + a small supporting group,
-//                         per the approved screen-usage rules (see the
-//                         Phase 1 report for the full before/after map)
-//   `nextSteps.items`  — 7 → 4, folding the dropped items' substance into
-//                         the closest remaining theme rather than deleting
-//                         them outright
 
 import vcHome from '../assets/images/projects/virtual-coach/home.png'
 import vcLevels from '../assets/images/projects/virtual-coach/levels.png'
@@ -60,25 +45,24 @@ import vcCard from '../assets/images/projects/virtual-coach/virtual-coach-card.p
 // file's real pixel dimensions (not arbitrary) — passed through to the
 // rendered <img> so the browser can reserve the correct box before the
 // image loads, preventing layout shift on a page with this many screens.
-// Unchanged in Phase 1 — the registry itself doesn't need to change, only
-// which sections reference which entries (see the Phase 1 report's screen
-// usage map for the full before/after).
 //
 // `level-1.png` is intentionally not wired in here: it's labelled "Level
 // 1: The Basics" but its task copy is an unedited copy of Level 2's
 // Protein content (down to the same "prtotein" typo) — using it would
 // visibly expose that mismatch. Level 2 already covers the "from lesson
-// to challenge" story on its own, per the brief. See the implementation
-// report for the full source-UI issue list.
+// to challenge" story on its own.
 //
-// Login and Splash are no longer referenced by any section as of Phase 1
-// (see `screen usage rules`) — a normal login form and a splash screen
-// don't carry design-thinking weight on their own, and neither performs a
-// specific narrative role elsewhere in this case study. Left in this
-// registry rather than deleted: the underlying image assets are still
-// real project artifacts, and removing the export entries here doesn't
-// delete the files or reduce the app's asset footprint, so there's no
-// benefit to removing them versus simply not referencing them.
+// Login, Splash, Achievements, Recipes and Friends are registered here but
+// not currently referenced by any section (Achievements is represented as
+// text badges in Building Progression instead of a screenshot; Recipes and
+// Friends were each cut from a section that used to show them, to fix a
+// sizing/occlusion problem — see the git history on
+// VirtualCoachCaseStudy.jsx for both). Left in this registry rather than
+// deleted: every one of these is a real screen from the redesign, genuine
+// portfolio evidence even when not currently narrated on the page, and
+// removing the export entries here wouldn't delete the underlying files
+// anyway — only make them harder to wire back in if a future pass finds a
+// real use for one.
 // ---------------------------------------------------------------------
 export const screens = {
   home: {
@@ -180,7 +164,6 @@ export const screens = {
 export const hero = {
   title: 'Virtual Coach',
   subtitle: 'Turning nutrition education into an interactive learning journey.',
-  positioning: 'Academic Group Project → Independent Redesign',
   role: 'Project Lead & Lead UX/UI Designer',
   focus: 'UX/UI Design · UX Research · Gamification',
   tools: 'Figma · FigJam · Genially · Google Forms',
@@ -484,30 +467,26 @@ export const revisit = {
   },
 }
 
-// Reshaped for Phase 1 — was a 3-tier, 15-screen gallery ("Hero screens" /
-// "Important UX screens" / "Supporting ecosystem"). Per the approved
-// screen-usage rules, Home, Levels, Achievements, Level 2, Streak,
-// Recipes, Habits, Friends, Leaderboard, Welcome and Introduction have all
-// already appeared meaningfully earlier in the page by the time a reader
-// reaches this section — repeating them here again was the old showcase's
-// core problem, not a strength. Login and Splash never carried real
-// design-thinking weight. What's actually left to curate into a "here's
-// the redesigned product, together" moment is: one full anchor view of
-// Home (the only screen that legitimately earns a second, larger
-// appearance — hero teaser vs. full reveal are genuinely different jobs),
-// plus Profile and Edit Profile as a small, low-priority supporting group
-// (they show the app is a complete product without pretending they carry
-// the same design-thinking weight as the learning/progression screens).
-// This is deliberately a smaller set than the blueprint's own "3–5
-// supporting screens" estimate — per the blueprint's own explicit
-// allowance, the right curated set here is smaller, because the
-// deduplication work elsewhere already did its job.
+// Home, Levels, Level 2, Streak, Habits, Leaderboard, Welcome and
+// Introduction all already appear meaningfully earlier in the page by the
+// time a reader reaches this closing showcase — repeating them here would
+// be redundant, not reinforcing. What's actually left to curate into a
+// "here's the redesigned product, together" moment is: one full anchor
+// view of Home (the only screen that earns a second, larger appearance —
+// hero teaser vs. full reveal are genuinely different jobs), plus Profile
+// and Edit Profile as a small, low-priority supporting pair (they show the
+// app is a complete product without pretending they carry the same
+// design-thinking weight as the learning/progression screens). `anchor`
+// and each `supporting` entry only carry `key`/`label` — VirtualCoachCase
+// Study.jsx sets each screen's actual render size directly, since this is
+// the one section where every size is a deliberate, section-specific
+// choice, not a per-screen default worth naming here.
 export const showcase = {
   intro: 'A closer look at the independent redesign across the product.',
-  anchor: { key: 'home', size: 'lg' },
+  anchor: 'home',
   supporting: [
-    { key: 'profile', size: 'sm', label: 'Profile' },
-    { key: 'editProfile', size: 'sm', label: 'Edit profile' },
+    { key: 'profile', label: 'Profile' },
+    { key: 'editProfile', label: 'Edit profile' },
   ],
 }
 

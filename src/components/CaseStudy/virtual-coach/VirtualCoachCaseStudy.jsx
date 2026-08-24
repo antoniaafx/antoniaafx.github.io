@@ -31,88 +31,50 @@ import {
   screens,
 } from '../../../data/virtualCoach'
 
-// PHASE 2 — VISUAL HIERARCHY & EDITORIAL SYSTEM. Phase 1 fixed the story
-// order and removed repetition (see the Phase 1 report); this pass is
-// about how the reader experiences that story — width rhythm, a real
-// evidence → response pattern, two new diagrams, and a genuinely curated
-// composition for the two densest sections (Building Progression, the
-// redesigned-interface showcase). Section order, content, and screen
-// usage are UNCHANGED from Phase 1:
-//   Hero → Where it started → The challenge → Understanding the users →
-//   What the research told me → Mapping the experience → Designing how
-//   users learn → Building progression → From lesson to challenge → Meet
-//   Coach V → Testing the original prototype → Original → Redesign → The
-//   redesigned interface → What I'd test next → Reflection / Contact
-//
-// VirtualCoachUserFlow is untouched — same import, same component, same
-// internal logic. Only its surrounding Section now uses `containerSize=
-// "wide"` so the diagram gets more room, from the outside, without
-// touching the diagram itself.
-//
-// PHASE 4 — CASE-STUDY SYSTEM UNIFICATION. Numbered chapter eyebrows
-// ("01 — Where It Started" etc.) are removed — Keg & Barrel already made
-// this call for its own chapters, and a strong heading doesn't need a
-// counter in front of it to read as the start of a new chapter; that job
-// now belongs entirely to typography, spacing and the background rhythm
-// below. Tags (Badge) are kept only where they're a real short scannable
-// list (need/achievement/limitation examples) — the "original prototype"
-// disambiguation in Testing the original prototype moved from a Badge pill
-// to a plain caption line instead, since it's read once as a one-line
-// disambiguation, not scanned as a tag.
+// Section order (Hero → Where it started → The challenge → Understanding
+// the users → What the research told me → Mapping the experience →
+// Designing how users learn → Building progression → From lesson to
+// challenge → Meet Coach V → Testing the original prototype → Revisiting
+// Virtual Coach → The redesigned interface → What I'd test next →
+// Reflection / Contact) follows the chronology documented at the top of
+// virtualCoach.js: everything through "Testing the original prototype" is
+// the original academic project, "Revisiting Virtual Coach" is the pivot,
+// everything after is the independent redesign. No numbered chapter
+// eyebrows ("01 — Where It Started" etc.) — a strong heading doesn't need
+// a counter to read as a new chapter; that job belongs to typography,
+// spacing and the background rhythm below, matching Keg & Barrel's own
+// chapters.
 //
 // Every chapter (Hero through ContactCta) uses `spacing="chapter"` (see
 // Section.jsx) — 192px (desktop) / 128px (mobile) combined chapter-to-
-// chapter gap, not the sitewide `py-20 sm:py-28` default's 224px/160px.
-// At 13 chapters, the default rhythm's cumulative page length (13 × up to
-// 224px of pure inter-chapter padding, before any content) was the
-// clearest sign the default rhythm — sized for Home's few large standalone
-// modules — wasn't right for a long continuous narrative. Keg & Barrel now
-// uses the same `chapter` rhythm, so this isn't a Virtual-Coach-specific
-// fix — both case studies share one rhythm, distinct from Home's.
+// chapter gap, not the sitewide `py-20 sm:py-28` default's 224px/160px;
+// Keg & Barrel shares this same rhythm, not a Virtual-Coach-specific
+// value. Background alternates by narrative beat, not every single
+// section: Challenge + Understanding the users share a background (both
+// "framing the problem"), Research + Mapping share one (both "what we
+// found/mapped"), the Learning loop + Building progression share one
+// (both "how the system works"), What I'd test next + Reflection share
+// the closing background. Chapter heading → first content block: no
+// subtitle → mt-10 (Where it started, The challenge, Revisiting Virtual
+// Coach); subtitle present → mt-12 everywhere else, since the reader has
+// already read one paragraph before the next content block. The
+// redesigned interface's climax visual is the one deliberate exception
+// (mt-14 sm:16), matching Keg & Barrel's own Final Website climax
+// spacing.
 //
-// One `border-t pt-10` sub-topic rule was removed (personas → needs, in
-// Understanding the users) — that transition is a direct continuation of
-// the same two personas, not a real pivot in content type the way
-// research→decisions or Primary→Supporting mechanics are, so a divider
-// there was claiming more of a break than the content actually has.
-//
-// Background rhythm groups sections by narrative beat instead of
-// alternating every single one: Challenge + Understanding the users share
-// a background (both are "framing the problem"), Research + Mapping share
-// one (both are "what we found/mapped"), the Learning loop + Building
-// progression share one (both are "how the system works"), and What I'd
-// test next + Reflection share the closing background.
-//
-// Chapter heading → first content block follows the sitewide two-tier
-// rhythm (same convention Keg & Barrel's chapters use): no subtitle → mt-10
-// (Where it started, The challenge, Revisiting Virtual Coach); subtitle
-// present → mt-12, since the reader has already read one paragraph before
-// reaching the next content block (Understanding the users, What the
-// research told me, Designing how users learn, From lesson to challenge,
-// Meet Coach V, Building progression, What I'd test next). The redesigned
-// interface's climax visual is the one deliberate exception (mt-14 sm:16),
-// matching Keg & Barrel's own Final Website climax spacing.
-//
-// PHASE 3 — CONSISTENCY WITH KEG & BARREL. Subsection headings that were
-// previously their own larger, semibold h3s (persona titles, the two
-// "Testing the original prototype" sub-headings) now use the same small
-// `font-sans font-medium tracking-normal text-ink` h3 treatment Keg &
-// Barrel's subsections use — spacing at each was already correct, only the
-// typography was inconsistent. The recurring "content block → next
-// sub-topic, marked by a rule" pattern (`border-t border-line pt-10`) is
-// now a uniform `mt-14` everywhere it appears (Understanding the users,
-// What the research told me, Building progression, Testing the original
-// prototype ×2) — it previously ranged from mt-12 to mt-16/sm:mt-20 for the
-// identical relationship; mt-14 matches Keg & Barrel's own Key Insight
-// precedent. "What the research told me" and "Building progression" no
-// longer split their heading (`content` Container) from their body (`wide`
-// Container) — that mismatch (max-w-6xl vs max-w-[74rem], each centered
-// independently) is the exact bug Keg & Barrel's Designing-the-Experience
-// pass fixed, and it was drifting `decisions.intro` and `motivation.intro`
-// 16px left of their chapter headings above ~1184px. Mapping the
-// experience, Designing how users learn, and The redesigned interface keep
-// their wide/breakout Containers — genuine large-visual cases with no
-// stray paragraph to drift.
+// Subsection headings (persona titles, "Testing the original prototype"'s
+// two sub-headings, etc.) use one shared `font-sans font-medium
+// tracking-normal text-ink` h3 treatment — same tier Keg & Barrel's own
+// subsections use. The "content block → next sub-topic" transition
+// (`border-t border-line pt-10`) is a uniform `mt-14` everywhere it
+// appears. Sections with both a heading and a body block ("What the
+// research told me", "Building progression") use one shared `content`
+// Container for both rather than splitting `content` (heading) from
+// `wide` (body) — those two width tokens center independently, so
+// splitting them drifts the body ~16px left of the heading above
+// ~1184px. Mapping the experience, Designing how users learn, and The
+// redesigned interface keep their own `wide`/`breakout` Containers —
+// genuine large-visual sections with no stray paragraph that could drift.
 function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }
@@ -132,8 +94,8 @@ function DotList({ items, textColor = 'text-ink-soft' }) {
 
 // Five steps arranged in a circle (desktop/tablet) — this content is a
 // LOOP (Reward feeds back into the next level's Learn step), so a linear
-// Timeline was the wrong shape for it even though Phase 1 correctly gave
-// it its own section. Positions are plain trigonometry (no library): step
+// Timeline is the wrong shape for it even in its own section. Positions
+// are plain trigonometry (no library): step
 // 0 at the top, evenly spaced clockwise. The circle and its connectors are
 // aria-hidden — decorative — while the step labels themselves are real,
 // readable text at every breakpoint, and a single caption below (not
@@ -292,9 +254,9 @@ function VirtualCoachCaseStudy() {
           for a left accent rule — enough to keep the two clearly separate
           without a box inside a box inside the section container. Shared
           needs render as a real `<ul>` (reusing `Dot`, the same marker
-          `DotList` uses elsewhere in this file) instead of `Badge` pills —
-          this is research synthesis to read as a list, not a set of tags
-          to scan. Two columns at `sm:` keep seven short items compact
+          `DotList` uses elsewhere in this file) rather than pills — this
+          is research synthesis to read as a list, not a set of tags to
+          scan. Two columns at `sm:` keep seven short items compact
           without the single-column list running unnecessarily long. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Understanding the users" subtitle={users.intro} />
@@ -330,16 +292,15 @@ function VirtualCoachCaseStudy() {
       </Section>
 
       {/* 04 — What the research told me. StatCallout's big-number pattern
-          is still the model "evidence looks like evidence" treatment
-          (Phase 1 kept it). The decisions half no longer uses
-          EvidenceResponse (still used by Testing the original prototype,
-          just not here) — that component's repeated divide-y rows plus an
-          embedded phone screenshot read as a mechanical INSIGHT → arrow →
-          DESIGN RESPONSE sequence, and this section is meant to be
-          research synthesis, not an interface preview. Removed per direct
-          feedback after reviewing the live page. See the block below for
-          the replacement: a stacked, editorial finding/response pattern
-          with no screenshot and no arrows.
+          is the model "evidence looks like evidence" treatment. The
+          decisions half deliberately doesn't use EvidenceResponse (still
+          used by Testing the original prototype, just not here) — that
+          component's repeated divide-y rows plus an embedded phone
+          screenshot would read as a mechanical INSIGHT → arrow → DESIGN
+          RESPONSE sequence, and this section is meant to be research
+          synthesis, not an interface preview. Below is a stacked,
+          editorial finding/response pattern instead, with no screenshot
+          and no arrows.
           `content` Container for the whole section (heading and the
           evidence below) — this used to split `content` (heading) from
           `wide` (evidence), the same pattern that caused Keg & Barrel's
@@ -389,11 +350,9 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 05 — Mapping the experience. WIDE — the one change to this
-          section is its container. VirtualCoachUserFlow itself, and the
-          Section wrapping it, are otherwise untouched: same component,
-          same desktop/tablet/mobile logic. The onboarding sequence stays
-          compressed to one supporting line, as Phase 1 left it. */}
+      {/* 05 — Mapping the experience. WIDE, so VirtualCoachUserFlow's
+          diagram gets real room. The onboarding sequence stays compressed
+          to one supporting line above it, not its own Timeline. */}
       <Section background="muted" containerSize="wide" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="Mapping the experience" subtitle={flow.intro} />
@@ -423,25 +382,22 @@ function VirtualCoachCaseStudy() {
       </Section>
 
       {/* 07 — Building progression. Hierarchy is explicit in scale, not
-          just section order: Levels (Primary) gets the largest screen and
-          the most space; the four motivation mechanics (Supporting)
-          compress into one compact row, Streak included inline rather than
-          as its own centred block; Achievements (Detail) is badges only,
-          folded into Mastery; Habit Tracker and Friends/Leaderboard
-          (Secondary support) close the section as the smallest, quietest
-          items on the page — `xs`-sized screens, not `sm`. This is the
-          section Phase 1 measured at ~3,167px on desktop; the goal here is
-          the same information taking meaningfully less height and reading
-          faster, not less information.
-          Single `content` Container for the whole section — same fix as
-          "What the research told me" above: this used to split `content`
-          (heading) from `wide` (body), which drifted the Supporting
-          block's `motivation.intro` paragraph 16px left of the heading
-          above ~1184px. The Primary phone is a fixed-width frame (`lg` =
-          w-56/w-64, not stretched to fill its column), so it doesn't
-          depend on the extra 32px `wide` provided either — one shared
-          Container removes the drift without affecting how any of this
-          content actually renders. */}
+          just section order: Levels (Primary, `lg`) is the section's one
+          dominant visual; the four motivation mechanics (Consistency/
+          Progress/Challenge/Mastery) share one uniform text-only
+          presentation — no screenshot, so none of the four outweighs the
+          others — with Mastery's achievement examples as a quiet inline
+          line, not a screenshot or a set of pills; Habit Tracker and
+          Leaderboard (Secondary support, `sm`) close the section as the
+          smallest, quietest screens on the page.
+          Single `content` Container for the whole section (heading and
+          body share it) — `content` and `wide` each center independently,
+          so splitting them across a section drifts the body ~16px left of
+          the heading above ~1184px. The Primary phone is a fixed-width
+          frame (`lg` = w-56/w-64, not stretched to fill its column), so it
+          doesn't depend on any extra width `wide` would have provided
+          either — one shared Container removes the drift without
+          affecting how any of this content actually renders. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Building progression" subtitle={learningSystem.levelsIntro} />
         {/* Primary. Levels is a long scroll capture (390×2265 — header,
@@ -507,10 +463,9 @@ function VirtualCoachCaseStudy() {
             since the concept is already carried by the text
             ("Consistency → Daily streak → Encourages users to return."
             needs no screenshot to land). Mastery's achievement examples
-            now render as one quiet inline line (`text-xs text-ink-muted`,
-            the same muted tone the caption labels above it use) instead
-            of the bordered Badge pill `prototypeLimitations.extra` uses
-            elsewhere in this file — four bordered chips under just one of
+            render as one quiet inline line (`text-xs text-ink-muted`, the
+            same muted tone the caption labels above it use) rather than a
+            set of bordered pills — four bordered chips under just one of
             the four columns would have re-created the exact imbalance
             removing the Streak screen just fixed. */}
         <div className="mt-14 border-t border-line pt-10">
@@ -602,12 +557,12 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 09 — Meet Coach V. STANDARD. Still the deliberate, restrained
-          pair from Phase 1 (Welcome + Introduction), UI-focused, no
-          decorative additions — only the screen size changed, from `sm`
-          to `smLg` (see PhoneScreen.jsx), a moderate bump so the two
-          screens hold their own against the surrounding whitespace
-          without growing large enough to compete with the text column
+      {/* 09 — Meet Coach V. STANDARD. A deliberate, restrained pair
+          (Welcome + Introduction), UI-focused, no decorative additions —
+          sized at `smLg` (see PhoneScreen.jsx), a moderate step up from
+          the site's default `sm` so the two screens hold their own
+          against the surrounding whitespace without growing large enough
+          to compete with the text column
           they're meant to stay secondary to. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
@@ -638,14 +593,15 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 10 — Testing the original prototype. STANDARD. The badge stays
-          the persistent "this is the original prototype" label, placed
-          before any finding. The platform-limitations half now uses
-          EvidenceResponse instead of ArrowPair's cards, matching the
-          research section's evidence treatment. */}
+      {/* 10 — Testing the original prototype. STANDARD. `testing.badge`
+          stays the persistent "this is the original prototype" label,
+          placed before any finding. The platform-limitations half uses
+          EvidenceResponse, the same hairline-row evidence treatment
+          "Where the platform fell short" needs, not a bordered-card
+          layout. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Testing the original prototype" />
-        {/* Plain caption, not a Badge — this is a one-line disambiguation
+        {/* Plain caption, not a pill — this is a one-line disambiguation
             for the whole section (everything below is about the original
             prototype, not the redesign), read once and then held in mind,
             not a short scannable tag the way `needs`/achievement examples
@@ -753,7 +709,7 @@ function VirtualCoachCaseStudy() {
           two supporting screens here, spreading them to flank the anchor
           uses the breakout width the section actually has, rather than
           copying a technique built for one screen. No screens added —
-          still exactly the curated set Phase 1 established.
+          still the same curated set: Home, Profile, Edit Profile.
           Home is a long scroll capture (390×1771) whose bottom half is two
           still-empty placeholder cards ("My Perfomance", "Community
           Discussions" — never populated in the source file). Cropped to
@@ -772,7 +728,7 @@ function VirtualCoachCaseStudy() {
         <Container size="breakout">
           <div className="mt-14 flex flex-col items-center sm:mt-16">
             <PhoneScreen
-              screen={screens[showcase.anchor.key]}
+              screen={screens[showcase.anchor]}
               size="xl"
               crop={{ aspect: '390/760', focus: 0 }}
               priority
@@ -803,9 +759,9 @@ function VirtualCoachCaseStudy() {
           cell's line length reasonable; the only prose (`nextSteps.intro`)
           is already width-capped by SectionTitle's own subtitle wrapper.
           A compact numbered editorial list (top rule + number per item)
-          instead of a card grid — still the same 4 themes Phase 1 curated.
-          No chapter number of its own: from here on, this and Reflection
-          are the closing beat. */}
+          instead of a card grid, covering the same 4 themes
+          (`nextSteps.items`). No chapter number of its own: from here on,
+          this and Reflection are the closing beat. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="What I'd test next" subtitle={nextSteps.intro} />
         <div className="mt-12 grid gap-x-10 gap-y-6 sm:grid-cols-2">

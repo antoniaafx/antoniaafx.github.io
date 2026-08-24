@@ -8,8 +8,6 @@ import ContactCta from '../../ContactCta'
 import projects from '../../../data/projects'
 import { challenge, understanding, structuring, designingExperience, finalWebsite, outcome, reflection } from '../../../data/kegAndBarrel'
 
-// PHASE 4 — HIERARCHY, TYPOGRAPHY & BACKGROUND-RHYTHM CORRECTION.
-//
 // Heading tiers, page-wide (three tiers, no new ones introduced):
 //   1. Major chapter — SectionTitle's h2 (text-display-sm). Every chapter
 //      gets exactly one: Project Foundations, Understanding the
@@ -30,10 +28,7 @@ import { challenge, understanding, structuring, designingExperience, finalWebsit
 // one chapter (Project Foundations), not a chapter-with-subsections in
 // their own right — so all three render at tier 2 (h3) with the same
 // muted `text-ink-soft` body copy beneath them, and none of the three gets
-// its own SectionTitle/h2 or heavier paragraph treatment. An earlier pass
-// gave "The Challenge" its own h2 and a heavier lead paragraph, which made
-// Target audience and Goals read as subsections underneath it instead of
-// peers beside it.
+// its own SectionTitle/h2 or heavier paragraph treatment.
 //
 // Background rhythm is a plain, gap-free alternation between the two
 // existing Section tokens (`default` = bg-paper, `muted` = bg-paper-muted)
@@ -45,18 +40,15 @@ import { challenge, understanding, structuring, designingExperience, finalWebsit
 //   Hero(unstyled) → Challenge(muted) → Understanding(default) →
 //   Structuring(muted) → Designing(default) → Final Website(muted) →
 //   Outcome(default) → Reflection(muted) → ContactCta(ink, fixed sitewide).
-// Structuring now differs from both neighbors, which is what actually
-// signals "new chapter" — an extra margin tried in an early pass is gone.
+// Structuring differs from both neighbors, which is what signals "new
+// chapter" — no extra margin needed.
 //
 // Every chapter (Hero through ContactCta) uses `spacing="chapter"` (see
 // Section.jsx) — a 192px (desktop) / 128px (mobile) combined chapter-to-
 // chapter gap, not the sitewide `py-20 sm:py-28` default's 224px/160px.
-// Measured live: at 7 chapters that default rhythm already read as
-// generous; it's Virtual Coach's 13-chapter length where it dominated the
-// page. Both case studies now share the one `chapter` rhythm so this isn't
-// a K&B-specific value — it's the case-study system's own, distinct from
-// Home's larger `default` rhythm (Home is a page of large standalone
-// modules; a case study is one continuous narrative).
+// Both case studies share this one `chapter` rhythm, distinct from Home's
+// larger `default` rhythm (Home is a page of large standalone modules; a
+// case study is one continuous narrative).
 function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }

@@ -1,16 +1,15 @@
 // Single source of truth for every project on the site — the /projects
-// grid, the homepage's Featured Work rail, and each full case study page
-// at /projects/:id all read from this one array.
-//
-// Minimum fields for a project to appear in the grid/homepage:
-//   id, title, description, category, role, tools, heroImage, featured
+// grid and homepage Work section (both via ProjectsGrid/ProjectCard, which
+// only read id/title/description/problemStatement/heroImage) and each full
+// case study page's hero metadata (role/timeline/tools/responsibilities,
+// via CaseHero — see kegAndBarrel's entry). Virtual Coach's case study
+// renders its own hero from virtualCoach.js instead of CaseHero, so its
+// entry below only needs the card-level fields ProjectCard reads.
 //
 // `responsibilities` is optional — a short scope/ownership line CaseHero
-// folds into its own metadata row (see CaseHero.jsx). Kept here rather than
-// in the full case-study data file since it's a hero-level fact, the same
-// tier as role/timeline/tools.
+// folds into its own metadata row (see CaseHero.jsx).
 //
-// This file only carries card + hero-level fields now — the full case-study
+// This file only carries card + hero-level fields — the full case-study
 // content (research, process, final result, reflection, etc.) lives in its
 // own dedicated data file per project:
 //   Keg & Barrel  → src/data/kegAndBarrel.js
@@ -44,30 +43,25 @@ const projects = [
     // same fact, condensed, not a new claim.
     problemStatement:
       'A local sports pub had no online presence — no way to see the menu or what was on before walking in.',
-    category: 'Web Design',
     role: 'UX/UI Designer',
     timeline: '9 weeks',
     tools: ['Notion', 'Miro', 'Figma', 'VS Code'],
     responsibilities:
       'Led solo, end to end — research through a live Vercel build — as unpaid freelance work.',
     heroImage: kegAndBarrelHero,
-    featured: true,
   },
 
-  // Card/grid fields only, deliberately — the full case study for each of
-  // these two projects lives in its own data file (see the header comment
-  // above), not in this object.
+  // Card/grid fields only, deliberately — the full case study lives in its
+  // own data file (see the header comment above), including its own hero
+  // metadata (role/tools), so this entry doesn't need role/timeline/tools/
+  // responsibilities the way Keg & Barrel's does above.
   {
     id: 'virtual-coach',
     title: 'Virtual Coach',
     description:
       'A gamified nutrition-learning app exploring educational UX, gamification and user research — originally a four-person university project, later redesigned independently.',
     problemStatement: 'Turning nutrition education into an interactive learning journey.',
-    category: 'UX/UI Design',
-    role: 'Project Lead & Lead UX/UI Designer',
-    tools: ['Figma', 'FigJam', 'Genially', 'Google Forms'],
     heroImage: virtualCoachCard,
-    featured: false,
   },
 
 ]

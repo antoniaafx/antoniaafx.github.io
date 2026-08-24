@@ -129,9 +129,15 @@
     - Section vertical rhythm: py-20 on mobile, sm:py-28 on larger screens
       (baked into the Section component — don't hand-roll section padding).
     - Component gaps: gap-4 (tight), gap-6 (default), gap-8/gap-12 (loose).
-    - Containers: use the Container component's `size` prop —
-      "narrow" (max-w-3xl, body copy / prose), "content" (max-w-6xl, default
-      page width), "wide" (max-w-7xl, full-bleed layouts/galleries).
+    - Containers: use the Container component's `size` prop — "content"
+      (max-w-6xl, default page width — the shared left axis every major
+      chapter heading aligns to), "wide" (max-w-[74rem], case-study
+      diagrams/evidence) and "breakout" (max-w-[78rem], case-study climax
+      media) both wider than "content" but still framed, never edge-to-
+      edge. "narrow" (max-w-3xl) exists for a narrow prose measure but has
+      no current callers — see Container.jsx's own comment before reaching
+      for it on a major chapter, where it centers independently from
+      "content" and drifts the heading/body left edges apart.
   ---- Font weight convention ----
     font-normal (400) body copy · font-medium (500) UI labels/buttons/
     eyebrows, and the "Antonia Afx" wordmark specifically (a deliberate
@@ -283,20 +289,19 @@
     background-blend-mode: overlay, normal, normal, normal;
   }
 
-  /* Featured Work "physical project sheet" pass — a hand-torn paper edge
-     for FeaturedProjectCard, used instead of the site's usual rounded
+  /* A hand-torn paper edge, used instead of the site's usual rounded
      rectangle. `clip-path: polygon()` is the lightweight, reusable way to
      do this (no image asset, one CSS property) — every point stays a
      small perturbation (0–2%) around the box's own edge and each edge's
      points move monotonically along their own axis, so the shape can't
-     self-intersect. One shared shape reused by all three cards — the
-     brief's per-card variation is carried by rotation and the attachment
-     device instead, not by three different tear shapes, which would read
-     as trying too hard rather than organised-but-authentic. `box-shadow`
-     doesn't follow a clip-path (it always follows the untouched
-     rectangular border-box), so the card's own "resting on a surface"
-     shadow is applied as `filter: drop-shadow()` instead — the one CSS
-     shadow mechanism that respects the actual clipped silhouette. */
+     self-intersect. `box-shadow` doesn't follow a clip-path (it always
+     follows the untouched rectangular border-box), so anything using this
+     class applies its own "resting on a surface" shadow as
+     `filter: drop-shadow()` instead — the one CSS shadow mechanism that
+     respects the actual clipped silhouette. Currently used by
+     AboutBackground.jsx's paper surface (see that file's own comment —
+     the component itself is intentionally not rendered on any page right
+     now, but is kept intact, so this class stays too). */
   .card-torn-edge {
     clip-path: polygon(
       0% 2%, 12% 0%, 25% 1.5%, 38% 0%, 52% 1%, 65% 0%, 78% 1.5%, 90% 0%, 100% 1.5%,

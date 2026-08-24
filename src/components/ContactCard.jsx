@@ -7,8 +7,8 @@
 // Contact). bg-paper/border-line/text-ink-muted don't hold up against dark
 // ink, so onDark swaps each for a paper-tinted, translucent equivalent —
 // the same rounded-panel/border card idiom used elsewhere on the site
-// (SkillBadge, ExperienceCard), just recoloured for a dark surface instead
-// of a new shape. Defaults to false.
+// (SkillBadge), just recoloured for a dark surface instead of a new shape.
+// Defaults to false.
 function ContactCard({ label, value, href, onDark = false }) {
   const isExternal = href?.startsWith('http')
   const labelColor = onDark ? 'text-paper/60' : 'text-ink-muted'

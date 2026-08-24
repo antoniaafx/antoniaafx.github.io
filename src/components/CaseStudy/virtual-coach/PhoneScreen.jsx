@@ -10,28 +10,18 @@ import ImagePlaceholder from '../../ImagePlaceholder'
 // the image renders at its own natural height instead of being forced
 // into that ratio — real screenshots are never stretched or cropped to
 // fit an assumed aspect ratio.
-// Phase 2 adds `xs` (compact secondary-support mentions — Streak, Habits,
-// Friends/Leaderboard — paired inline with a caption rather than standing
-// as their own block) and `xl` (the one breakout-climax anchor, "The
-// redesigned interface"). `sm`/`md`/`lg` are unchanged from Phase 1.
-// Phase 4 widens `xs` from w-20/w-24 (80px/96px) to w-24/w-28 (96px/112px)
-// — measured live at the smaller value, a real 390px-wide screenshot
-// rendered as small as 79px, below where its layout and color read
-// clearly even as a quiet accent. Every `xs` use is still always paired
-// with real explanatory text carrying the actual claim — this widens the
-// image enough to support that text, not to replace it.
-// `smLg` (Phase 5) sits between `sm` and `md` — Meet Coach V's own tier:
-// `sm` (128/144px) read slightly small against its surrounding whitespace,
-// but `md` (176/208px) is a 44% jump that started competing with Building
-// Progression's own primary visual and made the screens read as more
-// important than the text beside them. `sm` itself isn't widened directly
-// — Habit Tracker, Leaderboard and the redesigned-interface showcase's
-// Profile/Edit Profile all still use `sm` at its original size.
+//
+// Size tiers, smallest to largest: `sm` (Habit Tracker, Leaderboard, the
+// showcase's Profile/Edit Profile — small supporting evidence, always
+// paired with real explanatory text carrying the actual claim); `smLg`
+// (Meet Coach V's own tier — `sm` read slightly small against its
+// surrounding whitespace there, but the next tier up would have made the
+// screens compete with Building Progression's own primary visual); `lg`
+// (Levels, Level 2 — each section's dominant screen); `xl` (Home, the one
+// breakout-climax anchor in "The redesigned interface").
 const SIZES = {
-  xs: 'w-24 sm:w-28',
   sm: 'w-32 sm:w-36',
   smLg: 'w-36 sm:w-[10.5rem]',
-  md: 'w-44 sm:w-52',
   lg: 'w-56 sm:w-64',
   xl: 'w-80 sm:w-96 lg:w-[28rem]',
 }
@@ -48,7 +38,7 @@ const SIZES = {
 // scales correctly however wide the crop is rendered; `top`/
 // `object-position` percentages are relative to the *container*, which
 // has a different aspect ratio here on purpose, so they'd drift.
-function PhoneScreen({ screen, size = 'md', priority = false, crop, className = '' }) {
+function PhoneScreen({ screen, size = 'sm', priority = false, crop, className = '' }) {
   const { src, alt, width, height } = screen ?? {}
   const frame = `overflow-hidden rounded-panel border border-line bg-paper-muted shadow-soft ${SIZES[size]} ${className}`
 

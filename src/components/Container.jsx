@@ -9,6 +9,15 @@
 // well below that range so a real, growing margin exists at 1280px and
 // up, while still sitting clearly wider than `content` (1152px) so the
 // Wide/Breakout width rhythm remains visible.
+// `narrow` currently has no callers (verified via repo-wide search) — both
+// case studies moved their prose measure to an inner `max-w-3xl`/`max-w-2xl`
+// wrapper *inside* a `content` Container instead. Reason: `narrow` and
+// `content` each center independently, so a major chapter heading in
+// `content` and a `narrow` Section right below/around it land at different
+// left edges (narrow's ~190px further right at 1280px) — a real bug this
+// site hit more than once. Kept as a primitive rather than removed: it's
+// still the right tool for a section that's genuinely prose-only top to
+// bottom with no heading that needs to share the page's shared left axis.
 const WIDTHS = {
   narrow: 'max-w-3xl', // body copy / prose
   content: 'max-w-6xl', // default page width
