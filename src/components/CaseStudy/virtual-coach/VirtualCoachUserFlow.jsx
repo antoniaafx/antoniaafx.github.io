@@ -74,17 +74,22 @@ const groups = [
 ]
 
 function VConnector({ type = 'solid', className = 'h-4' }) {
-  return <div aria-hidden="true" className={`mx-auto w-0 border-l-2 ${CONNECTOR_BORDER[type]} border-ink-muted/50 ${className}`} />
+  return <div aria-hidden="true" className={`mx-auto w-0 border-l-2 ${CONNECTOR_BORDER[type]} border-ink-muted/70 ${className}`} />
 }
 
 // A compact FigJam-style card — short label, optional one-line descriptor,
 // optional inline task sequence, optional conceptual-relationship note.
 // No image slot: this diagram is about structure, not UI appearance.
+// Emphasis (the Learning path) uses a full-strength accent border and a
+// slightly richer fill (`/50` → `/70` border, `/20` → `/30` fill) — it's
+// the one branch every other group's connector points back to, so it
+// should read as the diagram's primary path at a glance, not just another
+// equally-weighted node.
 function FlowNode({ label, desc, tasks, note, emphasis }) {
   return (
     <div
       className={`w-full rounded-control border px-2.5 py-1.5 text-center ${
-        emphasis ? 'border-accent/50 bg-accent-soft/20' : 'border-line bg-paper'
+        emphasis ? 'border-accent/70 bg-accent-soft/30' : 'border-line bg-paper'
       }`}
     >
       <p className="text-xs font-semibold text-ink sm:text-sm">{label}</p>
@@ -142,7 +147,7 @@ function GroupBranch({ group }) {
 
 function Legend() {
   return (
-    <p className="text-center text-[0.6875rem] text-ink-muted">
+    <p className="text-center text-[0.6875rem] text-ink-soft">
       <span className="mr-1 inline-block w-4 border-t-2 border-solid border-ink-muted/60 align-middle" aria-hidden="true" /> Confirmed
       <span className="mx-1.5 inline-block w-4 border-t-2 border-dashed border-ink-muted/60 align-middle" aria-hidden="true" /> Inferred
       <span className="mx-1.5 inline-block w-4 border-t-2 border-dotted border-ink-muted/60 align-middle" aria-hidden="true" /> Contributes to
@@ -150,9 +155,16 @@ function Legend() {
   )
 }
 
+// `border-2` (was `border`) + `shadow-soft` (new) — the section this
+// diagram sits in shares its `bg-paper-muted` background with the figure
+// itself, so a 1px border was the only thing separating the diagram
+// surface from the page. Background stays `bg-paper-muted`, unchanged:
+// that's what already gives every node inside (`bg-paper`) its own
+// contrast, and matching it to the page is the actual gap being closed
+// here, not a step toward matching the nodes.
 function VirtualCoachUserFlow() {
   return (
-    <figure className="rounded-panel border border-line bg-paper-muted p-4 sm:p-6">
+    <figure className="rounded-panel border-2 border-line bg-paper-muted p-4 shadow-soft sm:p-6">
       <Legend />
 
       {/* Onboarding — wraps naturally at any width, so it needs no

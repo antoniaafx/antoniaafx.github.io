@@ -20,12 +20,20 @@ import ImagePlaceholder from '../../ImagePlaceholder'
 // clearly even as a quiet accent. Every `xs` use is still always paired
 // with real explanatory text carrying the actual claim — this widens the
 // image enough to support that text, not to replace it.
+// `smLg` (Phase 5) sits between `sm` and `md` — Meet Coach V's own tier:
+// `sm` (128/144px) read slightly small against its surrounding whitespace,
+// but `md` (176/208px) is a 44% jump that started competing with Building
+// Progression's own primary visual and made the screens read as more
+// important than the text beside them. `sm` itself isn't widened directly
+// — Habit Tracker, Leaderboard and the redesigned-interface showcase's
+// Profile/Edit Profile all still use `sm` at its original size.
 const SIZES = {
   xs: 'w-24 sm:w-28',
   sm: 'w-32 sm:w-36',
+  smLg: 'w-36 sm:w-[10.5rem]',
   md: 'w-44 sm:w-52',
   lg: 'w-56 sm:w-64',
-  xl: 'w-72 sm:w-80 lg:w-96',
+  xl: 'w-80 sm:w-96 lg:w-[28rem]',
 }
 
 // `crop` — several of the real screens are one long scroll capture (Home,

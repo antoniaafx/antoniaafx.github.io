@@ -9,7 +9,6 @@ import VirtualCoachUserFlow from './VirtualCoachUserFlow'
 import PhoneScreen from './PhoneScreen'
 import StatCallout from './StatCallout'
 import EvidenceResponse from './EvidenceResponse'
-import Badge from './Badge'
 import {
   context,
   challenge,
@@ -131,17 +130,6 @@ function DotList({ items, textColor = 'text-ink-soft' }) {
   )
 }
 
-// Crop windows into the same real screens, rendered at `sm` (not `xs`) —
-// these are meant to show a specific interaction, not just accent a
-// caption the way the Secondary-support screens in Building progression
-// do, so they need enough width to actually read. See PhoneScreen's own comment
-// for how `focus` maps to a position in the source image.
-const LESSON_CROPS = [
-  { aspect: '3/4', focus: 10 }, // Learn — "What is Protein?"
-  { aspect: '3/4', focus: 49 }, // Apply — Recipe
-  { aspect: '3/4', focus: 71 }, // Test — Fight the Protein Boss
-]
-
 // Five steps arranged in a circle (desktop/tablet) — this content is a
 // LOOP (Reward feeds back into the next level's Learn step), so a linear
 // Timeline was the wrong shape for it even though Phase 1 correctly gave
@@ -159,7 +147,14 @@ function LearningLoopDiagram({ steps }) {
 
   return (
     <div>
-      <ol className="relative mx-auto hidden aspect-square max-w-xs list-none sm:block md:max-w-sm">
+      {/* max-w-xs/md:max-w-sm → max-w-sm/md:max-w-md (320→384px,
+          384→448px — a ~20% increase at each step) and node width
+          w-24/md:w-28 → w-28/md:w-32 (96→112px, 112→128px, ~17%): this
+          is a genuine UX/product model, not a decorative aside, and it
+          was reading as a small graphic in a wide `Container size="wide"`
+          column. sm:block-only, so mobile (the separate numbered-list
+          treatment below) is completely unaffected by either change. */}
+      <ol className="relative mx-auto hidden aspect-square max-w-sm list-none sm:block md:max-w-md">
         <div aria-hidden="true" className="pointer-events-none absolute inset-[16%] rounded-full border border-dashed border-line" />
         <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[6%] -translate-x-1/2 text-xl text-ink-muted">
           ↻
@@ -171,7 +166,7 @@ function LearningLoopDiagram({ steps }) {
           return (
             <li
               key={step.label}
-              className="absolute w-24 -translate-x-1/2 -translate-y-1/2 text-center md:w-28"
+              className="absolute w-28 -translate-x-1/2 -translate-y-1/2 text-center md:w-32"
               style={{ left: `${left}%`, top: `${top}%` }}
             >
               <div className="rounded-control border border-line bg-paper px-2.5 py-2 shadow-soft">
@@ -200,7 +195,13 @@ function LearningLoopDiagram({ steps }) {
         ))}
       </ol>
 
-      <p className="mt-4 text-sm text-ink-muted">
+      {/* mt-4 → mt-3 sm:mt-2.5, and centred/width-matched to the circle
+          at sm+ (was a plain left-aligned paragraph spanning the full
+          `wide` column regardless of the circle's own width above it —
+          reading as an unrelated footnote rather than part of the model
+          it's describing). Mobile keeps its original left-aligned
+          treatment, matching the numbered list above it. */}
+      <p className="mt-4 text-sm text-ink-muted sm:mx-auto sm:mt-2.5 sm:max-w-sm sm:text-center md:max-w-md">
         <span aria-hidden="true">↻ </span>
         Reward leads back into the next level's Learn step.
       </p>
@@ -368,14 +369,20 @@ function VirtualCoachCaseStudy() {
             bump) — distinguishing "the decision" from "the finding" is
             enough; four repeated large statements would read as loud as
             the row-and-arrow pattern this replaces. */}
+        {/* space-y-8 → space-y-6, mt-3 → mt-2 on the response line: this
+            block was reading as vertically sparse against the dense
+            stat-callout row above it — the same four short items, just
+            given noticeably more room per item than the content needed.
+            Tightened moderately; the insight/design-goal distinction and
+            the accent-rule response treatment are otherwise untouched. */}
         <div className="mt-14 max-w-3xl border-t border-line pt-10">
           <p className="text-ink-soft">{decisions.intro}</p>
-          <div className="mt-8 space-y-8">
+          <div className="mt-8 space-y-6">
             {decisions.pairs.map((pair) => (
               <div key={pair.topText}>
                 <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{pair.top}</p>
                 <p className="mt-2 text-ink-soft">{pair.topText}</p>
-                <p className="mt-3 border-l-2 border-accent pl-4 font-medium text-ink">{pair.bottomText}</p>
+                <p className="mt-2 border-l-2 border-accent pl-4 font-medium text-ink">{pair.bottomText}</p>
               </div>
             ))}
           </div>
@@ -451,7 +458,7 @@ function VirtualCoachCaseStudy() {
             only the repetitive tail of near-identical locked circles. Alt
             text is overridden to match: the un-cropped registry alt
             mentions the Boss Battle, which this crop no longer shows. */}
-        <div className="mt-12 grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:items-center">
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:items-start">
           <PhoneScreen
             screen={{
               ...screens.levels,
@@ -461,7 +468,22 @@ function VirtualCoachCaseStudy() {
             crop={{ aspect: '390/1070', focus: 0 }}
             className="mx-auto"
           />
-          <div>
+          {/* `lg:items-start` (was `lg:items-center`) + a `lg:pt-40`
+              nudge here, not a mechanical dead-top align. Measured against
+              the actual crop (pixel-sampled from the source, not
+              eyeballed): the top ~23% of this 390/1070 crop is the header
+              plus Coach V's "Let's learn to defeat the Junk Food Boss!"
+              speech bubble, not the level badges themselves — Level 1
+              only starts at ~164px into the rendered 702px-tall crop at
+              1280px. Aligning the list's own top edge to y=0 (mechanical
+              top-align) would pair "1. The Basics" with that intro beat
+              instead of Level 1's badge; centering the text against the
+              crop's full height (the previous behaviour) landed it
+              roughly mid-Level-2 instead. The nudge lands the list level
+              with where Level 1 actually starts, so the two columns read
+              as one relationship from the first glance instead of two
+              unrelated blocks that happen to share a row. */}
+          <div className="lg:pt-40">
             <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {learningSystem.levelsList.map((level, index) => (
                 <li key={level} className="rounded-control border border-line px-3 py-2 text-sm text-ink-soft">
@@ -476,128 +498,117 @@ function VirtualCoachCaseStudy() {
           </div>
         </div>
 
-        {/* Supporting — compact mechanism row */}
+        {/* Supporting — four conceptual peers, now sharing one
+            presentation pattern (label → title → body), no screenshot
+            breaking the parity. The Streak screen used to sit inline with
+            Consistency only, giving it materially more visual weight than
+            Progress/Challenge/Mastery even though the four are meant to
+            read as equal — removed rather than added to the other three,
+            since the concept is already carried by the text
+            ("Consistency → Daily streak → Encourages users to return."
+            needs no screenshot to land). Mastery's achievement examples
+            now render as one quiet inline line (`text-xs text-ink-muted`,
+            the same muted tone the caption labels above it use) instead
+            of the bordered Badge pill `prototypeLimitations.extra` uses
+            elsewhere in this file — four bordered chips under just one of
+            the four columns would have re-created the exact imbalance
+            removing the Streak screen just fixed. */}
         <div className="mt-14 border-t border-line pt-10">
           <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Motivation mechanics</p>
           <p className="mt-2 max-w-2xl text-ink-soft">{motivation.intro}</p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex min-w-0 items-start gap-3">
-              <PhoneScreen screen={screens.streak} size="xs" className="shrink-0" />
-              <div className="min-w-0">
-                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Consistency</p>
-                <p className="mt-1 font-medium text-ink">Daily streak</p>
-                <p className="mt-1 text-ink-soft">Encourages users to return.</p>
+            {[...otherDrivers, masteryDriver].map((driver) => (
+              <div key={driver.label}>
+                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{driver.label}</p>
+                <p className="mt-1 font-medium text-ink">{driver.title}</p>
+                <p className="mt-1 text-ink-soft">{driver.body}</p>
+                {driver.label === 'Mastery' && (
+                  <p className="mt-2 text-xs text-ink-muted">{motivation.achievementsExamples.slice(0, 4).join(' · ')}</p>
+                )}
               </div>
-            </div>
-            {otherDrivers
-              .filter((driver) => driver.label !== 'Consistency')
-              .map((driver) => (
-                <div key={driver.label}>
-                  <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{driver.label}</p>
-                  <p className="mt-1 font-medium text-ink">{driver.title}</p>
-                  <p className="mt-1 text-ink-soft">{driver.body}</p>
-                </div>
-              ))}
-            {masteryDriver && (
-              <div>
-                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{masteryDriver.label}</p>
-                <p className="mt-1 font-medium text-ink">{masteryDriver.title}</p>
-                <p className="mt-1 text-ink-soft">{masteryDriver.body}</p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {motivation.achievementsExamples.slice(0, 4).map((achievement) => (
-                    <Badge key={achievement}>{achievement}</Badge>
-                  ))}
-                </div>
-              </div>
-            )}
+            ))}
           </div>
-          <p className="mt-6 max-w-md text-sm text-ink-soft">
-            <strong className="font-medium text-ink">{motivation.social.title}</strong> — {motivation.social.body}
-          </p>
         </div>
 
-        {/* Secondary support — smallest, quietest tier */}
+        {/* Secondary support — Habit Tracker and Leaderboard as
+            supporting interface examples, one tier below the four
+            conceptual mechanics above (no new heading needed: the
+            border-t plus the drop back to two items already signal the
+            shift). Both screens moved from `xs` (94–110px — small enough
+            to be recognisable, not to actually inspect) to `sm` (128px /
+            144px at sm+) — still visibly smaller than Levels (`lg`, the
+            section's dominant visual), just no longer too small to read.
+            "Friends + Leaderboard" is renamed to "Leaderboard" — the
+            Friends screen itself was removed in the prior pass, so a
+            heading naming two things over one visual overstated what's
+            actually shown; the broader social concept (friends, shared
+            progress, ranking) stays in the description text below, not
+            the heading. The floating `motivation.social` paragraph that
+            used to sit between the mechanics above and this row is now
+            folded into that same description (see the comment on
+            `social` in virtualCoach.js). */}
         <div className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
-          <div className="flex min-w-0 gap-3">
-            <PhoneScreen screen={screens.habits} size="xs" className="shrink-0" />
+          <div className="flex min-w-0 items-start gap-4">
+            <PhoneScreen screen={screens.habits} size="sm" className="shrink-0" />
             <div className="min-w-0">
               <p className="text-sm font-medium text-ink">{beyondLesson.items[1].label}</p>
               <p className="mt-0.5 text-sm text-ink-soft">{beyondLesson.items[1].body}</p>
             </div>
           </div>
-          {/* Friends + Leaderboard used to render as a -space-x-4 overlap
-              of two `xs` (94–110px) screens — at that width the overlap
-              hid a meaningful slice of the Friends screen behind
-              Leaderboard, so the pair read as one occluded fragment
-              rather than two recognisable ones. Consolidated to
-              Leaderboard alone (the richer, more distinctive of the two —
-              ranking + points, vs. Friends' plain avatar list) at full
-              width; `social.intro` already names Friends explicitly, so
-              nothing the reader needs is lost, only the redundant partial
-              screen. */}
-          <div className="flex min-w-0 gap-3">
-            <PhoneScreen screen={screens.leaderboard} size="xs" className="shrink-0" />
+          <div className="flex min-w-0 items-start gap-4">
+            <PhoneScreen screen={screens.leaderboard} size="sm" className="shrink-0" />
             <div className="min-w-0">
-              <p className="text-sm font-medium text-ink">Friends + Leaderboard</p>
+              <p className="text-sm font-medium text-ink">Leaderboard</p>
               <p className="mt-0.5 text-sm text-ink-soft">{social.intro}</p>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* 08 — From lesson to challenge. STANDARD. The three detail crops
-          now sit directly under the full Level 2 screen they're drawn
-          from — a main + detail relationship, not three items with equal
-          weight to the full screen — and read as a stacked list on
-          mobile (image left, caption right) rather than the fixed
-          3-column grid the Phase 1 fix already moved away from.
+      {/* 08 — From lesson to challenge. STANDARD. The Learn/Apply/Test
+          detail-crop gallery that used to sit below the Level 2 screen
+          is removed — it repeated ground already covered three times
+          over (the four-step Timeline to its left, the learning loop two
+          chapters up, and the Level 2 screen right above it), and with
+          the Watch/Compare/Recipe/Boss cards visible one at a time in
+          miniature it read as a small screenshot gallery, not evidence.
+          The underlying asset (`screens.level2`) is untouched — still
+          rendered here, at full size, as the section's one strong
+          interface example, and reused again for its own crop windows
+          nowhere else, so no shared registry entry was touched.
           Level 2 is a long scroll capture (390×1839 — Watch, Compare,
           Recipe and Boss Battle task cards, ~320px each) — shown in full
           at `lg` width it rendered 1198px tall against a ~450px Timeline,
-          leaving the timeline stranded in a huge empty column. Cropped to
-          the header + Watch + Compare cards, since Recipe and the Boss
-          Battle already get their own full-detail crops immediately below
-          (Apply/Test) — the main screen and the three crops no longer
-          show the same card twice, each covers different ground. Alt text
-          is overridden to match: the un-cropped registry alt names all
-          four tasks, this crop only shows the first two. */}
+          leaving the timeline stranded in a huge empty column. Still
+          cropped to the header + Watch + Compare cards (the four steps'
+          full sequence is already carried by the Timeline text beside
+          it) — with the crop gallery gone, this single crop is now the
+          section's whole right column, and lands close to the Timeline's
+          own height (measured live: ~624px vs ~544px) with no rebalancing
+          needed beyond removing the gallery itself. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="From lesson to challenge" subtitle={lesson.intro} />
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.5fr_0.5fr] lg:items-start">
           <Timeline items={lesson.steps} />
-          <div>
-            <PhoneScreen
-              screen={{
-                ...screens.level2,
-                alt: 'Virtual Coach Level 2: Protein screen showing the Watch and Compare tasks.',
-              }}
-              size="lg"
-              crop={{ aspect: '390/950', focus: 0 }}
-              className="mx-auto"
-            />
-            <div className="mt-6 space-y-4 sm:flex sm:justify-center sm:gap-6 sm:space-y-0">
-              {lesson.detailCrops.map((detail, index) => (
-                <div key={detail.caption} className="flex items-center gap-3 sm:flex-col sm:text-center">
-                  <PhoneScreen
-                    screen={{ ...screens.level2, alt: '' }}
-                    size="sm"
-                    crop={LESSON_CROPS[index]}
-                    className="mx-auto shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-medium text-ink">{detail.caption}</p>
-                    <p className="mt-0.5 text-sm text-ink-soft">{detail.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <PhoneScreen
+            screen={{
+              ...screens.level2,
+              alt: 'Virtual Coach Level 2: Protein screen showing the Watch and Compare tasks.',
+            }}
+            size="lg"
+            crop={{ aspect: '390/950', focus: 0 }}
+            className="mx-auto"
+          />
         </div>
       </Section>
 
-      {/* 09 — Meet Coach V. STANDARD. Unchanged from Phase 1's structure —
-          already a deliberate, restrained pair (Welcome + Introduction),
-          UI-focused, no decorative additions. */}
+      {/* 09 — Meet Coach V. STANDARD. Still the deliberate, restrained
+          pair from Phase 1 (Welcome + Introduction), UI-focused, no
+          decorative additions — only the screen size changed, from `sm`
+          to `smLg` (see PhoneScreen.jsx), a moderate bump so the two
+          screens hold their own against the surrounding whitespace
+          without growing large enough to compete with the text column
+          they're meant to stay secondary to. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
         <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -617,7 +628,7 @@ function VirtualCoachCaseStudy() {
           <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
             {coachV.states.map((state) => (
               <div key={state.key}>
-                <PhoneScreen screen={screens[state.key]} size="sm" />
+                <PhoneScreen screen={screens[state.key]} size="smLg" />
                 <p className="mt-2 text-center text-caption font-medium uppercase tracking-wide text-ink-muted">
                   {state.caption}
                 </p>
@@ -662,15 +673,26 @@ function VirtualCoachCaseStudy() {
           <div className="mt-8">
             <EvidenceResponse pairs={limitationPairs} />
           </div>
+          {/* Was six bordered Badge pills — stronger than six short
+              "planned but not built" mentions need, next to a section
+              that otherwise has no pill/tag treatment anywhere in it.
+              Replaced with the same plain two-column dot list
+              `users.needs` (Understanding the users) already uses for a
+              comparable short list — communicates the same six items,
+              quieter, and consistent with an existing pattern rather
+              than a new one. */}
           <div className="mt-10 max-w-2xl">
             <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">
               Also planned, but not functional in the prototype
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {prototypeLimitations.extra.map((item) => (
-                <Badge key={item}>{item}</Badge>
+                <li key={item} className="flex gap-2 text-ink-soft">
+                  <Dot />
+                  {item}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </Section>
@@ -714,20 +736,27 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 12 — The redesigned interface (climax). BREAKOUT. Home is the
-          one large, dominant screen (`xl`); Profile and Edit Profile sit
-          smaller, overlapping its bottom edge at sm+ (the same controlled-
-          overlap technique Keg & Barrel's Final Website uses — a shared
-          visual language between the two case studies' climaxes without a
-          shared component forcing it), and simply stack below it on
-          mobile. Still exactly the curated set Phase 1 established — no
-          screens added to fill the wider space.
+      {/* 12 — The redesigned interface (climax). BREAKOUT, and the
+          highest-priority visual section on the page — the payoff after
+          research → learning model → progression → interaction → Coach V
+          → testing → the Then/Now pivot immediately above. Home is the
+          one large, dominant anchor (`xl`, now sized specifically for
+          this section — see PhoneScreen.jsx — since it's the only `xl`
+          usage on the page, widening it here doesn't touch anything
+          else); Profile and Edit Profile flank it below, left and right,
+          as a genuinely wider composition rather than a single narrow
+          column of phones with a large dead breakout margin either side.
+          This replaces the previous bottom-center overlap pair (which
+          read as a small, tightly clustered group inside a much wider
+          container) — Keg & Barrel's Final Website still uses its own
+          single bottom-right overlap for its one mobile companion; with
+          two supporting screens here, spreading them to flank the anchor
+          uses the breakout width the section actually has, rather than
+          copying a technique built for one screen. No screens added —
+          still exactly the curated set Phase 1 established.
           Home is a long scroll capture (390×1771) whose bottom half is two
           still-empty placeholder cards ("My Perfomance", "Community
-          Discussions" — never populated in the source file). Shown in
-          full at `xl` width this climax anchor rendered ~1735px tall at
-          1280px — nearly as tall as an entire other chapter, and over half
-          of that height was blank white cards, not evidence. Cropped to
+          Discussions" — never populated in the source file). Cropped to
           the header, streak card, friends-progress row and the
           Levels/Recipes/Habits quick-links — exactly what the registry's
           own alt text already describes, and the only part of the capture
@@ -741,14 +770,14 @@ function VirtualCoachCaseStudy() {
           <SectionTitle title="The redesigned interface" subtitle={showcase.intro} />
         </Container>
         <Container size="breakout">
-          <div className="relative mt-14 flex flex-col items-center sm:mt-16 sm:pb-10">
+          <div className="mt-14 flex flex-col items-center sm:mt-16">
             <PhoneScreen
               screen={screens[showcase.anchor.key]}
               size="xl"
               crop={{ aspect: '390/760', focus: 0 }}
               priority
             />
-            <div className="mt-8 flex justify-center gap-6 sm:absolute sm:bottom-0 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2 sm:gap-10">
+            <div className="mt-10 flex w-full max-w-xl justify-center gap-14 sm:mt-12 sm:justify-between sm:gap-6">
               {showcase.supporting.map((item) => (
                 <div key={item.key} className="text-center">
                   <PhoneScreen

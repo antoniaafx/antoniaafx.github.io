@@ -333,6 +333,11 @@ export const learningSystem = {
   ],
 }
 
+// `detailCrops` (Learn/Apply/Test mini-gallery captions) removed — the
+// three small crops they described repeated ground already covered by
+// `steps` below, the learning loop, and the full Level 2 screen itself.
+// The underlying screen asset (`screens.level2`) is untouched and still
+// rendered once, at full size, in VirtualCoachCaseStudy.jsx.
 export const lesson = {
   intro: 'Level 2: Protein demonstrates the learning architecture particularly well — moving well beyond passive consumption.',
   steps: [
@@ -341,15 +346,6 @@ export const lesson = {
     { label: 'Apply', description: 'Find a real recipe high in protein.' },
     { label: 'Battle', description: 'Complete the Protein Boss challenge.' },
     { label: 'Progress', description: 'Earn XP and continue through the learning journey.' },
-  ],
-  // Level 2's screen is one long scroll capture — these are labelled CSS
-  // crops of that same image (see VirtualCoachCaseStudy.jsx), not
-  // separate assets, so a recruiter can see the task structure without
-  // scanning the full-length screenshot for tiny text.
-  detailCrops: [
-    { caption: 'Learn', description: '"What is Protein?" — the intro video task.' },
-    { caption: 'Apply', description: 'Find a real recipe high in protein.' },
-    { caption: 'Test', description: 'Fight the Protein Boss.' },
   ],
 }
 
@@ -387,11 +383,6 @@ export const motivation = {
     { label: 'Mastery', title: 'Achievements', body: 'Rewards specific accomplishments.' },
     { label: 'Challenge', title: 'Boss Battles', body: 'Turns assessment into a milestone.' },
   ],
-  social: {
-    label: 'Social motivation',
-    title: 'Leaderboards',
-    body: 'An optional comparison with others — not every user is motivated by competition, so this sits alongside the other mechanisms rather than replacing them.',
-  },
   achievementsExamples: [
     'Protein Master',
     'Quiz Whiz',
@@ -417,12 +408,20 @@ export const beyondLesson = {
   ],
 }
 
-// Unchanged data. No longer its own section — folds into "Building
-// progression" (07) as one concise paired mention (Friends + Leaderboard
-// together), per the approved screen-usage rules.
+// No longer its own section — folds into "Building progression" (07) as
+// the Leaderboard supporting item's description, per the approved
+// screen-usage rules. `intro` now also carries what used to be
+// `motivation.social.body` (a separate "Leaderboards — An optional
+// comparison..." paragraph that floated between the four motivation
+// mechanics and this supporting row) — merged in verbatim as a second
+// sentence, dropping only this string's own former second sentence ("It
+// stays a smaller part of the experience..."), since `motivation.social`
+// said the same "this is secondary" thing more specifically. Nothing here
+// is reworded — this is the two original sentences recombined, not new
+// copy.
 export const social = {
   intro:
-    'The concept also explored social motivation through friends, shared progress, and local, global and friend-based ranking. It stays a smaller part of the experience — the learning journey remains the primary purpose.',
+    'The concept also explored social motivation through friends, shared progress, and local, global and friend-based ranking. An optional comparison with others — not every user is motivated by competition, so this sits alongside the other mechanisms rather than replacing them.',
 }
 
 export const testing = {
