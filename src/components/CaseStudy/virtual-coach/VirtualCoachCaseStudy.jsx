@@ -437,9 +437,30 @@ function VirtualCoachCaseStudy() {
           content actually renders. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Building progression" subtitle={learningSystem.levelsIntro} />
-        {/* Primary */}
+        {/* Primary. Levels is a long scroll capture (390×2265 — header,
+            speech bubble, then 6 level badges + Boss Battle, each ~285px
+            tall) — shown uncropped at `lg` width it rendered 1475px tall,
+            more than 3x the text column's height and turning "Primary"
+            into an unreadable vertical sliver instead of a dominant hero
+            visual. Cropped to header + Level 1 (completed) + Level 2
+            (current) + Level 3 (locked) — enough to show all three states
+            the callouts below actually name ("Completed, current and
+            locked states" / "Star performance") in one glance. The
+            remaining four locked levels are already named in full by the
+            ordered list beside it, so nothing the reader needs is lost —
+            only the repetitive tail of near-identical locked circles. Alt
+            text is overridden to match: the un-cropped registry alt
+            mentions the Boss Battle, which this crop no longer shows. */}
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:items-center">
-          <PhoneScreen screen={screens.levels} size="lg" className="mx-auto" />
+          <PhoneScreen
+            screen={{
+              ...screens.levels,
+              alt: 'Virtual Coach Levels screen showing completed, current and locked nutrition learning levels.',
+            }}
+            size="lg"
+            crop={{ aspect: '390/1070', focus: 0 }}
+            className="mx-auto"
+          />
           <div>
             <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {learningSystem.levelsList.map((level, index) => (
@@ -504,11 +525,18 @@ function VirtualCoachCaseStudy() {
               <p className="mt-0.5 text-sm text-ink-soft">{beyondLesson.items[1].body}</p>
             </div>
           </div>
+          {/* Friends + Leaderboard used to render as a -space-x-4 overlap
+              of two `xs` (94–110px) screens — at that width the overlap
+              hid a meaningful slice of the Friends screen behind
+              Leaderboard, so the pair read as one occluded fragment
+              rather than two recognisable ones. Consolidated to
+              Leaderboard alone (the richer, more distinctive of the two —
+              ranking + points, vs. Friends' plain avatar list) at full
+              width; `social.intro` already names Friends explicitly, so
+              nothing the reader needs is lost, only the redundant partial
+              screen. */}
           <div className="flex min-w-0 gap-3">
-            <div className="flex shrink-0 -space-x-4">
-              <PhoneScreen screen={screens.friends} size="xs" />
-              <PhoneScreen screen={screens.leaderboard} size="xs" />
-            </div>
+            <PhoneScreen screen={screens.leaderboard} size="xs" className="shrink-0" />
             <div className="min-w-0">
               <p className="text-sm font-medium text-ink">Friends + Leaderboard</p>
               <p className="mt-0.5 text-sm text-ink-soft">{social.intro}</p>
@@ -522,13 +550,31 @@ function VirtualCoachCaseStudy() {
           from — a main + detail relationship, not three items with equal
           weight to the full screen — and read as a stacked list on
           mobile (image left, caption right) rather than the fixed
-          3-column grid the Phase 1 fix already moved away from. */}
+          3-column grid the Phase 1 fix already moved away from.
+          Level 2 is a long scroll capture (390×1839 — Watch, Compare,
+          Recipe and Boss Battle task cards, ~320px each) — shown in full
+          at `lg` width it rendered 1198px tall against a ~450px Timeline,
+          leaving the timeline stranded in a huge empty column. Cropped to
+          the header + Watch + Compare cards, since Recipe and the Boss
+          Battle already get their own full-detail crops immediately below
+          (Apply/Test) — the main screen and the three crops no longer
+          show the same card twice, each covers different ground. Alt text
+          is overridden to match: the un-cropped registry alt names all
+          four tasks, this crop only shows the first two. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="From lesson to challenge" subtitle={lesson.intro} />
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.5fr_0.5fr] lg:items-start">
           <Timeline items={lesson.steps} />
           <div>
-            <PhoneScreen screen={screens.level2} size="lg" className="mx-auto" />
+            <PhoneScreen
+              screen={{
+                ...screens.level2,
+                alt: 'Virtual Coach Level 2: Protein screen showing the Watch and Compare tasks.',
+              }}
+              size="lg"
+              crop={{ aspect: '390/950', focus: 0 }}
+              className="mx-auto"
+            />
             <div className="mt-6 space-y-4 sm:flex sm:justify-center sm:gap-6 sm:space-y-0">
               {lesson.detailCrops.map((detail, index) => (
                 <div key={detail.caption} className="flex items-center gap-3 sm:flex-col sm:text-center">
@@ -675,18 +721,41 @@ function VirtualCoachCaseStudy() {
           visual language between the two case studies' climaxes without a
           shared component forcing it), and simply stack below it on
           mobile. Still exactly the curated set Phase 1 established — no
-          screens added to fill the wider space. */}
+          screens added to fill the wider space.
+          Home is a long scroll capture (390×1771) whose bottom half is two
+          still-empty placeholder cards ("My Perfomance", "Community
+          Discussions" — never populated in the source file). Shown in
+          full at `xl` width this climax anchor rendered ~1735px tall at
+          1280px — nearly as tall as an entire other chapter, and over half
+          of that height was blank white cards, not evidence. Cropped to
+          the header, streak card, friends-progress row and the
+          Levels/Recipes/Habits quick-links — exactly what the registry's
+          own alt text already describes, and the only part of the capture
+          that's actually populated. Profile (supporting) has the same
+          issue at smaller scale — avatar/name card, then three more empty
+          placeholder cards — so it's cropped to just the populated header
+          card; Edit Profile is a fully realised screen top to bottom and
+          stays uncropped. */}
       <Section background="muted" containerSize="breakout" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="The redesigned interface" subtitle={showcase.intro} />
         </Container>
         <Container size="breakout">
           <div className="relative mt-14 flex flex-col items-center sm:mt-16 sm:pb-10">
-            <PhoneScreen screen={screens[showcase.anchor.key]} size="xl" priority />
+            <PhoneScreen
+              screen={screens[showcase.anchor.key]}
+              size="xl"
+              crop={{ aspect: '390/760', focus: 0 }}
+              priority
+            />
             <div className="mt-8 flex justify-center gap-6 sm:absolute sm:bottom-0 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2 sm:gap-10">
               {showcase.supporting.map((item) => (
                 <div key={item.key} className="text-center">
-                  <PhoneScreen screen={screens[item.key]} size="sm" />
+                  <PhoneScreen
+                    screen={screens[item.key]}
+                    size="sm"
+                    crop={item.key === 'profile' ? { aspect: '390/300', focus: 0 } : undefined}
+                  />
                   <p className="mt-2 text-caption font-medium uppercase tracking-wide text-ink-muted">{item.label}</p>
                 </div>
               ))}
