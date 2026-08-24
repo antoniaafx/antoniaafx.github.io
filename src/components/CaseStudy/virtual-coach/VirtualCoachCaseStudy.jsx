@@ -695,11 +695,20 @@ function VirtualCoachCaseStudy() {
         </Container>
       </Section>
 
-      {/* 13 — What I'd test next. NARROW. A compact numbered editorial
-          list (top rule + number per item) instead of a card grid — still
-          the same 4 themes Phase 1 curated. No chapter number of its own:
-          from here on, this and Reflection are the closing beat. */}
-      <Section containerSize="narrow" spacing="chapter">
+      {/* 13 — What I'd test next. `content` container, not `narrow` — same
+          alignment fix as The Challenge/Understanding the users: `narrow`
+          (max-w-3xl/768px) and `content` (max-w-6xl/1152px) center
+          independently, so `narrow`'s left edge lands well right of every
+          other chapter's. No inner max-w wrapper needed here — unlike a
+          flowing-prose section, this content is a 2-column grid of short
+          Q&A blocks, so the grid's own column division already keeps each
+          cell's line length reasonable; the only prose (`nextSteps.intro`)
+          is already width-capped by SectionTitle's own subtitle wrapper.
+          A compact numbered editorial list (top rule + number per item)
+          instead of a card grid — still the same 4 themes Phase 1 curated.
+          No chapter number of its own: from here on, this and Reflection
+          are the closing beat. */}
+      <Section containerSize="content" spacing="chapter">
         <SectionTitle title="What I'd test next" subtitle={nextSteps.intro} />
         <div className="mt-12 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {nextSteps.items.map((question, index) => (
