@@ -51,16 +51,30 @@ import {
 // Keg & Barrel shares this same rhythm, not a Virtual-Coach-specific
 // value. Background alternates by narrative beat, not every single
 // section: Challenge + Understanding the users share a background (both
-// "framing the problem"), Research + Mapping share one (both "what we
-// found/mapped"), the Learning loop + Building progression share one
-// (both "how the system works"), What I'd test next + Reflection share
-// the closing background. Chapter heading → first content block: no
-// subtitle → mt-10 (Where it started, The challenge, Revisiting Virtual
-// Coach); subtitle present → mt-12 everywhere else, since the reader has
-// already read one paragraph before the next content block. The
-// redesigned interface's climax visual is the one deliberate exception
-// (mt-14 sm:16), matching Keg & Barrel's own Final Website climax
-// spacing.
+// "framing the problem"), Research + Mapping + Designing how users learn
+// share one (all three are "the structural/learning-model phase" — the
+// Learning loop moved from grouping with Building progression to
+// grouping with Mapping the experience instead, per the full-page rhythm
+// audit: Designing for motivation grew into a substantial 3-subsection
+// chapter, and sharing a background with the Learning loop section above
+// it left ~3,496px of unbroken background before any reset, the longest
+// run on the page), From lesson to challenge + Meet Coach V share one
+// (both "design in action"), What I'd test next + Reflection share the
+// closing background. Designing for motivation stands alone on its own
+// background specifically so it begins on a visibly fresh one rather
+// than inheriting a long run — it's the one chapter-level background
+// that doesn't pair with a neighbour, and that's deliberate, not a gap in
+// the alternation. Chapter heading → first content block: no subtitle →
+// mt-10 (Where it started, The challenge, Revisiting Virtual Coach);
+// subtitle present → mt-12 everywhere else, since the reader has already
+// read one paragraph before the next content block. Two deliberate
+// mt-14 exceptions: the redesigned interface's climax visual (mt-14
+// sm:16, matching Keg & Barrel's own Final Website climax spacing), and
+// Designing for motivation's own chapter-intro → first-subsection gap
+// (mt-14, see section 07's own comment) — a major parent chapter
+// introducing its first child subsection needs more separation than an
+// ordinary heading → content block does, the same reasoning as the
+// climax exception just for a structural reason instead of a visual one.
 //
 // Subsection headings (persona titles, "Testing the original prototype"'s
 // two sub-headings, etc.) use one shared `font-sans font-medium
@@ -573,9 +587,22 @@ function VirtualCoachCaseStudy() {
       {/* 06 — Designing how users learn. WIDE — this content is a loop,
           so it's now a real loop diagram (see LearningLoopDiagram above)
           instead of a linear Timeline, which implied a one-way sequence
-          it isn't. Same background group as Building progression below
-          (both are "how the system works"). */}
-      <Section containerSize="wide" container={false} spacing="chapter">
+          it isn't.
+          `background="muted"` (was no prop / default) — now groups with
+          Mapping the experience above it (both "the structural/learning-
+          model phase") instead of with Designing for motivation below it.
+          Full-page rhythm audit finding: Designing for motivation has
+          grown into a substantial 3-subsection chapter, and sharing this
+          section's own `default` background meant the reader crossed
+          ~3,496px of unbroken background before any visual reset — the
+          longest such run on the page. Flipping this one section to
+          muted gives Designing for motivation a fresh background the
+          moment it begins, instead of inheriting a long run from above;
+          it also correctly groups this section with "Mapping the
+          experience" (structure/learning-logic) rather than with
+          "Designing for motivation" (the motivation system itself) —
+          two related but genuinely distinct chapters. */}
+      <Section background="muted" containerSize="wide" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="Designing how users learn" subtitle={learningSystem.intro} />
         </Container>
