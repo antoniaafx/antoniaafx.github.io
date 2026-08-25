@@ -23,14 +23,12 @@ export const experience = [
   {
     id: 'air-balloon-internship',
     title: 'Air Balloon Digital Studio',
-    role: 'UX Researcher & UI/UX Designer Intern',
+    role: 'Summer Intern',
     dates: 'May 2026 — July 2026',
     sortDate: '2026-05',
     responsibilities: [
-      'Conducted competitor analysis and user research to inform design decisions',
-      'Collaborated with designers on UX improvements',
-      'Created wireframes and high-fidelity prototypes',
-      'Designed responsive interfaces and built reusable UI components and visual systems',
+      'Conducted competitor analysis',
+      'Created wireframes',
     ],
     achievements: [],
   },

@@ -52,17 +52,27 @@ import vcCard from '../assets/images/projects/virtual-coach/virtual-coach-card.p
 // visibly expose that mismatch. Level 2 already covers the "from lesson
 // to challenge" story on its own.
 //
-// Login, Splash, Achievements, Recipes and Friends are registered here but
-// not currently referenced by any section (Achievements is represented as
-// text badges in Building Progression instead of a screenshot; Recipes and
-// Friends were each cut from a section that used to show them, to fix a
-// sizing/occlusion problem — see the git history on
-// VirtualCoachCaseStudy.jsx for both). Left in this registry rather than
-// deleted: every one of these is a real screen from the redesign, genuine
-// portfolio evidence even when not currently narrated on the page, and
-// removing the export entries here wouldn't delete the underlying files
-// anyway — only make them harder to wire back in if a future pass finds a
-// real use for one.
+// Login and Splash are registered but not currently referenced by any
+// section — a normal login form and a splash screen don't carry
+// design-thinking weight on their own. Recipes is also registered but not
+// used: `recipes.png`'s meal-category descriptions are unfinished
+// placeholder copy ("blah blah blah" under Breakfast/Lunch/Dinner/
+// Snacks), which would read as broken UI if shown. All three are left in
+// this registry rather than deleted — real screens from the redesign,
+// genuine portfolio evidence even when not currently narrated on the
+// page, and removing the export entries here wouldn't delete the
+// underlying files anyway. Recipes in particular should be wired back in
+// once its placeholder text is replaced with real copy.
+//
+// `xpProgress` has no `src` — no real asset currently shows the Levels+XP
+// progress state on its own (Levels itself is already used elsewhere as
+// the Building Progression's primary screenshot, so cropping it again
+// here would just repeat that same screen rather than add evidence).
+// PhoneScreen renders its built-in placeholder for any screen with no
+// `src`, so this entry is a real, intentional asset slot, not a broken
+// reference. TODO(Antonia): add the real screen at
+// src/assets/images/projects/virtual-coach/xp-progress.png, then add
+// `src`/`width`/`height` here to match.
 // ---------------------------------------------------------------------
 export const screens = {
   home: {
@@ -155,6 +165,10 @@ export const screens = {
     height: 844,
     alt: 'Virtual Coach splash screen showing the Coach V logo mark.',
   },
+  // Intentional placeholder — see the registry comment above.
+  xpProgress: {
+    alt: 'Virtual Coach Levels + XP progress screen (asset pending)',
+  },
 }
 
 // ---------------------------------------------------------------------
@@ -220,7 +234,9 @@ export const users = {
     {
       label: 'Persona direction 2',
       title: 'Building healthier habits',
-      points: ['Sugar cravings', 'Motivation', 'Consistency', 'Building healthier habits'],
+      // 4 → 3 points: the fourth item ("Building healthier habits")
+      // duplicated the persona title verbatim, adding nothing beyond it.
+      points: ['Sugar cravings', 'Motivation', 'Consistency'],
     },
   ],
   needsIntro: 'Across both directions, the same underlying needs kept surfacing:',
@@ -262,8 +278,10 @@ export const research = {
 }
 
 export const decisions = {
-  intro:
-    "Not every mechanism below came directly from a survey response — where it did, it's marked as a research insight; where it reflects a broader strategy we set for sustaining engagement, it's marked as a design goal.",
+  // Simplified now that the mapping below marks the one design-goal row
+  // directly (see EvidenceResponse's `flag`/footnote) — this no longer
+  // needs to explain the marking mechanism itself, only the fact.
+  intro: 'Most of the mechanisms below came directly from a survey response; one reflects a broader strategy we set for sustaining engagement.',
   pairs: [
     { top: 'Insight', topText: 'Users wanted practical meal guidance.', bottomText: 'Recipes' },
     { top: 'Insight', topText: 'Nutrition information needed to feel approachable.', bottomText: 'Guided learning with Coach V' },
@@ -276,20 +294,14 @@ export const decisions = {
   ],
 }
 
-// Unchanged data. Rendered as a compact single-line sequence in "Mapping
-// the experience" now (not a full Timeline) — this is early planning
-// context for the diagram that follows, not a second major artifact in
-// its own right.
+// `steps` (the onboarding-questions sequence) removed — it used to render
+// as a separate written line above the flow diagram in "Mapping the
+// experience", duplicating the diagram's own onboarding sequence at a
+// different level of detail. That detail now lives inline on the
+// diagram's own Coach V node instead (see VirtualCoachUserFlow.jsx's
+// `onboarding` array) — one flow, not two shown side by side.
 export const flow = {
   intro: 'Before building the prototype, we mapped the application flow in FigJam.',
-  steps: [
-    { label: 'Coach V introduction' },
-    { label: 'Name + age' },
-    { label: 'User goals' },
-    { label: 'Pre-test' },
-    { label: 'Personalised learning direction' },
-    { label: 'Home' },
-  ],
 }
 
 // Unchanged data shape — `loop` renders alone in "Designing how users
@@ -298,6 +310,14 @@ export const flow = {
 // composition change (see VirtualCoachCaseStudy.jsx), not a data change.
 export const learningSystem = {
   intro: 'Every level in Virtual Coach follows the same underlying loop — the logic behind the product, independent of any single screen.',
+  // Chapter-level intro for "Designing for motivation" (07) — the chapter
+  // heading that now sits above Building progression/Motivation
+  // mechanics/Supporting the core loop as one subsection each, replacing
+  // "Building progression" as the chapter title (that name now only
+  // describes its own first subsection — see `levelsIntro` below, which
+  // moved down to match). Distinct from `intro` above, which stays the
+  // subtitle for the separate "Designing how users learn" chapter.
+  motivationIntro: 'Progression, rewards and supporting features work together to give users reasons to keep learning.',
   loop: [
     { label: 'Learn', description: 'Educational content and interactive video introduce the concept.' },
     { label: 'Practice', description: 'A mini-game reinforces it.' },
@@ -305,6 +325,9 @@ export const learningSystem = {
     { label: 'Test', description: 'A Boss Battle checks understanding.' },
     { label: 'Reward', description: 'XP, stars and progress mark completion.' },
   ],
+  // Was the chapter-level subtitle when "Building progression" was the
+  // chapter title; now the "Building progression" SUBSECTION's own intro
+  // instead, one level down.
   levelsIntro: 'The learning experience is structured into six major levels, each building on the last.',
   levelsList: ['The Basics', 'Protein', 'Fats', 'Carbohydrates', 'Fiber', 'Water'],
   levelsCallouts: [
@@ -378,33 +401,53 @@ export const motivation = {
   ],
 }
 
-// Unchanged data. No longer its own section — `items[0]` (Recipes) now
-// appears as a supporting visual next to the matching research finding in
-// "What the research told me" (04); `items[1]` (Habit Tracker) now
-// appears in "Building progression" (07), since it genuinely supports the
-// progression/consistency story there.
+// `items[0]` (Recipes) is registered but not currently rendered anywhere
+// on the page — `intro` above it is likewise unused; both predate the
+// current "Building progression" composition and are left as-is here
+// since cleaning up unused data isn't part of this pass. `items[1]`
+// (Habit Tracker) is the one field this export actually drives: one half
+// of "Building progression"'s third subsection, "Supporting the core
+// loop" (see VirtualCoachCaseStudy.jsx) — the heading text itself is
+// kept as the original "Supporting the core loop" (a rename to
+// "Extending the experience" was tried in this same pass and then
+// explicitly reverted), but the subsection got a real heading treatment
+// and `sectionIntro` to match Motivation Mechanics' own presence, and
+// its layout was rebuilt from cramped screenshot+text pairs into two
+// spacious feature columns (screenshot, then text below). `category` is
+// the small eyebrow rendered above each feature's title. `body`
+// shortened from "Supports everyday actions related to nutrition,
+// learning and personal goals." — same claim, tighter, so the two-column
+// composition doesn't stretch tall next to Leaderboard's shorter text.
 export const beyondLesson = {
   intro: 'Nutrition knowledge becomes more useful when users can connect it to everyday behaviour.',
+  heading: 'Supporting the core loop',
+  sectionIntro:
+    "Learning wasn't limited to completing levels. Two supporting features extended it into everyday behaviour and social motivation.",
   items: [
     { label: 'Recipes', body: 'Turns nutrition guidance into practical meal inspiration.' },
-    { label: 'Habit Tracker', body: 'Supports everyday actions related to nutrition, learning and personal goals.' },
+    {
+      label: 'Habit Tracker',
+      category: 'Everyday behaviour',
+      body: 'Extends learning into practical nutrition habits and personal goals.',
+    },
   ],
 }
 
-// No longer its own section — folds into "Building progression" (07) as
-// the Leaderboard supporting item's description, per the approved
-// screen-usage rules. `intro` now also carries what used to be
-// `motivation.social.body` (a separate "Leaderboards — An optional
-// comparison..." paragraph that floated between the four motivation
-// mechanics and this supporting row) — merged in verbatim as a second
-// sentence, dropping only this string's own former second sentence ("It
-// stays a smaller part of the experience..."), since `motivation.social`
-// said the same "this is secondary" thing more specifically. Nothing here
-// is reworded — this is the two original sentences recombined, not new
-// copy.
+// Folds into "Building progression" (07)'s "Supporting the core loop"
+// subsection (see VirtualCoachCaseStudy.jsx) as the Leaderboard feature's
+// own category/title/body. `intro` shortened from the original two-
+// sentence paragraph ("The concept also explored social motivation
+// through friends, shared progress, and local, global and friend-based
+// ranking. An optional comparison with others — not every user is
+// motivated by competition, so this sits alongside the other mechanisms
+// rather than replacing them.") — same core idea (friends/shared
+// progress/rankings, framed as optional), condensed to one sentence so it
+// reads as a short feature description rather than a paragraph next to a
+// much shorter Habit Tracker one.
 export const social = {
-  intro:
-    'The concept also explored social motivation through friends, shared progress, and local, global and friend-based ranking. An optional comparison with others — not every user is motivated by competition, so this sits alongside the other mechanisms rather than replacing them.',
+  category: 'Social motivation',
+  title: 'Leaderboard',
+  intro: 'Explores optional competition through friends, shared progress and rankings.',
 }
 
 export const testing = {
@@ -467,26 +510,34 @@ export const revisit = {
   },
 }
 
-// Home, Levels, Level 2, Streak, Habits, Leaderboard, Welcome and
-// Introduction all already appear meaningfully earlier in the page by the
-// time a reader reaches this closing showcase — repeating them here would
-// be redundant, not reinforcing. What's actually left to curate into a
-// "here's the redesigned product, together" moment is: one full anchor
-// view of Home (the only screen that earns a second, larger appearance —
-// hero teaser vs. full reveal are genuinely different jobs), plus Profile
-// and Edit Profile as a small, low-priority supporting pair (they show the
-// app is a complete product without pretending they carry the same
-// design-thinking weight as the learning/progression screens). `anchor`
-// and each `supporting` entry only carry `key`/`label` — VirtualCoachCase
-// Study.jsx sets each screen's actual render size directly, since this is
-// the one section where every size is a deliberate, section-specific
-// choice, not a per-screen default worth naming here.
+// Rebuilt from a single dominant-anchor + two small supporting screens
+// into a four-screen showcase at one consistent scale — the previous
+// "one giant Home + two tiny supporting screens" hierarchy read as three
+// unrelated screenshots on a canvas rather than a deliberate system, and
+// this section's job is specifically to show that the redesign carries
+// consistently across different areas of the product, not to single one
+// screen out as more important. Four distinct facets, not four random
+// screens: Home (overview), Levels (the learning system), Profile
+// (identity), Friends (social) — each already introduced earlier in the
+// case study in some form, but none shown here the same way (see each
+// screen's own crop in VirtualCoachCaseStudy.jsx). Habits was left out
+// deliberately — it's the most recently and most fully shown screen
+// (two chapters up, in "Supporting the core loop"), so including it here
+// too would repeat rather than add a new facet. Recipes was ruled out
+// again for the same reason as before: `recipes.png`'s meal-category
+// copy is unfinished placeholder text ("blah blah blah"), which would
+// visibly undercut the section meant to be the case study's visual
+// payoff. `sublabel` is optional orientation, not another explanation —
+// one line, no paragraph. Crop windows (section-specific presentation,
+// not case-study content) live in VirtualCoachCaseStudy.jsx alongside
+// the other screen-crop decisions, the same pattern `mechanicRows` uses.
 export const showcase = {
   intro: 'A closer look at the independent redesign across the product.',
-  anchor: 'home',
-  supporting: [
-    { key: 'profile', label: 'Profile' },
-    { key: 'editProfile', label: 'Edit profile' },
+  screens: [
+    { key: 'home', label: 'Home', sublabel: 'Entry & overview' },
+    { key: 'levels', label: 'Levels', sublabel: 'Learning journey' },
+    { key: 'profile', label: 'Profile', sublabel: 'Progress & identity' },
+    { key: 'friends', label: 'Friends', sublabel: 'Social motivation' },
   ],
 }
 
