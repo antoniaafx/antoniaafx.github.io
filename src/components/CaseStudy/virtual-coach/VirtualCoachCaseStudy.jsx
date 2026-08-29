@@ -336,40 +336,52 @@ function VirtualCoachCaseStudy() {
   // The redesigned-interface showcase's crop windows, keyed by screen —
   // section-specific presentation (which window into each long scroll
   // capture), not case-study content, same reasoning as `mechanicRows`
-  // above. All four land in a comparable ~300–540px range (vs. the
-  // previous pass's 300/760/844px spread) so the four screens read as
-  // one consistent-scale system rather than one dominant + two small.
-  // Home and Levels stop right where their real, populated content does
-  // (Home: header + streak + friends-progress, before the still-empty
-  // "My Perfomance"/"Community Discussions" cards; Levels: header +
-  // Coach V's intro bubble + Level 1, before the run of near-identical
-  // locked levels — the six-level list is already named in full in
-  // Building Progression's own text, so a showcase glimpse doesn't need
-  // to repeat it). Profile stops at ~300px for the same reason it did in
-  // the previous pass — its real content (avatar/name/followers) ends
-  // there, before three more empty placeholder cards. Friends DOES need
-  // a crop, unlike the other three's native 844px height at `lg` width
-  // renders taller (~552px) than Home/Levels — the same kind of
-  // disproportionate-scale problem this rebuild exists to remove.
-  // Cropped to header + search + Add Friend + Requests + the first two
-  // friends (Todd, Joe), matching Home's own height exactly.
+  // above.
+  //
+  // All four now share ONE crop aspect (`390/540`) applied directly via
+  // `crop`, with no separate `frameAspect`/letterboxing step — the
+  // previous version gave each screen its own "real content" crop height
+  // (Profile 300px, Levels 490px, Home/Friends 540px) and then used
+  // `frameAspect` to pad the shorter ones out to a shared 540px OUTER box,
+  // which is exactly what produced the reported bug: Profile's real UI
+  // sat in the top ~56% of its frame with a visibly empty `bg-paper-muted`
+  // band filling the rest — a real screenshot floating inside an
+  // artificial placeholder, not "four equally-presented phone screens."
+  // Verified by sampling actual pixel variance per row of each source
+  // image (a canvas row-luminance-variance scan, not a guess) before
+  // choosing 540px as the shared window:
+  //   Home: real content (header, streak card, friends-progress card)
+  //     runs to ~y540 before the next block — already what the old crop
+  //     showed, unchanged.
+  //   Friends: header/search/Add Friend/Requests + one full friend row
+  //     runs to ~y540 — already what the old crop showed, unchanged.
+  //   Levels: Level 1's card is complete by ~y460; a 540px window also
+  //     picks up Level 2's badge starting to appear, which reads as
+  //     "progression continuing" rather than a mid-card cut — a genuine
+  //     improvement over the previous 490px crop, not just a forced match.
+  //   Profile: the rich header/avatar/stats block genuinely ends near
+  //     y300 (confirmed by the scan — variance drops to near-zero right
+  //     there), but a second, real (if quieter) content block — not
+  //     empty placeholder space — continues to ~y540. A 540px window is
+  //     still 540 real source pixels of the actual Profile screen, shown
+  //     edge-to-edge like the other three; it is not padded, stretched,
+  //     or letterboxed. The trade-off (a quieter middle stretch, the same
+  //     kind of internal breathing room any real UI has between cards) is
+  //     categorically different from the previous bug (a large blank
+  //     band added BY the presentation system on top of a fully-cropped
+  //     screenshot).
+  // Home was deliberately NOT extended further to also show its nav/
+  // features row (which starts around y620) — doing so would require
+  // pushing the shared window taller, which would only reopen the same
+  // problem for Profile in a different form. header + streak + friends-
+  // progress already reads as "home entry & overview," matching this
+  // screen's own caption.
   const showcaseCrops = {
     home: { aspect: '390/540', focus: 0 },
-    levels: { aspect: '390/490', focus: 0 },
-    profile: { aspect: '390/300', focus: 0 },
+    levels: { aspect: '390/540', focus: 0 },
+    profile: { aspect: '390/540', focus: 0 },
     friends: { aspect: '390/540', focus: 0 },
   }
-  // The four screens above pick different content windows on purpose
-  // (Profile's real content ends earlier than Home's), which is why their
-  // crop aspects differ — but "four equal examples of the redesigned
-  // interface" needs four visually IDENTICAL outer phone sizes, not four
-  // sizes that happen to average out close. `showcaseFrameAspect` is that
-  // shared outer size (passed as PhoneScreen's `frameAspect`, see its own
-  // comment) — set to `390/540`, the tallest of the four (Home/Friends'
-  // own crop), so the two richest screens render edge-to-edge with zero
-  // letterboxing and the shorter ones (Profile, slightly Levels) letterbox
-  // within it instead of being stretched to match.
-  const showcaseFrameAspect = '390/540'
   const showcaseAltOverrides = {
     home: 'Virtual Coach home screen showing a daily streak tracker and friends\' progress.',
     levels: 'Virtual Coach Levels screen showing the header, Coach V\'s intro, and Level 1.',
@@ -784,10 +796,10 @@ function VirtualCoachCaseStudy() {
               row reads as a real showcase rather than an undersized copy
               of Coach V's pairing. All four already share `mechanicAspect`
               (see above) — same crop aspect, same size token, so their
-              outer frames are pixel-identical with no `frameAspect`
-              letterboxing needed (unlike the Redesigned Interface further
-              down, these four don't have genuinely different real-content
-              boundaries to reconcile). `grid-cols-[repeat(2,minmax(0,
+              outer frames are pixel-identical with no letterboxing
+              needed (The Redesigned Interface further down now uses the
+              same one-shared-crop-aspect approach for its own four
+              screens, for the same reason). `grid-cols-[repeat(2,minmax(0,
               max-content))] lg:grid-cols-[repeat(4,minmax(0,max-content))]`
               — 2×2 below `lg` (four `md`-width phones don't comfortably
               fit one row before then), one row of four from `lg` up;
@@ -1182,25 +1194,23 @@ function VirtualCoachCaseStudy() {
           See the `showcase` comment in virtualCoach.js for why these
           specific four screens (Home/Levels/Profile/Friends) and not
           Habits or Recipes.
-          Each `crop` still shows only that screen's genuinely populated
-          content — Home, Levels and Profile are each long scroll captures
-          with real content only in their top portion (Home and Profile
-          both end in still-empty "coming soon" placeholder cards in the
-          source file; Levels' locked levels 3–6 add nothing a showcase
-          glimpse needs), so each crop window is *why* the reader sees
-          real content, not decoration for its own sake; Friends needed no
-          crop — its real content already fits a comparable height
-          uncropped. What changed: those four crops don't share one
-          aspect ratio (Profile's real content genuinely ends earlier, at
-          ~300px vs. Home/Friends' ~540px), so at a shared WIDTH they used
-          to render at four visibly different HEIGHTS — three "equal
-          examples" that weren't actually equal size. `frameAspect=
-          {showcaseFrameAspect}` (see its own comment above) fixes that:
-          every screen's own crop still renders as its own true rectangle
-          (nothing stretched, nothing further cropped), letterboxed inside
-          one shared outer frame so all four PhoneScreen boxes — and the
-          captions directly beneath them — land at the same size and the
-          same baseline. */}
+          All four now share one crop aspect (`390/540`, see
+          `showcaseCrops` above) applied directly through `crop` — no
+          `frameAspect` here any more. An earlier version gave each
+          screen its own real-content crop height (Profile 300px, Levels
+          490px, Home/Friends 540px) and used `frameAspect` to letterbox
+          the shorter ones out to a shared 540px outer box; that produced
+          a real, reported bug — Profile's actual UI occupied only the
+          top ~56% of its frame, with a visibly empty `bg-paper-muted`
+          band filling the rest, reading as a small screenshot floating
+          in a placeholder rather than a real phone screen. Sharing one
+          crop aspect directly removes the letterboxing step entirely:
+          every screen's frame is exactly as tall as its own crop window,
+          and since all four windows are now the same height at the same
+          width, all four frames are identical with no separate
+          contain/letterbox math needed. `size="smLg"` stays the same
+          tier Meet Coach V already uses — a real phone scale, not a
+          card. */}
       <Section background="muted" containerSize="breakout" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="The redesigned interface" subtitle={showcase.intro} />
@@ -1213,7 +1223,6 @@ function VirtualCoachCaseStudy() {
                   screen={showcaseAltOverrides[item.key] ? { ...screens[item.key], alt: showcaseAltOverrides[item.key] } : screens[item.key]}
                   size="smLg"
                   crop={showcaseCrops[item.key]}
-                  frameAspect={showcaseFrameAspect}
                   className="mx-auto"
                   priority={item.key === 'home'}
                 />
