@@ -1,5 +1,4 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { Link } from 'react-router-dom'
 import Section from '../Section'
 import ImagePlaceholder from '../ImagePlaceholder'
 import { fadeInUp, staggerContainer } from '../../lib/motion'
@@ -32,23 +31,9 @@ function CaseHero({
   const itemMotion = shouldReduceMotion ? {} : { variants: fadeInUp }
 
   return (
-    <Section animate={false} spacing="caseHero">
+    <Section animate={false} spacing="caseHero" className="pt-5!">
       <motion.div {...containerMotion}>
-        <motion.div {...itemMotion}>
-          {/* The homepage's Work section (`id="work"`, see Home.jsx) is the
-              only place project cards live now — the standalone /projects
-              route is intentionally hidden from navigation, so this must
-              not send visitors back there. `scroll-mt-16` on that section
-              plus ScrollToTop's own hash handling (see ScrollToTop.jsx)
-              already land the scroll position correctly below the sticky
-              navbar, on both a same-page and cross-page jump. */}
-          <Link to="/#work" className="inline-flex items-center gap-1.5 type-button-sm text-ink-muted hover:text-ink">
-            <span aria-hidden="true">←</span>
-            Back to work
-          </Link>
-        </motion.div>
-
-        <motion.p {...itemMotion} className="mt-6 type-label text-accent-dark">
+        <motion.p {...itemMotion} className="type-label text-accent-dark">
           Case Study
         </motion.p>
         <motion.h1 {...itemMotion} className="mt-3 max-w-3xl type-page-title">
