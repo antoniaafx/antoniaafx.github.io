@@ -78,9 +78,12 @@ function KegAndBarrelCaseStudy() {
   return (
     <>
       {/* Match Navbar's h-16 plus its bottom border, below its menu layer. */}
-      <div className="sticky top-[calc(var(--spacing)*16_+_1px)] z-30 border-b border-line bg-paper">
+      <div className="pointer-events-none sticky top-[calc(var(--spacing)*16_+_1px)] z-30 pt-3">
         <Container>
-          <Link to="/#work" className="inline-flex min-h-11 items-center gap-1.5 type-button-sm text-ink-muted hover:text-ink">
+          <Link
+            to="/#work"
+            className="pointer-events-auto inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-paper px-3 type-button-sm text-ink-muted shadow-soft hover:text-ink"
+          >
             <span aria-hidden="true">←</span>
             Back to work
           </Link>
