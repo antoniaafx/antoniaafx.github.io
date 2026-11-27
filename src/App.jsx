@@ -51,6 +51,7 @@ function App() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           id="main-content"
+          data-pathname={location.pathname}
           key={location.pathname}
           className="flex-1"
           initial={shouldReduceMotion ? false : 'initial'}

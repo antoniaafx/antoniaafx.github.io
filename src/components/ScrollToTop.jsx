@@ -35,7 +35,7 @@ import { useReducedMotion } from 'framer-motion'
 // makes the focus() call itself silent, so scrollIntoView right after it
 // is the one real, final scroll operation.
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const shouldReduceMotion = useReducedMotion()
   const prevPathname = useRef(null)
 
@@ -44,16 +44,30 @@ function ScrollToTop() {
     prevPathname.current = pathname
 
     if (hash) {
-      const target = document.getElementById(hash.slice(1))
-      if (target) {
+      function scrollToTarget() {
+        const main = document.getElementById('main-content')
+        const target = document.getElementById(hash.slice(1))
+        if (!target || main?.dataset.pathname !== pathname || !main.contains(target)) return false
+
         target.focus({ preventScroll: true })
         target.scrollIntoView({ behavior: samePage && !shouldReduceMotion ? 'smooth' : 'instant', block: 'start' })
+        return true
       }
-      return
+
+      if (scrollToTarget()) return undefined
+
+      // The previous page can still be exiting when the hash changes.
+      // Wait for the destination page to mount before focusing its anchor.
+      const observer = new MutationObserver(() => {
+        if (scrollToTarget()) observer.disconnect()
+      })
+      observer.observe(document.getElementById('root'), { childList: true, subtree: true })
+      return () => observer.disconnect()
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname, hash, shouldReduceMotion])
+    return undefined
+  }, [pathname, hash, key, shouldReduceMotion])
 
   return null
 }

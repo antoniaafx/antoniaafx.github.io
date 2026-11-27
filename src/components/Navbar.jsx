@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Container from './Container'
@@ -16,7 +16,6 @@ const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
-const SECTION_IDS = NAV_LINKS.map((link) => link.id)
 
 const desktopLinkClasses = (isActive) =>
   `inline-block py-2 type-navigation transition-colors ${isActive ? 'text-ink' : 'hover:text-ink'}`
@@ -34,40 +33,49 @@ const mobileLinkClasses = (isActive) =>
     isActive ? 'border-accent text-ink' : 'border-transparent hover:border-line hover:text-ink'
   }`
 
-// Lightweight scroll-spy — only active while on "/" (elsewhere these
-// section ids don't exist in the DOM, so the observer would just find
-// nothing forever). Re-attaches on every route change so navigating back
-// to "/" reconnects to the freshly-mounted sections rather than reusing
-// stale observer state from a previous visit. No reset-to-null branch for
-// `!enabled`: the caller only ever reads `active` alongside its own
-// `isHome` check (`isHome && activeSection === link.id`), so a stale value
-// sitting unused while disabled is harmless — and skipping that branch
-// avoids calling setState synchronously from inside the effect body.
-function useActiveSection(ids, enabled) {
+// Recheck the current section positions together so the active link also
+// updates when scrolling back to a section that was already in view.
+function useActiveSection(enabled) {
   const [active, setActive] = useState(null)
 
   useEffect(() => {
     if (!enabled) return undefined
 
-    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    if (elements.length === 0) return undefined
+    let frame = null
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting)
-        if (visible.length === 0) return
-        const topMost = visible.reduce((a, b) => (a.boundingClientRect.top <= b.boundingClientRect.top ? a : b))
-        setActive(topMost.target.id)
-      },
-      // Counts a section "active" once it's crossed just below the sticky
-      // header and before it's scrolled past the upper half of the
-      // viewport — reads as "this is what you're currently looking at"
-      // rather than triggering the instant a section's top pixel appears.
-      { rootMargin: '-96px 0px -55% 0px', threshold: 0 },
-    )
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` is a module-level constant array
+    function updateActiveSection() {
+      frame = null
+      const scrollBottom = window.scrollY + window.innerHeight
+      const pageHeight = document.documentElement.scrollHeight
+      const atPageEnd = window.scrollY > 0 && scrollBottom >= pageHeight - 2
+      let next = null
+
+      for (const { id } of NAV_LINKS) {
+        const section = document.getElementById(id)
+        if (section && (section.getBoundingClientRect().top <= 96 || (id === 'contact' && atPageEnd))) {
+          next = id
+        }
+      }
+
+      setActive(next)
+    }
+
+    function scheduleUpdate() {
+      if (frame === null) frame = window.requestAnimationFrame(updateActiveSection)
+    }
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate)
+    resizeObserver.observe(document.body)
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    scheduleUpdate()
+
+    return () => {
+      if (frame !== null) window.cancelAnimationFrame(frame)
+      resizeObserver.disconnect()
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+    }
   }, [enabled])
 
   return active
@@ -78,7 +86,32 @@ function Navbar() {
   const shouldReduceMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
   const isHome = pathname === '/'
-  const activeSection = useActiveSection(SECTION_IDS, isHome)
+  const activeSection = useActiveSection(isHome)
+  const desktopNavRef = useRef(null)
+  const underlineRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const desktopNav = desktopNavRef.current
+    const underline = underlineRef.current
+
+    function positionUnderline() {
+      const activeLink = desktopNav.querySelector('[aria-current="true"]')
+      if (!activeLink || !activeLink.offsetWidth) {
+        underline.style.opacity = '0'
+        return
+      }
+
+      underline.style.transform = `translateX(${activeLink.offsetLeft}px)`
+      underline.style.width = `${activeLink.offsetWidth}px`
+      underline.style.opacity = '1'
+    }
+
+    positionUnderline()
+    const resizeObserver = new ResizeObserver(positionUnderline)
+    resizeObserver.observe(desktopNav)
+    desktopNav.querySelectorAll('a').forEach((link) => resizeObserver.observe(link))
+    return () => resizeObserver.disconnect()
+  }, [activeSection, isHome])
 
   // Five items no longer fit a plain horizontal row below `sm` (measured:
   // zero margin left at ~420px, genuine overflow under ~375px) — below
@@ -141,35 +174,26 @@ function Navbar() {
               Antonia Afx
             </Link>
 
-            {/* Thin hairline dividers between items (not the first) — organised
-                sections rather than a plain evenly-gapped row, the closest
-                this gets to "notebook dividers": structure and line-work, no
-                literal tab/folder shape. The active tick sits on its own
-                inline wrapper around just the link text, not the <li> (which
-                also carries the divider's left padding) — so it never
-                stretches into that empty gutter. */}
-            <ul className="hidden items-center sm:flex">
-              {NAV_LINKS.map((link, index) => {
-                const isActive = isHome && activeSection === link.id
-                return (
-                  <li key={link.id} className={index > 0 ? 'ml-6 border-l border-line pl-6' : ''}>
-                    <span className="relative inline-block">
+            <div ref={desktopNavRef} className="relative hidden sm:block">
+              <ul className="flex items-center">
+                {NAV_LINKS.map((link, index) => {
+                  const isActive = isHome && activeSection === link.id
+                  return (
+                    <li key={link.id} className={index > 0 ? 'ml-6 border-l border-line pl-6' : ''}>
                       <Link to={`/#${link.id}`} className={desktopLinkClasses(isActive)} aria-current={isActive ? 'true' : undefined}>
                         {link.label}
                       </Link>
-                      {isActive && (
-                        <motion.span
-                          aria-hidden="true"
-                          layoutId="nav-active-tick"
-                          className="absolute inset-x-0 -bottom-px h-px bg-accent"
-                          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.3, ease: EASE }}
-                        />
-                      )}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
+                    </li>
+                  )
+                })}
+              </ul>
+              <span
+                ref={underlineRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px left-0 h-px w-0 bg-accent opacity-0 transition-[transform,width,opacity] duration-300 motion-reduce:transition-none"
+                style={{ transitionTimingFunction: `cubic-bezier(${EASE.join(', ')})` }}
+              />
+            </div>
 
             {/* Icon-only now that the panel below is a full-screen overlay
                 rather than a text dropdown — "Menu"/"Close" as visible copy
