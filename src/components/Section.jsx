@@ -41,7 +41,8 @@ const PADDING = {
   default: 'py-20 sm:py-28',
   hero: 'pt-12 sm:pt-16 pb-20 sm:pb-28',
   chapter: 'py-16 sm:py-24',
-  caseHero: 'pt-12 sm:pt-16 pb-16 sm:pb-24',
+  // Paint the opening behind the transparent h-14 BackToWorkLink wrapper.
+  caseHero: '-mt-14 pt-17 pb-16 sm:pb-24',
 }
 
 function Section({

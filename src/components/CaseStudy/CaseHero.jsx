@@ -31,7 +31,7 @@ function CaseHero({
   const itemMotion = shouldReduceMotion ? {} : { variants: fadeInUp }
 
   return (
-    <Section animate={false} spacing="caseHero" className="pt-3!">
+    <Section animate={false} spacing="caseHero">
       <motion.div {...containerMotion}>
         <motion.p {...itemMotion} className="type-label text-accent-dark">
           Case Study

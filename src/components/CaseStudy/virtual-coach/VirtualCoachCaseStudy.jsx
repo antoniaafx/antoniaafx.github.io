@@ -2,6 +2,7 @@ import Section from '../../Section'
 import Container from '../../Container'
 import SectionTitle from '../../SectionTitle'
 import Timeline from '../../Timeline'
+import BackToWorkLink from '../BackToWorkLink'
 import ReflectionSection from '../ReflectionSection'
 import ContactCta from '../../ContactCta'
 import VirtualCoachHero from './VirtualCoachHero'
@@ -64,30 +65,11 @@ import {
 // background specifically so it begins on a visibly fresh one rather
 // than inheriting a long run — it's the one chapter-level background
 // that doesn't pair with a neighbour, and that's deliberate, not a gap in
-// the alternation. Chapter heading → first content block: no subtitle →
-// mt-10 (Where it started, The challenge, Revisiting Virtual Coach);
-// subtitle present → mt-12 everywhere else, since the reader has already
-// read one paragraph before the next content block. Two deliberate
-// mt-14 exceptions: the redesigned interface's climax visual (mt-14
-// sm:16, matching Keg & Barrel's own Final Website climax spacing), and
-// Designing for motivation's own chapter-intro → first-subsection gap
-// (mt-14, see section 07's own comment) — a major parent chapter
-// introducing its first child subsection needs more separation than an
-// ordinary heading → content block does, the same reasoning as the
-// climax exception just for a structural reason instead of a visual one.
-//
-// Subsection headings (persona titles, "Testing the original prototype"'s
-// two sub-headings, etc.) use the shared `type-compact-subsection` role — same tier Keg & Barrel's own
-// subsections use. The "content block → next sub-topic" transition
-// (`border-t border-line pt-10`) is a uniform `mt-14` everywhere it
-// appears. Sections with both a heading and a body block ("What the
-// research told me", "Building progression") use one shared `content`
-// Container for both rather than splitting `content` (heading) from
-// `wide` (body) — those two width tokens center independently, so
-// splitting them drifts the body ~16px left of the heading above
-// ~1184px. Mapping the experience, Designing how users learn, and The
-// redesigned interface keep their own `wide`/`breakout` Containers —
-// genuine large-visual sections with no stray paragraph that could drift.
+// the alternation. Shared chapter spacing is paired with 12px from
+// headings to their first block, 8px from subsections to their text,
+// and 24px after an introduction before a gallery or related block.
+// Prose uses the content container; wide and breakout frames let the
+// larger visuals keep their own measure.
 function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }
@@ -252,7 +234,7 @@ function LearningLoopDiagram({ steps }) {
             </div>
             <div className="pb-6">
               <p className="type-compact-subsection">{step.label}</p>
-              <p className="mt-1 type-body">{step.description}</p>
+              <p className="mt-2 type-body">{step.description}</p>
             </div>
           </li>
         ))}
@@ -402,6 +384,7 @@ function VirtualCoachCaseStudy() {
 
   return (
     <>
+      <BackToWorkLink />
       <VirtualCoachHero />
 
       {/* 01 — Where it started. STANDARD. Facts render as a compact,
@@ -410,7 +393,7 @@ function VirtualCoachCaseStudy() {
           not content that needs a container. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Where it started" />
-        <div className="mt-10 grid gap-12 lg:grid-cols-[0.6fr_0.4fr] lg:items-start">
+        <div className="mt-3 grid gap-12 lg:grid-cols-[0.6fr_0.4fr] lg:items-start">
           <div className="max-w-2xl space-y-4">
             {context.intro.map((paragraph) => (
               <p key={paragraph} className="type-body">
@@ -440,21 +423,16 @@ function VirtualCoachCaseStudy() {
           — what the experience needed to teach, not challenges in their
           own right — so a one-line lead-in now states that relationship
           instead of leaving three unexplained mini-columns under "The
-          challenge." Still plain typography, not cards. mt-8 → mt-12
-          above "To answer that..." (unchanged below it) — that line reads
-          as the start of a new thought responding to the highlighted
-          question above, not a continuation folded into the same block,
-          so it needed more separation from the pull-quote than the
-          objectives grid needs from it. */}
+          challenge." */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="The challenge" />
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-3 max-w-3xl">
           <p className="type-body">{challenge.body}</p>
           <p className="mt-8 border-l-2 border-accent pl-6 type-lead">{challenge.question}</p>
         </div>
-        <div className="mt-12">
+        <div className="mt-6">
           <p className="max-w-3xl type-body">To answer that, the experience needed to help users:</p>
-          <div className="mt-4 grid gap-8 sm:grid-cols-3">
+          <div className="mt-6 grid gap-8 sm:grid-cols-3">
             {challenge.objectives.map((objective) => (
               <div key={objective.label}>
                 <p className="type-label">{objective.label}</p>
@@ -486,27 +464,20 @@ function VirtualCoachCaseStudy() {
           without the single-column list running unnecessarily long. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Understanding the users" subtitle={users.intro} />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {users.personas.map((persona) => (
             <div key={persona.label} className="rounded-panel border border-line bg-paper-muted p-6">
               <p className="type-label">{persona.label}</p>
               <h3 className="mt-3 type-compact-subsection">{persona.title}</h3>
-              <div className="mt-4">
+              <div className="mt-2">
                 <DotList items={persona.points} />
               </div>
             </div>
           ))}
         </div>
-        {/* No rule here (unlike the other "next sub-topic" transitions in
-            this file) — needs is a direct continuation of the two personas
-            just above it, not a real pivot in content type the way
-            research→decisions or Primary→Supporting are. Plain mt-10
-            (the ordinary content-group spacing) reads as the honest
-            relationship without a divider claiming more of a break than
-            actually exists. */}
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-6 max-w-3xl">
           <p className="type-body font-semibold">{users.needsIntro}</p>
-          <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+          <ul className="mt-2 grid gap-x-8 gap-y-2 sm:grid-cols-2">
             {users.needs.map((need) => (
               <li key={need} className="flex gap-2 type-body">
                 <Dot />
@@ -538,7 +509,7 @@ function VirtualCoachCaseStudy() {
           drift at the source. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="What the research told me" subtitle={research.intro} />
-        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+        <div className="mt-6 grid gap-10 sm:grid-cols-3">
           {research.stats.map((stat) => (
             <StatCallout key={stat.value + stat.label} {...stat} />
           ))}
@@ -552,9 +523,9 @@ function VirtualCoachCaseStudy() {
             the mapping itself doesn't — same full-width treatment
             "Where the platform fell short" uses below, since it's a
             table-like composition, not running text. */}
-        <div className="mt-14 border-t border-line pt-10">
+        <div className="mt-6 border-t border-line pt-6">
           <p className="max-w-3xl type-body">{decisions.intro}</p>
-          <div className="mt-8">
+          <div className="mt-6">
             <EvidenceResponse
               heading={{ left: 'Research insight', right: 'Design response' }}
               pairs={decisionPairs}
@@ -581,7 +552,7 @@ function VirtualCoachCaseStudy() {
           <SectionTitle title="Mapping the experience" subtitle={flow.intro} />
         </Container>
         <Container size="wide">
-          <div className="mt-8 overflow-hidden rounded-panel border border-line bg-paper-muted shadow-soft">
+          <div className="mt-6 overflow-hidden rounded-panel border border-line bg-paper-muted shadow-soft">
             <div className="aspect-[16/9]">
               <ImagePlaceholder label="User flow diagram — final Figma asset to be added" />
             </div>
@@ -612,7 +583,7 @@ function VirtualCoachCaseStudy() {
           <SectionTitle title="Designing how users learn" subtitle={learningSystem.intro} />
         </Container>
         <Container size="wide">
-          <div className="mt-12">
+          <div className="mt-6">
             <LearningLoopDiagram steps={learningSystem.loop} />
           </div>
         </Container>
@@ -623,20 +594,8 @@ function VirtualCoachCaseStudy() {
           chapter itself covers three ideas — the six-level structure,
           the four motivation mechanics, and the two supporting features
           — which "Building progression" alone no longer described).
-          H2 (via SectionTitle) → three H3 subsections, one shared
-          `<Section>` (verified: this was already a single Section
-          wrapping all three subsection `<div>`s as siblings, not three
-          separate top-level sections — the "feels like four unrelated
-          sections" complaint was a spacing/divider problem, not a DOM
-          structure one). Building progression's own entry is `mt-14
-          pt-10` — breathing room only, no `border-t`, since a divider
-          directly under the chapter's own intro read as the chapter
-          closing before its first child even began. Motivation mechanics
-          and Supporting the core loop keep their own `mt-14 border-t
-          border-line pt-10` entries — real internal separators between
-          three peer subsections, not a parent→child transition, so a
-          line is the right call there. All three share `text-xl font-
-          semibold` heading → `mt-2` intro → their own content. Three
+          The three H3s share an 8px gap to their introductions.
+          Dividers separate the peer subsections. Three
           internal tiers, one chapter: Primary (Levels, `lg`) → Motivation
           mechanics → Supporting the core loop. Hierarchy is explicit in
           scale, not just order:
@@ -667,29 +626,7 @@ function VirtualCoachCaseStudy() {
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Designing for motivation" subtitle={learningSystem.motivationIntro} />
 
-        {/* Building progression — the chapter's first subsection (was the
-            chapter's own title/subtitle; now one level down, same
-            `mt-14 border-t border-line pt-10` entry + `text-xl font-
-            semibold` heading + `mt-2` intro pattern Motivation mechanics
-            and Supporting the core loop already use below it, so all
-            three read as siblings under "Designing for motivation" —
-            same heading size/weight, same spacing before the subsection,
-            same spacing between heading and intro. `mt-8` on the content
-            grid below (was `mt-12`, the old chapter-heading-to-content
-            gap) matches Motivation mechanics' own intro→content gap now
-            that this is a subsection intro, not a chapter one.
-            No `border-t` here (unlike the entries below it) — a divider
-            directly under the chapter's own intro read as the chapter
-            closing before its first subsection even began, the opposite
-            of "these three belong to one parent." `mt-14 pt-10` (96px
-            total) is kept as plain breathing room instead — enough to
-            read as a deliberate parent→child step down, not a same-level
-            sibling gap, without a line asserting a full section break
-            that isn't there yet. The dividers between Motivation
-            mechanics and Supporting the core loop stay — those really
-            are internal separators between three peer subsections, not
-            a parent-to-child transition. */}
-        <div className="mt-14 pt-10">
+        <div className="mt-6">
           <h3 className="type-subsection">Building progression</h3>
           <p className="mt-2 max-w-2xl type-body">{learningSystem.levelsIntro}</p>
 
@@ -728,7 +665,7 @@ function VirtualCoachCaseStudy() {
             column to the phone's own width, not a fraction of the row —
             fractional columns previously left ~100px of dead space on
             each side of the 256px phone inside an oversized column. */}
-          <div className="mt-8 grid gap-8 lg:grid-cols-[auto_1fr] lg:items-start">
+          <div className="mt-6 grid gap-8 lg:grid-cols-[auto_1fr] lg:items-start">
           <PhoneScreen
             screen={{
               ...screens.levels,
@@ -767,7 +704,7 @@ function VirtualCoachCaseStudy() {
             now two different, clearly separated blocks instead of one
             mixed together four times.
             This heading uses the same subsection role as Building progression. */}
-        <div className="mt-14 border-t border-line pt-10">
+        <div className="mt-6 border-t border-line pt-6">
           <h3 className="type-subsection">Motivation mechanics</h3>
           <p className="mt-2 max-w-2xl type-body">{motivation.intro}</p>
 
@@ -804,7 +741,7 @@ function VirtualCoachCaseStudy() {
               PhoneScreen's built-in placeholder at this exact same `md`/
               `mechanicAspect` footprint; wiring in the real screen later
               needs no layout change. */}
-          <div className="mt-8 grid grid-cols-[repeat(2,minmax(0,max-content))] items-start gap-x-6 gap-y-6 lg:grid-cols-[repeat(4,minmax(0,max-content))] lg:gap-x-10">
+          <div className="mt-6 grid grid-cols-[repeat(2,minmax(0,max-content))] items-start gap-x-6 gap-y-6 lg:grid-cols-[repeat(4,minmax(0,max-content))] lg:gap-x-10">
             {mechanicRows.map((row) => (
               <PhoneScreen
                 key={row.driver.label}
@@ -833,11 +770,6 @@ function VirtualCoachCaseStudy() {
               behaviour too: one column below `sm`, two at `sm:` and up —
               no separate tablet/mobile tuning needed since it's the same
               rule already proven to work at every width on that section.
-              `mt-14` above the grid (unchanged from the previous version)
-              stays Motivation-mechanics-specific — it marks the showcase-
-              →list transition this section has that "What I'd test
-              next" doesn't (no screenshots above its own grid), so
-              there's no equivalent value to match there.
               Typography inside each cell keeps Motivation mechanics' own
               hierarchy rather than copying "What I'd test next"'s literal
               3-line pattern (number/title/body) verbatim: the category
@@ -854,7 +786,7 @@ function VirtualCoachCaseStudy() {
               previous pass) — that data still exists in
               `motivation.achievementsExamples` for any future use, only
               this rendering of it is gone. */}
-          <div className="mt-14 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {mechanicRows.map((row, index) => (
               <div key={row.driver.label} className="border-t border-line pt-4">
                 <p className="type-label">
@@ -862,7 +794,7 @@ function VirtualCoachCaseStudy() {
                 </p>
                 <p className="mt-1 type-label">{row.driver.label}</p>
                 <p className="mt-1 type-compact-subsection">{row.driver.title}</p>
-                <p className="mt-1 type-body">{row.driver.body}</p>
+                <p className="mt-2 type-body">{row.driver.body}</p>
               </div>
             ))}
           </div>
@@ -929,11 +861,11 @@ function VirtualCoachCaseStudy() {
             not two sequential sections. No card/background/shadow on
             either pair — grouping still comes from spacing and
             alignment only. */}
-        <div className="mt-14 border-t border-line pt-10">
+        <div className="mt-6 border-t border-line pt-6">
           <h3 className="type-subsection">{beyondLesson.heading}</h3>
           <p className="mt-2 max-w-2xl type-body">{beyondLesson.sectionIntro}</p>
 
-          <div className="mt-10 grid grid-cols-1 gap-y-12 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
+          <div className="mt-6 grid grid-cols-1 gap-y-12 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
             <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
               <PhoneScreen screen={screens.habits} size="md" crop={{ aspect: mechanicAspect, focus: 0 }} />
               <div className="sm:pt-20">
@@ -941,7 +873,7 @@ function VirtualCoachCaseStudy() {
                   {beyondLesson.items[1].category}
                 </p>
                 <p className="mt-1 type-subsection">{beyondLesson.items[1].label}</p>
-                <p className="mt-1 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
+                <p className="mt-2 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
               </div>
             </div>
             <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
@@ -949,7 +881,7 @@ function VirtualCoachCaseStudy() {
               <div className="sm:pt-20">
                 <p className="type-label">{social.category}</p>
                 <p className="mt-1 type-subsection">{social.title}</p>
-                <p className="mt-1 max-w-3xs type-body">{social.intro}</p>
+                <p className="mt-2 max-w-3xs type-body">{social.intro}</p>
               </div>
             </div>
           </div>
@@ -987,7 +919,7 @@ function VirtualCoachCaseStudy() {
           alignment rather than into it — removed rather than re-tuned. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="From lesson to challenge" subtitle={lesson.intro} />
-        <div className="mt-12 grid gap-12 lg:grid-cols-[0.5fr_0.5fr] lg:items-start">
+        <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[0.5fr_0.5fr] lg:items-start">
           <Timeline items={lesson.steps} />
           <PhoneScreen
             screen={{
@@ -1019,7 +951,7 @@ function VirtualCoachCaseStudy() {
           aligned, so the nudge was working against it). */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
-        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-2 lg:items-start">
           <div>
             <p className="type-body">{coachV.intro}</p>
             <div className="mt-6">
@@ -1062,26 +994,26 @@ function VirtualCoachCaseStudy() {
             not a short scannable tag the way `needs`/achievement examples
             are. Matches the same caption treatment used for every other
             label on this page. */}
-        <p className="mt-6 type-label">{testing.badge}</p>
-        <p className="mt-6 max-w-2xl type-body">{testing.intro}</p>
-        <div className="mt-10 grid gap-10 sm:grid-cols-3">
+        <p className="mt-3 type-label">{testing.badge}</p>
+        <p className="mt-2 max-w-2xl type-body">{testing.intro}</p>
+        <div className="mt-6 grid gap-10 sm:grid-cols-3">
           {testing.stats.map((stat) => (
             <StatCallout key={stat.value} {...stat} />
           ))}
         </div>
         <p className="mt-6 type-caption">{testing.note}</p>
 
-        <div className="mt-14 max-w-2xl border-t border-line pt-10">
+        <div className="mt-6 max-w-2xl border-t border-line pt-6">
           <h3 className="type-compact-subsection">{testing.limitationsHeading}</h3>
-          <div className="mt-4">
+          <div className="mt-2">
             <DotList items={testing.limitations} />
           </div>
         </div>
 
-        <div className="mt-14 border-t border-line pt-10">
+        <div className="mt-6 border-t border-line pt-6">
           <h3 className="type-compact-subsection">Where the platform fell short</h3>
-          <p className="mt-3 max-w-2xl type-body">{prototypeLimitations.intro}</p>
-          <div className="mt-8">
+          <p className="mt-2 max-w-2xl type-body">{prototypeLimitations.intro}</p>
+          <div className="mt-6">
             <EvidenceResponse heading={{ left: 'Designed experience', right: 'Prototype limitation' }} pairs={limitationPairs} />
           </div>
           {/* Was six bordered Badge pills — stronger than six short
@@ -1092,11 +1024,11 @@ function VirtualCoachCaseStudy() {
               comparable short list — communicates the same six items,
               quieter, and consistent with an existing pattern rather
               than a new one. */}
-          <div className="mt-10 max-w-2xl">
+          <div className="mt-6 max-w-2xl">
             <p className="type-label">
               Also planned, but not functional in the prototype
             </p>
-            <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            <ul className="mt-2 grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {prototypeLimitations.extra.map((item) => (
                 <li key={item} className="flex gap-2 type-body">
                   <Dot />
@@ -1110,25 +1042,20 @@ function VirtualCoachCaseStudy() {
 
       {/* 11 — Original → Redesign (Then/Now) — the pivot: everything
           above is the original project, everything below is the response
-          to it. mt-16/sm:mt-20 → mt-12/sm:mt-14 above the then/now grid —
-          still visibly more than the sitewide "next content block"
-          rhythm (mt-10/mt-12), so the boxes still read as a deliberate
-          beat, just not far enough below the intro paragraph to feel
-          like a second, disconnected section. Then/Now styling itself is
-          unchanged — same accent-tinted "Now" card, same content. */}
+          to it. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Revisiting Virtual Coach" />
-        <div className="mt-10 max-w-2xl space-y-4">
+        <div className="mt-3 max-w-2xl space-y-4">
           {revisit.body.map((paragraph) => (
             <p key={paragraph} className="type-body">
               {paragraph}
             </p>
           ))}
         </div>
-        <div className="mt-12 grid gap-6 sm:mt-14 sm:grid-cols-2">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <div className="rounded-panel border border-line p-6">
             <p className="type-label">{revisit.then.label}</p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-2">
               {revisit.then.items.map((item) => (
                 <li key={item} className="type-body">
                   {item}
@@ -1138,7 +1065,7 @@ function VirtualCoachCaseStudy() {
           </div>
           <div className="rounded-panel border border-accent-dark/30 bg-accent-soft/30 p-6">
             <p className="type-label text-accent-dark">{revisit.now.label}</p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-2">
               {revisit.now.items.map((item) => (
                 <li key={item} className="type-body">
                   {item}
@@ -1200,7 +1127,7 @@ function VirtualCoachCaseStudy() {
           <SectionTitle title="The redesigned interface" subtitle={showcase.intro} />
         </Container>
         <Container size="breakout">
-          <div className="mt-14 grid grid-cols-[repeat(1,max-content)] justify-center gap-x-8 gap-y-10 sm:mt-16 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-[repeat(4,max-content)]">
+          <div className="mt-6 grid grid-cols-[repeat(1,max-content)] justify-center gap-x-8 gap-y-10 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-[repeat(4,max-content)]">
             {showcase.screens.map((item) => (
               <figure key={item.key} className="text-center">
                 <PhoneScreen
@@ -1235,16 +1162,12 @@ function VirtualCoachCaseStudy() {
           this and Reflection are the closing beat. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="What I'd test next" subtitle={nextSteps.intro} />
-        {/* mt-12 → mt-8: a small reduction, this section's own quieter
-            role (a deliberate decompression right after the climax) reads
-            better with the grid following its intro a little more
-            closely — the grid's own gap-y-6 between items is untouched. */}
-        <div className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {nextSteps.items.map((question, index) => (
             <div key={question.label} className="border-t border-line pt-4">
               <p className="type-label">{String(index + 1).padStart(2, '0')}</p>
               <p className="mt-1 type-compact-subsection">{question.label}</p>
-              <p className="mt-1 type-body">{question.body}</p>
+              <p className="mt-2 type-body">{question.body}</p>
             </div>
           ))}
         </div>
@@ -1253,7 +1176,7 @@ function VirtualCoachCaseStudy() {
       {/* No background override — 'default' is already ReflectionSection's
           own default, matching "What I'd test next" right above it as the
           closing background group. */}
-      <ReflectionSection {...reflection} />
+      <ReflectionSection {...reflection} compactSpacing />
       <ContactCta />
     </>
   )

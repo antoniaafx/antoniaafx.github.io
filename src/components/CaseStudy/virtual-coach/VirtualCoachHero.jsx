@@ -1,5 +1,4 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { Link } from 'react-router-dom'
 import Section from '../../Section'
 import { fadeInUp, staggerContainer } from '../../../lib/motion'
 import { hero } from '../../../data/virtualCoach'
@@ -17,10 +16,7 @@ import { hero } from '../../../data/virtualCoach'
 // bottom padding the same value as this case study's later chapter→chapter
 // transitions. No "Academic Group Project → Independent Redesign"
 // positioning line here — that attribution is stated in prose in "Where it
-// started" right below instead. Back link → h1 is `mt-6`, the same gap
-// the back link itself already had above the section's own content start
-// — a plain "related-content" step now that there's no label between them
-// to anchor a tighter `mt-3`.
+// started" right below instead.
 function VirtualCoachHero() {
   const shouldReduceMotion = useReducedMotion()
   const containerMotion = shouldReduceMotion
@@ -31,16 +27,7 @@ function VirtualCoachHero() {
   return (
     <Section animate={false} spacing="caseHero">
       <motion.div {...containerMotion}>
-        <motion.div {...itemMotion}>
-          {/* Same destination as CaseHero's back link — the homepage's
-              Work section, not the hidden standalone /projects route. */}
-          <Link to="/#work" className="inline-flex items-center gap-1.5 type-button-sm text-ink-muted hover:text-ink">
-            <span aria-hidden="true">←</span>
-            Back to work
-          </Link>
-        </motion.div>
-
-        <motion.h1 {...itemMotion} className="mt-6 max-w-3xl type-page-title">
+        <motion.h1 {...itemMotion} className="max-w-3xl type-page-title">
           {hero.title}
         </motion.h1>
         <motion.p {...itemMotion} className="mt-6 max-w-2xl type-lead">
