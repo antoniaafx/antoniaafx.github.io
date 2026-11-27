@@ -18,16 +18,16 @@ function AboutHero() {
     <Section animate={false} spacing="hero">
       <motion.div {...containerMotion} className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <motion.p {...itemMotion} className="text-caption font-medium uppercase tracking-wide text-ink-muted">
+          <motion.p {...itemMotion} className="type-label">
             About
           </motion.p>
-          <motion.h1 {...itemMotion} className="mt-4 text-display-md sm:text-display-lg">
+          <motion.h1 {...itemMotion} className="mt-4 type-page-title">
             Hi, I'm Antonia.
           </motion.h1>
-          <motion.p {...itemMotion} className="mt-2 text-xl font-medium text-ink">
+          <motion.p {...itemMotion} className="mt-2 type-subsection">
             Junior UX/UI Designer
           </motion.p>
-          <motion.p {...itemMotion} className="mt-6 max-w-md text-lg text-ink-soft">
+          <motion.p {...itemMotion} className="mt-6 max-w-md type-lead">
             I'm currently studying Communications and Internet Studies at Cyprus University of Technology. I care
             about solving real problems and building digital experiences that feel intuitive and easy to use.
           </motion.p>

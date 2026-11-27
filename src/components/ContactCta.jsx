@@ -12,8 +12,8 @@ function ContactCta({ eyebrow }) {
   return (
     <Section background="ink" spacing="chapter">
       <div className="mx-auto max-w-2xl text-center">
-        {eyebrow && <p className="text-caption font-medium uppercase tracking-wide text-paper/80">{eyebrow}</p>}
-        <h2 className={`text-display-sm text-paper sm:text-display-md ${eyebrow ? 'mt-3' : ''}`}>
+        {eyebrow && <p className="type-label text-paper/70">{eyebrow}</p>}
+        <h2 className={`type-section-title text-paper ${eyebrow ? 'mt-3' : ''}`}>
           Let's build something great together.
         </h2>
         {/* No subtitle here — that copy (internship/junior-role framing)

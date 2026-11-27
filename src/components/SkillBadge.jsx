@@ -5,7 +5,7 @@
 function SkillBadge({ label }) {
   return (
     <div className="rounded-panel border border-line bg-paper p-5 transition-shadow duration-200 hover:shadow-soft">
-      <p className="font-medium text-ink">{label}</p>
+      <p className="type-compact-subsection">{label}</p>
     </div>
   )
 }

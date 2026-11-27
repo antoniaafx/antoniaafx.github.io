@@ -78,17 +78,12 @@ function HeroCanvas() {
 
             <div className="flex flex-col items-start pt-1">
               <p className="font-display text-xl font-medium tracking-tight text-ink sm:text-2xl">Antonia Afx</p>
-              <p className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-ink-muted sm:text-xs">
+              <p className="mt-1 type-label">
                 UX/UI Designer
               </p>
               <span aria-hidden="true" className="mt-2.5 h-px w-8 bg-line" />
 
-              {/* font-semibold, not the h1 default of font-bold — this is a
-                  small, in-card mockup headline (text-lg growing to
-                  text-display-sm at most), not a true page hero; 700 read
-                  too heavy at that compact size, so it opts down to match
-                  H2's weight instead. See the h1 rule in index.css. */}
-              <h1 className="mt-6 max-w-md font-display text-lg font-semibold leading-snug text-ink sm:text-xl md:text-2xl lg:text-display-sm">
+              <h1 className="mt-6 max-w-md type-home-hero">
                 I design thoughtful digital experiences through research, strategy, and human-centred design.
               </h1>
 

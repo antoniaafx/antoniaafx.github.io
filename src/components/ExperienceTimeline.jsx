@@ -7,7 +7,7 @@ function DetailList({ items }) {
   return (
     <ul className="space-y-2">
       {items.map((item, index) => (
-        <li key={index} className="flex gap-2 text-ink-soft">
+        <li key={index} className="flex gap-2 type-body">
           <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
           {item}
         </li>
@@ -30,7 +30,7 @@ function experienceDetails(item) {
       {hasResponsibilities && <DetailList items={item.responsibilities} />}
       {hasAchievements && (
         <div>
-          <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Key achievements</p>
+          <p className="type-label">Key achievements</p>
           <div className="mt-2">
             <DetailList items={item.achievements} />
           </div>
@@ -43,8 +43,8 @@ function experienceDetails(item) {
 function educationDetails(item) {
   if (!item.courses?.length) return null
   return (
-    <p className="text-ink-soft">
-      <span className="text-caption font-medium uppercase tracking-wide text-ink-muted">Relevant courses: </span>
+    <p className="type-body">
+      <span className="type-label">Relevant courses: </span>
       {item.courses.join(' · ')}
     </p>
   )

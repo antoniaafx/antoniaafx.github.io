@@ -22,14 +22,7 @@
 // distinction is announced at the row it actually applies to, not only
 // available to a reader who keeps going to the very end.
 //
-// evidenceText uses `text-ink` (was `text-ink-soft`) — both this and
-// "Where the platform fell short" read as washed out with the muted tone,
-// since it sat directly beside `responseText`'s already-full-strength
-// `text-ink`/`font-medium`. Reusing the same `text-ink` the response side
-// (and e.g. Revisiting Virtual Coach's own "Now" column) already relies
-// on for its stronger tier — no new color token, no weight change on this
-// side, so the existing evidence/response weight distinction (font-medium
-// marks the response as the resulting decision) still holds.
+// Both columns use the body style, with semibold emphasis for responses.
 function Connector() {
   return (
     <span aria-hidden="true" className="flex items-center justify-center text-ink-muted">
@@ -44,9 +37,9 @@ function EvidenceResponse({ heading, pairs, footnote }) {
     <div>
       {heading && (
         <div className="hidden border-b border-line pb-2 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-6">
-          <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{heading.left}</p>
+          <p className="type-label">{heading.left}</p>
           <span aria-hidden="true" />
-          <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{heading.right}</p>
+          <p className="type-label">{heading.right}</p>
         </div>
       )}
       <div className="divide-y divide-line border-y border-line sm:border-t-0">
@@ -55,7 +48,7 @@ function EvidenceResponse({ heading, pairs, footnote }) {
             key={pair.evidenceText}
             className="grid gap-3 py-6 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-6"
           >
-            <p className="text-ink">
+            <p className="type-body">
               {pair.evidenceText}
               {pair.flag && (
                 <sup className="ml-0.5 font-medium text-accent-dark">
@@ -64,11 +57,11 @@ function EvidenceResponse({ heading, pairs, footnote }) {
               )}
             </p>
             <Connector />
-            <p className="font-medium text-ink">{pair.responseText}</p>
+            <p className="type-body font-semibold">{pair.responseText}</p>
           </div>
         ))}
       </div>
-      {footnote && <p className="mt-4 text-sm text-ink-muted">{footnote}</p>}
+      {footnote && <p className="mt-4 type-caption">{footnote}</p>}
     </div>
   )
 }

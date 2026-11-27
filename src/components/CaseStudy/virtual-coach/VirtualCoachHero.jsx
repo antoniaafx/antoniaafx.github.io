@@ -40,29 +40,29 @@ function VirtualCoachHero() {
           </Link>
         </motion.div>
 
-        <motion.h1 {...itemMotion} className="mt-6 max-w-3xl text-display-md sm:text-display-lg">
+        <motion.h1 {...itemMotion} className="mt-6 max-w-3xl type-page-title">
           {hero.title}
         </motion.h1>
-        <motion.p {...itemMotion} className="mt-6 max-w-2xl text-lg text-ink-soft">
+        <motion.p {...itemMotion} className="mt-6 max-w-2xl type-lead">
           {hero.subtitle}
         </motion.p>
 
         <motion.dl {...itemMotion} className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           <div>
-            <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Role</dt>
-            <dd className="mt-1 text-sm text-ink-soft">{hero.role}</dd>
+            <dt className="type-label">Role</dt>
+            <dd className="mt-1 type-metadata-value">{hero.role}</dd>
           </div>
           <div>
-            <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Focus</dt>
-            <dd className="mt-1 text-sm text-ink-soft">{hero.focus}</dd>
+            <dt className="type-label">Focus</dt>
+            <dd className="mt-1 type-metadata-value">{hero.focus}</dd>
           </div>
           <div>
-            <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Tools</dt>
-            <dd className="mt-1 text-sm text-ink-soft">{hero.tools}</dd>
+            <dt className="type-label">Tools</dt>
+            <dd className="mt-1 type-metadata-value">{hero.tools}</dd>
           </div>
           <div>
-            <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Team</dt>
-            <dd className="mt-1 text-sm text-ink-soft">{hero.team}</dd>
+            <dt className="type-label">Team</dt>
+            <dd className="mt-1 type-metadata-value">{hero.team}</dd>
           </div>
         </motion.dl>
 

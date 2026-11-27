@@ -43,9 +43,9 @@ function CaseStudy() {
         noindex
       />
       <div className="mx-auto max-w-xl text-center">
-        <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Case study</p>
-        <h1 className="mt-4 text-display-sm">This case study isn't published yet.</h1>
-        <p className="mt-4 text-lg text-ink-soft">Check back soon, or explore the rest of the work.</p>
+        <p className="type-label text-accent-dark">Case study</p>
+        <h1 className="mt-4 type-page-title">This case study isn't published yet.</h1>
+        <p className="mt-4 type-lead">Check back soon, or explore the rest of the work.</p>
         <div className="mt-8 flex justify-center">
           <Button to="/#work" variant="primary">
             Back to work

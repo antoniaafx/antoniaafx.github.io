@@ -77,8 +77,7 @@ import {
 // climax exception just for a structural reason instead of a visual one.
 //
 // Subsection headings (persona titles, "Testing the original prototype"'s
-// two sub-headings, etc.) use one shared `font-sans font-medium
-// tracking-normal text-ink` h3 treatment — same tier Keg & Barrel's own
+// two sub-headings, etc.) use the shared `type-compact-subsection` role — same tier Keg & Barrel's own
 // subsections use. The "content block → next sub-topic" transition
 // (`border-t border-line pt-10`) is a uniform `mt-14` everywhere it
 // appears. Sections with both a heading and a body block ("What the
@@ -93,11 +92,11 @@ function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }
 
-function DotList({ items, textColor = 'text-ink-soft' }) {
+function DotList({ items }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item} className={`flex gap-2 ${textColor}`}>
+        <li key={item} className="flex gap-2 type-body">
           <Dot />
           {item}
         </li>
@@ -234,7 +233,7 @@ function LearningLoopDiagram({ steps }) {
               style={{ left: `${left}%`, top: `${top}%` }}
             >
               <div className="rounded-control border border-line bg-paper px-2.5 py-2 shadow-soft">
-                <span className="text-caption font-medium uppercase tracking-wide text-accent-dark">{index + 1}</span>
+                <span className="type-label text-accent-dark">{index + 1}</span>
                 <p className="mt-0.5 font-display text-sm font-semibold text-ink">{step.label}</p>
               </div>
             </li>
@@ -253,7 +252,7 @@ function LearningLoopDiagram({ steps }) {
             </div>
             <div className="pb-6">
               <p className="font-semibold text-ink">{step.label}</p>
-              <p className="mt-1 text-ink-soft">{step.description}</p>
+              <p className="mt-1 type-body">{step.description}</p>
             </div>
           </li>
         ))}
@@ -265,7 +264,7 @@ function LearningLoopDiagram({ steps }) {
           reading as an unrelated footnote rather than part of the model
           it's describing). Mobile keeps its original left-aligned
           treatment, matching the numbered list above it. */}
-      <p className="mt-4 text-sm text-ink-muted sm:mx-auto sm:mt-2.5 sm:max-w-sm sm:text-center md:max-w-md">
+      <p className="mt-4 type-caption sm:mx-auto sm:mt-2.5 sm:max-w-sm sm:text-center md:max-w-md">
         <span aria-hidden="true">↻ </span>
         Reward leads back into the next level's Learn step.
       </p>
@@ -414,7 +413,7 @@ function VirtualCoachCaseStudy() {
         <div className="mt-10 grid gap-12 lg:grid-cols-[0.6fr_0.4fr] lg:items-start">
           <div className="max-w-2xl space-y-4">
             {context.intro.map((paragraph) => (
-              <p key={paragraph} className="text-ink-soft">
+              <p key={paragraph} className="type-body">
                 {paragraph}
               </p>
             ))}
@@ -422,8 +421,8 @@ function VirtualCoachCaseStudy() {
           <dl className="divide-y divide-line border-y border-line sm:border-0 sm:divide-y-0 sm:space-y-4">
             {context.facts.map((fact) => (
               <div key={fact.label} className="py-3 sm:border-t sm:border-line sm:py-3 sm:first:border-t-0 sm:first:pt-0">
-                <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">{fact.label}</dt>
-                <dd className="mt-1 text-ink-soft">{fact.value}</dd>
+                <dt className="type-label">{fact.label}</dt>
+                <dd className="mt-1 type-metadata-value">{fact.value}</dd>
               </div>
             ))}
           </dl>
@@ -456,16 +455,16 @@ function VirtualCoachCaseStudy() {
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="The challenge" />
         <div className="mt-10 max-w-3xl">
-          <p className="text-ink-soft">{challenge.body}</p>
-          <p className="mt-8 border-l-2 border-accent pl-6 text-lg font-medium leading-snug text-ink">{challenge.question}</p>
+          <p className="type-body">{challenge.body}</p>
+          <p className="mt-8 border-l-2 border-accent pl-6 type-lead font-semibold">{challenge.question}</p>
         </div>
         <div className="mt-12">
-          <p className="max-w-3xl text-ink-soft">To answer that, the experience needed to help users:</p>
+          <p className="max-w-3xl type-body">To answer that, the experience needed to help users:</p>
           <div className="mt-4 grid gap-8 sm:grid-cols-3">
             {challenge.objectives.map((objective) => (
               <div key={objective.label}>
-                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{objective.label}</p>
-                <p className="mt-2 text-ink-soft">{objective.body}</p>
+                <p className="type-label">{objective.label}</p>
+                <p className="mt-2 type-body">{objective.body}</p>
               </div>
             ))}
           </div>
@@ -496,8 +495,8 @@ function VirtualCoachCaseStudy() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {users.personas.map((persona) => (
             <div key={persona.label} className="rounded-panel border border-line bg-paper-muted p-6">
-              <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{persona.label}</p>
-              <h3 className="mt-3 font-sans font-medium tracking-normal text-ink">{persona.title}</h3>
+              <p className="type-label">{persona.label}</p>
+              <h3 className="mt-3 type-compact-subsection">{persona.title}</h3>
               <div className="mt-4">
                 <DotList items={persona.points} />
               </div>
@@ -512,10 +511,10 @@ function VirtualCoachCaseStudy() {
             relationship without a divider claiming more of a break than
             actually exists. */}
         <div className="mt-10 max-w-3xl">
-          <p className="font-medium text-ink">{users.needsIntro}</p>
+          <p className="type-body font-semibold">{users.needsIntro}</p>
           <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
             {users.needs.map((need) => (
-              <li key={need} className="flex gap-2 text-ink-soft">
+              <li key={need} className="flex gap-2 type-body">
                 <Dot />
                 {need}
               </li>
@@ -560,7 +559,7 @@ function VirtualCoachCaseStudy() {
             "Where the platform fell short" uses below, since it's a
             table-like composition, not running text. */}
         <div className="mt-14 border-t border-line pt-10">
-          <p className="max-w-3xl text-ink-soft">{decisions.intro}</p>
+          <p className="max-w-3xl type-body">{decisions.intro}</p>
           <div className="mt-8">
             <EvidenceResponse
               heading={{ left: 'Research insight', right: 'Design response' }}
@@ -697,8 +696,8 @@ function VirtualCoachCaseStudy() {
             are internal separators between three peer subsections, not
             a parent-to-child transition. */}
         <div className="mt-14 pt-10">
-          <h3 className="text-xl font-sans font-semibold tracking-normal text-ink">Building progression</h3>
-          <p className="mt-2 max-w-2xl text-ink-soft">{learningSystem.levelsIntro}</p>
+          <h3 className="type-subsection">Building progression</h3>
+          <p className="mt-2 max-w-2xl type-body">{learningSystem.levelsIntro}</p>
 
           {/* Primary. Levels is a long scroll capture (390×2265 — header,
             speech bubble, then 6 level badges + Boss Battle, each ~285px
@@ -748,7 +747,7 @@ function VirtualCoachCaseStudy() {
           <div className="max-w-md">
             <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {learningSystem.levelsList.map((level, index) => (
-                <li key={level} className="rounded-control border border-line px-3 py-2 text-sm text-ink-soft">
+                <li key={level} className="rounded-control border border-line px-3 py-2 type-body">
                   <span className="mr-1.5 text-ink-muted">{index + 1}.</span>
                   {level}
                 </li>
@@ -773,19 +772,10 @@ function VirtualCoachCaseStudy() {
             EXPLANATION (why each mechanism exists) — two different jobs,
             now two different, clearly separated blocks instead of one
             mixed together four times.
-            Heading promoted from a `text-caption` eyebrow to `text-xl
-            font-semibold` — still the site's own h3 tier (Inter, not the
-            Bricolage h1/h2 display face), just with an explicit size on
-            top of it, since every other h3 on this page inherits the
-            unstyled ~16px body size from the base layer. Motivation
-            mechanics carries real weight in this chapter's story now (a
-            four-screen showcase and a four-row explanation, not a couple
-            of short paragraphs), so it gets real heading presence —
-            still clearly smaller than "Building progression"'s own H2
-            (`text-3xl`/`text-display-sm`), not competing with it. */}
+            This heading uses the same subsection role as Building progression. */}
         <div className="mt-14 border-t border-line pt-10">
-          <h3 className="text-xl font-sans font-semibold tracking-normal text-ink">Motivation mechanics</h3>
-          <p className="mt-2 max-w-2xl text-ink-soft">{motivation.intro}</p>
+          <h3 className="type-subsection">Motivation mechanics</h3>
+          <p className="mt-2 max-w-2xl type-body">{motivation.intro}</p>
 
           {/* Layer 1 — the four-screen showcase. `size="md"` (see
               PhoneScreen.jsx) — a new tier between `smLg` and `lg`: with
@@ -873,12 +863,12 @@ function VirtualCoachCaseStudy() {
           <div className="mt-14 grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {mechanicRows.map((row, index) => (
               <div key={row.driver.label} className="border-t border-line pt-4">
-                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">
+                <p className="type-label">
                   {String(index + 1).padStart(2, '0')}
                 </p>
-                <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-ink">{row.driver.label}</p>
-                <p className="mt-1 font-medium text-ink">{row.driver.title}</p>
-                <p className="mt-1 text-ink-soft">{row.driver.body}</p>
+                <p className="mt-1 type-label">{row.driver.label}</p>
+                <p className="mt-1 type-compact-subsection">{row.driver.title}</p>
+                <p className="mt-1 type-body">{row.driver.body}</p>
               </div>
             ))}
           </div>
@@ -946,26 +936,26 @@ function VirtualCoachCaseStudy() {
             either pair — grouping still comes from spacing and
             alignment only. */}
         <div className="mt-14 border-t border-line pt-10">
-          <h3 className="text-xl font-sans font-semibold tracking-normal text-ink">{beyondLesson.heading}</h3>
-          <p className="mt-2 max-w-2xl text-ink-soft">{beyondLesson.sectionIntro}</p>
+          <h3 className="type-subsection">{beyondLesson.heading}</h3>
+          <p className="mt-2 max-w-2xl type-body">{beyondLesson.sectionIntro}</p>
 
           <div className="mt-10 grid grid-cols-1 gap-y-12 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
             <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
               <PhoneScreen screen={screens.habits} size="md" crop={{ aspect: mechanicAspect, focus: 0 }} />
               <div className="sm:pt-20">
-                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">
+                <p className="type-label">
                   {beyondLesson.items[1].category}
                 </p>
-                <p className="mt-1 text-lg font-semibold text-ink">{beyondLesson.items[1].label}</p>
-                <p className="mt-1 max-w-3xs text-ink-soft">{beyondLesson.items[1].body}</p>
+                <p className="mt-1 type-subsection">{beyondLesson.items[1].label}</p>
+                <p className="mt-1 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
               </div>
             </div>
             <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
               <PhoneScreen screen={screens.leaderboard} size="md" crop={{ aspect: mechanicAspect, focus: 0 }} />
               <div className="sm:pt-20">
-                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{social.category}</p>
-                <p className="mt-1 text-lg font-semibold text-ink">{social.title}</p>
-                <p className="mt-1 max-w-3xs text-ink-soft">{social.intro}</p>
+                <p className="type-label">{social.category}</p>
+                <p className="mt-1 type-subsection">{social.title}</p>
+                <p className="mt-1 max-w-3xs type-body">{social.intro}</p>
               </div>
             </div>
           </div>
@@ -1037,11 +1027,11 @@ function VirtualCoachCaseStudy() {
         <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
         <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
-            <p className="text-ink-soft">{coachV.intro}</p>
+            <p className="type-body">{coachV.intro}</p>
             <div className="mt-6">
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
                 {coachV.roles.map((role) => (
-                  <li key={role} className="flex gap-2 text-ink-soft">
+                  <li key={role} className="flex gap-2 type-body">
                     <Dot />
                     {role}
                   </li>
@@ -1053,7 +1043,7 @@ function VirtualCoachCaseStudy() {
             {coachV.states.map((state) => (
               <div key={state.key}>
                 <PhoneScreen screen={screens[state.key]} size="smLg" />
-                <p className="mt-2 text-center text-caption font-medium uppercase tracking-wide text-ink-muted">
+                <p className="mt-2 text-center type-caption">
                   {state.caption}
                 </p>
               </div>
@@ -1078,25 +1068,25 @@ function VirtualCoachCaseStudy() {
             not a short scannable tag the way `needs`/achievement examples
             are. Matches the same caption treatment used for every other
             label on this page. */}
-        <p className="mt-6 text-caption font-medium uppercase tracking-wide text-ink-muted">{testing.badge}</p>
-        <p className="mt-6 max-w-2xl text-ink-soft">{testing.intro}</p>
+        <p className="mt-6 type-label">{testing.badge}</p>
+        <p className="mt-6 max-w-2xl type-body">{testing.intro}</p>
         <div className="mt-10 grid gap-10 sm:grid-cols-3">
           {testing.stats.map((stat) => (
             <StatCallout key={stat.value} {...stat} />
           ))}
         </div>
-        <p className="mt-6 text-sm text-ink-muted">{testing.note}</p>
+        <p className="mt-6 type-caption">{testing.note}</p>
 
         <div className="mt-14 max-w-2xl border-t border-line pt-10">
-          <h3 className="font-sans font-medium tracking-normal text-ink">{testing.limitationsHeading}</h3>
+          <h3 className="type-compact-subsection">{testing.limitationsHeading}</h3>
           <div className="mt-4">
             <DotList items={testing.limitations} />
           </div>
         </div>
 
         <div className="mt-14 border-t border-line pt-10">
-          <h3 className="font-sans font-medium tracking-normal text-ink">Where the platform fell short</h3>
-          <p className="mt-3 max-w-2xl text-ink-soft">{prototypeLimitations.intro}</p>
+          <h3 className="type-compact-subsection">Where the platform fell short</h3>
+          <p className="mt-3 max-w-2xl type-body">{prototypeLimitations.intro}</p>
           <div className="mt-8">
             <EvidenceResponse heading={{ left: 'Designed experience', right: 'Prototype limitation' }} pairs={limitationPairs} />
           </div>
@@ -1109,12 +1099,12 @@ function VirtualCoachCaseStudy() {
               quieter, and consistent with an existing pattern rather
               than a new one. */}
           <div className="mt-10 max-w-2xl">
-            <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">
+            <p className="type-label">
               Also planned, but not functional in the prototype
             </p>
             <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
               {prototypeLimitations.extra.map((item) => (
-                <li key={item} className="flex gap-2 text-ink-soft">
+                <li key={item} className="flex gap-2 type-body">
                   <Dot />
                   {item}
                 </li>
@@ -1136,27 +1126,27 @@ function VirtualCoachCaseStudy() {
         <SectionTitle title="Revisiting Virtual Coach" />
         <div className="mt-10 max-w-2xl space-y-4">
           {revisit.body.map((paragraph) => (
-            <p key={paragraph} className="text-ink-soft">
+            <p key={paragraph} className="type-body">
               {paragraph}
             </p>
           ))}
         </div>
         <div className="mt-12 grid gap-6 sm:mt-14 sm:grid-cols-2">
           <div className="rounded-panel border border-line p-6">
-            <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{revisit.then.label}</p>
+            <p className="type-label">{revisit.then.label}</p>
             <ul className="mt-3 space-y-2">
               {revisit.then.items.map((item) => (
-                <li key={item} className="text-ink-soft">
+                <li key={item} className="type-body">
                   {item}
                 </li>
               ))}
             </ul>
           </div>
           <div className="rounded-panel border border-accent-dark/30 bg-accent-soft/30 p-6">
-            <p className="text-caption font-medium uppercase tracking-wide text-accent-dark">{revisit.now.label}</p>
+            <p className="type-label text-accent-dark">{revisit.now.label}</p>
             <ul className="mt-3 space-y-2">
               {revisit.now.items.map((item) => (
-                <li key={item} className="text-ink">
+                <li key={item} className="type-body">
                   {item}
                 </li>
               ))}
@@ -1226,8 +1216,8 @@ function VirtualCoachCaseStudy() {
                   className="mx-auto"
                   priority={item.key === 'home'}
                 />
-                <p className="mt-3 font-medium text-ink">{item.label}</p>
-                {item.sublabel && <p className="text-sm text-ink-soft">{item.sublabel}</p>}
+                <p className="mt-3 type-caption">{item.label}</p>
+                {item.sublabel && <p className="type-caption">{item.sublabel}</p>}
               </div>
             ))}
           </div>
@@ -1256,9 +1246,9 @@ function VirtualCoachCaseStudy() {
         <div className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {nextSteps.items.map((question, index) => (
             <div key={question.label} className="border-t border-line pt-4">
-              <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{String(index + 1).padStart(2, '0')}</p>
-              <p className="mt-1 font-medium text-ink">{question.label}</p>
-              <p className="mt-1 text-ink-soft">{question.body}</p>
+              <p className="type-label">{String(index + 1).padStart(2, '0')}</p>
+              <p className="mt-1 type-compact-subsection">{question.label}</p>
+              <p className="mt-1 type-body">{question.body}</p>
             </div>
           ))}
         </div>

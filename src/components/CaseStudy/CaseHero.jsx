@@ -39,14 +39,14 @@ function CaseHero({ title, description, role, timeline, tools = [], responsibili
           </Link>
         </motion.div>
 
-        <motion.p {...itemMotion} className="mt-6 text-caption font-medium uppercase tracking-wide text-accent-dark">
+        <motion.p {...itemMotion} className="mt-6 type-label text-accent-dark">
           Case Study
         </motion.p>
-        <motion.h1 {...itemMotion} className="mt-3 max-w-3xl text-display-md sm:text-display-lg">
+        <motion.h1 {...itemMotion} className="mt-3 max-w-3xl type-page-title">
           {title}
         </motion.h1>
         {description && (
-          <motion.p {...itemMotion} className="mt-6 max-w-2xl text-lg text-ink-soft">
+          <motion.p {...itemMotion} className="mt-6 max-w-2xl type-lead">
             {description}
           </motion.p>
         )}
@@ -54,26 +54,26 @@ function CaseHero({ title, description, role, timeline, tools = [], responsibili
         <motion.dl {...itemMotion} className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           {role && (
             <div>
-              <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Role</dt>
-              <dd className="mt-1 text-sm text-ink-soft">{role}</dd>
+              <dt className="type-label">Role</dt>
+              <dd className="mt-1 type-metadata-value">{role}</dd>
             </div>
           )}
           {timeline && (
             <div>
-              <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Timeline</dt>
-              <dd className="mt-1 text-sm text-ink-soft">{timeline}</dd>
+              <dt className="type-label">Timeline</dt>
+              <dd className="mt-1 type-metadata-value">{timeline}</dd>
             </div>
           )}
           {tools.length > 0 && (
             <div>
-              <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Tools</dt>
-              <dd className="mt-1 text-sm text-ink-soft">{tools.join(' · ')}</dd>
+              <dt className="type-label">Tools</dt>
+              <dd className="mt-1 type-metadata-value">{tools.join(' · ')}</dd>
             </div>
           )}
           {responsibilities && (
             <div>
-              <dt className="text-caption font-medium uppercase tracking-wide text-ink-muted">Responsibilities</dt>
-              <dd className="mt-1 max-w-xs text-sm text-ink-soft">{responsibilities}</dd>
+              <dt className="type-label">Responsibilities</dt>
+              <dd className="mt-1 max-w-xs type-metadata-value">{responsibilities}</dd>
             </div>
           )}
         </motion.dl>

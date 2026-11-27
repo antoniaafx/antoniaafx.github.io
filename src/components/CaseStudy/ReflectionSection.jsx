@@ -33,8 +33,8 @@ function ReflectionSection({ challenges, learned, improve, background = 'default
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {blocks.map((block) => (
           <div key={block.label} className="rounded-panel border border-line p-6">
-            <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{block.label}</p>
-            <p className="mt-3 text-ink-soft">{block.text}</p>
+            <p className="type-label">{block.label}</p>
+            <p className="mt-3 type-body">{block.text}</p>
           </div>
         ))}
       </div>

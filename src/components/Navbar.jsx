@@ -19,7 +19,7 @@ const NAV_LINKS = [
 const SECTION_IDS = NAV_LINKS.map((link) => link.id)
 
 const desktopLinkClasses = (isActive) =>
-  `inline-block py-2 text-sm font-medium transition-colors ${isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'}`
+  `inline-block py-2 type-navigation transition-colors ${isActive ? 'text-ink' : 'hover:text-ink'}`
 
 // Left-edge accent bar marks the active item (a colored index-tab flag,
 // not an underline) — `border-transparent` on every other state so the
@@ -30,8 +30,8 @@ const desktopLinkClasses = (isActive) =>
 // size/line-height are untouched, only the padding grew, so this is a
 // larger hit area with no visual size change to the label itself.
 const mobileLinkClasses = (isActive) =>
-  `block border-l-2 py-3 pl-5 text-base font-medium transition-colors ${
-    isActive ? 'border-accent text-ink' : 'border-transparent text-ink-muted hover:border-line hover:text-ink'
+  `block border-l-2 py-3 pl-5 type-navigation transition-colors ${
+    isActive ? 'border-accent text-ink' : 'border-transparent hover:border-line hover:text-ink'
   }`
 
 // Lightweight scroll-spy — only active while on "/" (elsewhere these
@@ -136,7 +136,7 @@ function Navbar() {
             <Link
               to="/"
               onClick={handleWordmarkClick}
-              className="font-display text-lg font-medium tracking-tight text-ink"
+              className="type-wordmark"
             >
               Antonia Afx
             </Link>

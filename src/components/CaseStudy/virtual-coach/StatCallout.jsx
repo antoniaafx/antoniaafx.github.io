@@ -10,8 +10,8 @@ function StatCallout({ value, label, note }) {
   return (
     <div>
       <p className="font-sans text-4xl font-semibold tabular-nums text-accent-dark sm:text-5xl">{value}</p>
-      <p className="mt-2 text-ink-soft">{label}</p>
-      {note && <p className="mt-2 text-sm font-medium text-ink">{note}</p>}
+      <p className="mt-2 type-body">{label}</p>
+      {note && <p className="mt-2 type-caption">{note}</p>}
     </div>
   )
 }

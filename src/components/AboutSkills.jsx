@@ -17,7 +17,7 @@ function SkillGroup({ label, items }) {
 
   return (
     <div>
-      <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">{label}</p>
+      <p className="type-label">{label}</p>
       <motion.ul
         initial={shouldReduceMotion ? undefined : 'hidden'}
         whileInView={shouldReduceMotion ? undefined : 'visible'}

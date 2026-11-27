@@ -196,7 +196,7 @@ function ContactForm() {
       <input type="hidden" name="_subject" value="New message from your portfolio" />
 
       <div>
-        <label htmlFor={nameId} className="text-caption font-medium uppercase tracking-wide text-ink-muted">
+        <label htmlFor={nameId} className="type-label">
           Your name
         </label>
         <input
@@ -216,7 +216,7 @@ function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor={emailId} className="text-caption font-medium uppercase tracking-wide text-ink-muted">
+        <label htmlFor={emailId} className="type-label">
           Your email
         </label>
         <input
@@ -236,7 +236,7 @@ function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor={messageId} className="text-caption font-medium uppercase tracking-wide text-ink-muted">
+        <label htmlFor={messageId} className="type-label">
           Your message
         </label>
         <textarea
@@ -263,7 +263,7 @@ function ContactForm() {
             <WarningIcon />
           </span>
           Something went wrong sending your message. Please try again, or email me directly at{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent-dark underline-offset-4 hover:underline">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="type-inline-link underline-offset-4 hover:underline">
             {CONTACT_EMAIL}
           </a>
           .

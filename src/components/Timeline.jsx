@@ -23,12 +23,12 @@ function Timeline({ items = [], markerColor = 'bg-ink-muted' }) {
           </div>
           <div className="flex-1 pb-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="text-xl sm:text-2xl">{item.label}</h3>
+              <h3 className="type-subsection">{item.label}</h3>
               {item.meta && (
-                <span className="text-caption font-medium uppercase tracking-wide text-ink-muted">{item.meta}</span>
+                <span className="type-label">{item.meta}</span>
               )}
             </div>
-            {item.description && <p className="mt-2 max-w-2xl text-ink-soft">{item.description}</p>}
+            {item.description && <p className="mt-2 max-w-2xl type-body">{item.description}</p>}
             {item.image && (
               <div className="mt-5 max-w-2xl">
                 <ImageGallery images={[{ src: item.image, caption: item.label }]} />

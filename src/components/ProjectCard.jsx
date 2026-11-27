@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom'
 //
 // Reduced to exactly what was asked for — image, title, one line, "Open
 // Project →" — nothing else. No project number or category tab.
-function ProjectCard({ id, title, description, problemStatement, heroImage }) {
+function ProjectCard({ id, title, description, problemStatement, heroImage, heading: Heading = 'h3' }) {
   const summary = problemStatement || description
 
   return (
@@ -43,17 +43,17 @@ function ProjectCard({ id, title, description, problemStatement, heroImage }) {
           aria-hidden="true"
           className="flex aspect-[3/2] items-center justify-center bg-paper-muted"
         >
-          <span className="text-caption font-medium uppercase tracking-wide text-ink-muted">Preview coming soon</span>
+          <span className="type-label">Preview coming soon</span>
         </div>
       )}
 
       <div className="p-5 sm:p-6">
-        <h3 className="text-xl">{title}</h3>
+        <Heading className="type-subsection">{title}</Heading>
         {/* `line-clamp-1`, not 2 — "one concise sentence" is a hard rule
             here, enforced in CSS with an ellipsis fallback rather than
             relying on every project's copy happening to already be short
             enough. */}
-        {summary && <p className="mt-1.5 line-clamp-1 text-ink-soft">{summary}</p>}
+        {summary && <p className="mt-1.5 line-clamp-1 type-body">{summary}</p>}
 
         {/* Stretched-link pattern: the whole cover is hoverable, so the
             whole cover should be clickable — one real anchor whose hit
@@ -61,7 +61,7 @@ function ProjectCard({ id, title, description, problemStatement, heroImage }) {
             link wrapping the card. */}
         <Link
           to={`/projects/${id}`}
-          className="mt-4 flex w-fit items-center gap-1.5 text-sm font-medium text-accent-dark underline-offset-4 hover:underline after:absolute after:inset-0 after:z-20 after:content-['']"
+          className="mt-4 flex w-fit items-center gap-1.5 text-sm font-medium type-inline-link underline-offset-4 hover:underline after:absolute after:inset-0 after:z-20 after:content-['']"
         >
           Open Project
           <span aria-hidden="true">→</span>

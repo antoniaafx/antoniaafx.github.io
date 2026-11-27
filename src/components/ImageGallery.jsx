@@ -23,7 +23,7 @@ function ImageGallery({ images = [] }) {
             )}
           </div>
           {img.caption && (
-            <figcaption className="border-t border-line px-4 py-3 text-sm text-ink-soft">{img.caption}</figcaption>
+            <figcaption className="border-t border-line px-4 py-3 type-caption">{img.caption}</figcaption>
           )}
         </figure>
       ))}

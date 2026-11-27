@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 // Link, and the reduced-motion media query in index.css already disables it
 // for users who ask for less motion.
 const BASE =
-  'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium ' +
+  'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control ' +
   'cursor-pointer transition-[transform,background-color,color,border-color] duration-150 ease-out ' +
   'hover:scale-[1.015] active:scale-[0.98] ' +
   'disabled:opacity-50 disabled:pointer-events-none disabled:hover:scale-100'
@@ -28,9 +28,9 @@ const VARIANTS = {
 }
 
 const SIZES = {
-  sm: 'text-sm px-4 py-2',
-  md: 'text-[0.9375rem] px-5 py-2.5',
-  lg: 'text-base px-6 py-3',
+  sm: 'type-button-sm px-4 py-2',
+  md: 'type-button px-5 py-2.5',
+  lg: 'type-button-lg px-6 py-3',
 }
 
 const Button = forwardRef(function Button(

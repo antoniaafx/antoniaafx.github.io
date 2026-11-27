@@ -11,8 +11,8 @@
 // Defaults to false.
 function ContactCard({ label, value, href, onDark = false }) {
   const isExternal = href?.startsWith('http')
-  const labelColor = onDark ? 'text-paper/60' : 'text-ink-muted'
-  const valueColor = onDark ? 'text-paper' : 'text-ink'
+  const labelColor = onDark ? 'text-paper/70' : ''
+  const valueColor = onDark ? 'text-paper' : ''
   const surface = onDark
     ? 'border-paper/15 bg-paper/5 hover:border-paper/30 hover:bg-paper/10'
     : 'border-line bg-paper hover:border-ink/30 hover:bg-paper-muted'
@@ -24,8 +24,8 @@ function ContactCard({ label, value, href, onDark = false }) {
       rel={isExternal ? 'noopener noreferrer' : undefined}
       className={`block cursor-pointer rounded-panel border p-4 transition-colors duration-150 sm:p-5 ${surface}`}
     >
-      <p className={`text-caption font-medium uppercase tracking-wide ${labelColor}`}>{label}</p>
-      <p className={`mt-1 break-words font-medium ${valueColor}`}>
+      <p className={`type-label ${labelColor}`}>{label}</p>
+      <p className={`mt-1 break-words type-metadata-value ${valueColor}`}>
         {value}
         {isExternal && <span className="sr-only"> (opens in new tab)</span>}
       </p>

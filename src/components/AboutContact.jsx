@@ -70,7 +70,7 @@ function AboutContact() {
                 compete with the section's own dark, textured
                 background. */}
             <div className="-rotate-[0.3deg] rounded-panel border border-line bg-paper p-5 shadow-soft sm:p-6">
-              <p className="text-caption font-medium uppercase tracking-wide text-ink-muted">Leave me a note</p>
+              <p className="type-label">Leave me a note</p>
               <div className="mt-3">
                 <ContactForm />
               </div>

@@ -107,7 +107,7 @@ function HeroWireframeLayer({ contentPadding }) {
             </div>
 
             <div className="relative mt-1">
-              <p aria-hidden="true" className="invisible text-[0.6875rem] font-semibold uppercase tracking-wide sm:text-xs">
+              <p aria-hidden="true" className="invisible type-label">
                 UX/UI Designer
               </p>
               <span className="absolute left-0 top-0 h-2 w-16 rounded-full bg-line" />
@@ -116,12 +116,12 @@ function HeroWireframeLayer({ contentPadding }) {
             <span className="mt-2.5 h-px w-8 bg-line" />
 
             <div className="relative mt-6 max-w-md">
-              <h1
+              <p
                 aria-hidden="true"
-                className="invisible font-display text-lg font-semibold leading-snug sm:text-xl md:text-2xl lg:text-display-sm"
+                className="invisible type-home-hero"
               >
                 I design thoughtful digital experiences through research, strategy, and human-centred design.
-              </h1>
+              </p>
               <div className="absolute left-0 top-0 space-y-2">
                 <span className="block h-2 w-56 rounded-full bg-line" />
                 <span className="block h-2 w-48 rounded-full bg-line" />

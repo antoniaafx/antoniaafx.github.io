@@ -8,27 +8,8 @@ import ContactCta from '../../ContactCta'
 import projects from '../../../data/projects'
 import { challenge, understanding, structuring, designingExperience, finalWebsite, outcome, reflection } from '../../../data/kegAndBarrel'
 
-// Heading tiers, page-wide (three tiers, no new ones introduced):
-//   1. Major chapter — SectionTitle's h2 (text-display-sm). Every chapter
-//      gets exactly one: Project Foundations, Understanding the
-//      Experience, Structuring the Website, Designing the Experience,
-//      Final Website, Outcome, Reflection.
-//   2. Category/subsection — plain `<h3 className="font-sans font-medium
-//      tracking-normal text-ink">` (16px). Used wherever a chapter splits
-//      into peer subsections: Project Foundations' The Challenge / Target
-//      audience / Goals, and Understanding's "Comparative & best-practice
-//      research" / "Competitor analysis".
-//   3. Callout — Key Insight's `text-caption uppercase text-accent-dark`
-//      label + `text-lg font-medium text-ink` statement. accent-dark here
-//      is the same token CaseHero's "CASE STUDY" eyebrow and Virtual
-//      Coach's StatCallout/EvidenceResponse already use for finding/
-//      callout labels — not a one-off color.
-//
-// The Challenge / Target audience / Goals are three peer categories under
-// one chapter (Project Foundations), not a chapter-with-subsections in
-// their own right — so all three render at tier 2 (h3) with the same
-// muted `text-ink-soft` body copy beneath them, and none of the three gets
-// its own SectionTitle/h2 or heavier paragraph treatment.
+// Chapter headings use SectionTitle. Peer headings within each chapter
+// use the compact subsection role.
 //
 // Background rhythm is a plain, gap-free alternation between the two
 // existing Section tokens (`default` = bg-paper, `muted` = bg-paper-muted)
@@ -53,15 +34,11 @@ function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }
 
-// `tone` defaults to 'text-ink' — Outcome's call site doesn't pass it, so
-// it renders exactly as before. Goals (Project Foundations) passes
-// 'text-ink-soft' explicitly, to match the muted body-copy color used by
-// the rest of that section, without changing Outcome's unrelated bullets.
-function DotList({ items, tone = 'text-ink' }) {
+function DotList({ items }) {
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item} className={`flex gap-2 ${tone}`}>
+        <li key={item} className="flex gap-2 type-body">
           <Dot />
           {item}
         </li>
@@ -123,17 +100,17 @@ function KegAndBarrelCaseStudy() {
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Project Foundations" />
         <div className="mt-10 max-w-3xl">
-          <h3 className="font-sans font-medium tracking-normal text-ink">The Challenge</h3>
-          <p className="mt-3 text-ink-soft">{challenge.problem}</p>
+          <h3 className="type-compact-subsection">The Challenge</h3>
+          <p className="mt-3 type-body">{challenge.problem}</p>
         </div>
         <div className="mt-10 max-w-3xl">
-          <h3 className="font-sans font-medium tracking-normal text-ink">Target audience</h3>
-          <p className="mt-3 text-ink-soft">{challenge.context}</p>
+          <h3 className="type-compact-subsection">Target audience</h3>
+          <p className="mt-3 type-body">{challenge.context}</p>
         </div>
         <div className="mt-10 max-w-3xl">
-          <h3 className="font-sans font-medium tracking-normal text-ink">Goals</h3>
+          <h3 className="type-compact-subsection">Goals</h3>
           <div className="mt-4">
-            <DotList items={challenge.goals} tone="text-ink-soft" />
+            <DotList items={challenge.goals} />
           </div>
         </div>
       </Section>
@@ -149,12 +126,12 @@ function KegAndBarrelCaseStudy() {
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Understanding the Experience" subtitle={understanding.intro} />
         <div className="mt-12 max-w-3xl">
-          <h3 className="font-sans font-medium tracking-normal text-ink">{understanding.research.heading}</h3>
-          <p className="mt-3 text-ink-soft">{understanding.research.body}</p>
+          <h3 className="type-compact-subsection">{understanding.research.heading}</h3>
+          <p className="mt-3 type-body">{understanding.research.body}</p>
         </div>
 
         <div className="mt-8 max-w-5xl">
-          <h3 className="font-sans font-medium tracking-normal text-ink">{understanding.competitors.heading}</h3>
+          <h3 className="type-compact-subsection">{understanding.competitors.heading}</h3>
           <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-line">
             {understanding.competitors.items.map((item, index) => (
               <div key={item.name} className={index === 0 ? 'sm:pr-8' : 'sm:pl-8'}>
@@ -167,18 +144,18 @@ function KegAndBarrelCaseStudy() {
                     )}
                   </div>
                 </div>
-                <p className="mt-3 font-medium text-ink">{item.name}</p>
-                <p className="mt-1 text-ink-soft">{item.note}</p>
+                <p className="mt-3 type-compact-subsection">{item.name}</p>
+                <p className="mt-1 type-body">{item.note}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="mt-14 max-w-3xl border-t border-line pt-10">
-          <p className="text-caption font-medium uppercase tracking-wide text-accent-dark">{understanding.insight.heading}</p>
+          <p className="type-label text-accent-dark">{understanding.insight.heading}</p>
           <div className="mt-4 space-y-3">
             {understanding.insight.items.map((item) => (
-              <p key={item} className="text-lg font-medium leading-snug text-ink">
+              <p key={item} className="type-lead font-semibold">
                 {item}
               </p>
             ))}
@@ -201,7 +178,7 @@ function KegAndBarrelCaseStudy() {
         <SectionTitle title="Structuring the Website" />
         <div className="mt-10 max-w-3xl">
           <SiteFlowDiagram steps={structuring.flow} />
-          <p className="mt-6 text-ink-soft">{structuring.description}</p>
+          <p className="mt-6 type-body">{structuring.description}</p>
         </div>
       </Section>
 
@@ -233,8 +210,8 @@ function KegAndBarrelCaseStudy() {
         <SectionTitle title="Designing the Experience" />
         <div className="mt-10 grid gap-12 lg:grid-cols-[0.62fr_0.38fr] lg:items-start">
           <div className="max-w-3xl space-y-6">
-            <p className="text-ink-soft">{designingExperience.process}</p>
-            <p className="text-ink-soft">{designingExperience.system}</p>
+            <p className="type-body">{designingExperience.process}</p>
+            <p className="type-body">{designingExperience.system}</p>
           </div>
           {designingExperience.images.map((image) => (
             <div key={image.caption} className="mx-auto w-full max-w-sm overflow-hidden rounded-panel border border-line bg-paper shadow-soft">
@@ -245,7 +222,7 @@ function KegAndBarrelCaseStudy() {
                   <ImagePlaceholder label="Menu page coming soon" />
                 )}
               </div>
-              <p className="border-t border-line p-4 text-sm text-ink-soft">{image.caption}</p>
+              <p className="border-t border-line p-4 type-caption">{image.caption}</p>
             </div>
           ))}
         </div>

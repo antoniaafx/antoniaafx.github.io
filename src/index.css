@@ -6,35 +6,17 @@
   (e.g. --color-accent produces bg-accent / text-accent / border-accent).
 */
 @theme {
-  /* ---- Typography ----
-     Bricolage Grotesque + Inter. Bricolage replaced DM Serif Display here
-     (DM Serif read too thin/delicate for this site once seen live) — same
-     role in the system, reserved for major headings only (hero/page
-     titles, major section titles; h3/h4 default to Inter — see the base
-     layer below), just a substantial grotesque instead of a light serif.
-     Unlike DM Serif, Bricolage is a real variable font, so display
-     headings now carry actual weight (600/700, not a flat 400) — see the
-     h1/h2 split below and the per-component overrides (Navbar's wordmark,
-     HeroCanvas, FeaturedProjectCard) for the specific choices. */
+  /* ---- Typography ---- */
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Display sizes for hero / section headings, layered on top of Tailwind's
-     default text-xs..text-7xl scale (which covers everything else). */
+  /* Display scale used by the typography roles below. */
   --text-display-sm: 2.25rem;
   --text-display-sm--line-height: 2.5rem;
   --text-display-md: 3rem;
   --text-display-md--line-height: 3.25rem;
   --text-display-lg: 3.75rem;
   --text-display-lg--line-height: 4rem;
-  --text-display-xl: 4.75rem;
-  --text-display-xl--line-height: 4.875rem;
-
-  /* Caption / eyebrow text — small metadata labels, not body copy.
-     Pair with uppercase + tracking-wide + text-ink-muted, e.g. a "Case
-     Study" eyebrow above a project title. */
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.25rem;
 
   /* ---- Color ----
      "Digital Atelier" — a UX designer's workspace where research ideas
@@ -138,16 +120,6 @@
       no current callers — see Container.jsx's own comment before reaching
       for it on a major chapter, where it centers independently from
       "content" and drifts the heading/body left edges apart.
-  ---- Font weight convention ----
-    font-normal (400) body copy · font-medium (500) UI labels/buttons/
-    eyebrows, and the "Antonia Afx" wordmark specifically (a deliberate
-    identity element, kept lighter than the headings around it so it
-    doesn't compete with them) · font-semibold (600) Inter subheadings
-    (h3/h4) and emphasis, and font-display H2s/featured-project titles ·
-    font-bold (700) font-display H1s/hero headlines only — Bricolage
-    Grotesque is a real variable font, so this is a genuine heavier
-    weight, not a synthetic one. Avoid font-black — it reads heavy-handed
-    for this aesthetic even where 700 reads confident.
   ---- Breakpoints (Tailwind defaults, used deliberately not overridden) ----
     sm 640px · md 768px · lg 1024px · xl 1280px · 2xl 1536px.
     Roughly: base = mobile, sm/md = tablet, lg+ = desktop. Build mobile-first
@@ -155,12 +127,106 @@
   ---- Grid convention ----
     Card/project grids: `grid gap-8 sm:grid-cols-2 lg:grid-cols-3`.
     Two-column content grids: `grid gap-12 lg:grid-cols-2`.
-  ---- Inline text link convention ----
-    Links inside body copy (not nav, not Button): text-accent-dark
-    underline-offset-4 hover:underline. Not enforced globally via a bare `a`
-    selector, since Button and Navbar render anchors too and set their own
-    explicit styles.
 */
+
+/* Choose a type-* role by the content's purpose. Heading tags still follow
+   the document outline. Use type-caption for media notes, type-label for
+   metadata and form labels, and type-metadata-value for the values.
+   On indigo surfaces, add text-paper to headings, text-paper/80 to copy,
+   or text-paper/70 to labels. Controls keep their own state colors. */
+
+@utility type-page-title {
+  @apply font-display text-display-md font-bold tracking-tight text-ink;
+
+  @variant sm {
+    @apply text-display-lg;
+  }
+}
+
+@utility type-home-hero {
+  @apply font-display font-semibold tracking-tight text-ink;
+  font-size: var(--text-lg);
+  line-height: 1.375;
+
+  @variant sm {
+    font-size: var(--text-xl);
+  }
+
+  @variant md {
+    font-size: var(--text-2xl);
+  }
+
+  @variant lg {
+    font-size: var(--text-display-sm);
+  }
+}
+
+@utility type-section-title {
+  @apply font-display text-3xl font-semibold tracking-tight text-ink;
+
+  @variant sm {
+    @apply text-display-sm;
+  }
+}
+
+@utility type-subsection {
+  @apply font-sans text-xl font-semibold tracking-normal text-ink;
+}
+
+@utility type-compact-subsection {
+  @apply font-sans text-base font-medium tracking-normal text-ink;
+}
+
+@utility type-lead {
+  @apply font-sans text-lg font-normal tracking-normal text-ink-soft;
+}
+
+@utility type-body {
+  @apply font-sans text-base font-normal tracking-normal text-ink-soft;
+}
+
+@utility type-caption {
+  @apply font-sans text-sm font-normal normal-case tracking-normal text-ink-soft;
+}
+
+@utility type-label {
+  @apply font-sans font-medium uppercase tracking-wide text-ink-muted;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+@utility type-metadata-value {
+  @apply font-sans text-sm font-normal tracking-normal text-ink-soft;
+}
+
+@utility type-inline-link {
+  @apply text-accent-dark;
+}
+
+@utility type-button-sm {
+  @apply font-sans text-sm font-medium tracking-normal;
+}
+
+@utility type-button {
+  @apply font-sans font-medium tracking-normal;
+  font-size: 0.9375rem;
+}
+
+@utility type-button-lg {
+  @apply font-sans text-base font-medium tracking-normal;
+}
+
+@utility type-navigation {
+  @apply font-sans text-base font-medium tracking-normal text-ink-muted;
+
+  @variant sm {
+    @apply text-sm;
+  }
+}
+
+@utility type-wordmark {
+  @apply font-display text-lg font-medium tracking-tight text-ink;
+}
 
 @layer base {
   html {
@@ -171,39 +237,9 @@
     @apply bg-paper text-ink font-sans antialiased;
   }
 
-  /* Page titles and hero headlines — the biggest, most confident moment
-     on a page — get the heaviest weight Bricolage carries in this system.
-     700 is a genuine variable-font weight here (not a synthetic bold the
-     way it would have been on DM Serif Display), so it reads as
-     substantial rather than heavy-handed. tracking-tight (not
-     tracking-wide): -0.025em sits right in the "-0.01em to -0.03em" range
-     that suits a large Bricolage heading — positive tracking on a
-     heading this size would look stretched, not elegant.
-     HeroCanvas's own h1 (the small, in-card mockup headline, not a true
-     page hero) opts back down to font-semibold explicitly — 700 read too
-     heavy at that compact size; see HeroCanvas.jsx. */
-  h1 {
-    @apply font-display font-bold tracking-tight text-ink;
-  }
-
-  /* Major section headings ("Skills & tools," "Featured work") — one
-     step down from a page hero, still clearly a major heading, not
-     heavy enough to compete with an actual h1. */
-  h2 {
-    @apply font-display font-semibold tracking-tight text-ink;
-  }
-
-  /* h3/h4 default to Inter, not a smaller display weight — this is the
-     deliberate contrast the type system leans on: Bricolage marks "this
-     is a major heading," Inter marks "this is functional structure"
-     (subsection labels, card titles, timeline entries). font-semibold
-     gives them enough weight to read as headings without competing with
-     h1/h2. Any heading that genuinely wants the display treatment despite
-     being an h3 (e.g. a large featured-project card title) opts back in
-     explicitly — see FeaturedProjectCard. */
-  h3,
-  h4 {
-    @apply font-sans font-semibold tracking-normal text-ink;
+  strong,
+  b {
+    @apply font-semibold;
   }
 
   ::selection {

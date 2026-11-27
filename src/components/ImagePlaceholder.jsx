@@ -32,7 +32,7 @@ function ImagePlaceholder({ label = 'Image coming soon' }) {
           <circle cx="8.5" cy="9.5" r="1.25" />
           <path d="M4.5 17l4.5-4.5 3 3 4-5 4.5 5" />
         </svg>
-        <span className="text-caption">{label}</span>
+        <span className="type-caption">{label}</span>
       </div>
     </div>
   )

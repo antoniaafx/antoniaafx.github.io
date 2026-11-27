@@ -16,7 +16,7 @@ function Projects() {
         description="A working archive of UX/UI design explorations — research, problems, and the interfaces that came from them."
         path="/projects"
       />
-      <ProjectsGrid headingLevel="h1" />
+      <ProjectsGrid headingLevel="h1" titleStyle="type-page-title" />
     </Section>
   )
 }
