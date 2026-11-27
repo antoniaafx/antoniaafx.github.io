@@ -10,7 +10,7 @@ export const experience = [
   {
     id: 'tallinn-university-cultural-heritage',
     title: 'Interactive Environments for Virtualization of Cultural Heritage',
-    role: 'Tallinn University · Tallinn, Estonia',
+    role: 'Tallinn University',
     dates: 'Nov 2025 – Dec 2025',
     sortDate: '2025-11',
     responsibilities: [
