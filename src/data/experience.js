@@ -11,8 +11,8 @@ export const experience = [
     id: 'tallinn-university-cultural-heritage',
     title: 'Interactive Environments for Virtualization of Cultural Heritage',
     role: 'Tallinn University · Tallinn, Estonia',
-    dates: 'Oct 2025 – Dec 2025',
-    sortDate: '2025-10',
+    dates: 'Nov 2025 – Dec 2025',
+    sortDate: '2025-11',
     responsibilities: [
       'Measuring user interaction through eye-tracking theory and facial expression analysis',
       'Analyzing user behavior to optimize interaction logic and usability',
@@ -24,7 +24,7 @@ export const experience = [
     id: 'air-balloon-internship',
     title: 'Air Balloon Digital Studio',
     role: 'Summer Intern',
-    dates: 'May 2026 — July 2026',
+    dates: 'May 2026 - July 2026',
     sortDate: '2026-05',
     responsibilities: [
       'Conducted competitor analysis',
@@ -41,6 +41,6 @@ export const education = [
     institution: 'Cyprus University of Technology',
     dates: 'September 2023 – Present',
     sortDate: '2023-09',
-    courses: ['Human-Centered Design', 'Human-Computer Interaction'],
+    courses: ['Human-Centered Design', 'Human-Computer Interaction', 'Design for Social Change'],
   },
 ]

@@ -35,9 +35,9 @@ function SkillGroup({ label, items }) {
   )
 }
 
-function AboutSkills() {
+function AboutSkills({ className }) {
   return (
-    <Section background="muted" animate={false} artwork={<EnvironmentalArtwork variant="skills" />}>
+    <Section background="muted" animate={false} className={className} artwork={<EnvironmentalArtwork variant="skills" />}>
       <SectionTitle title="Skills & tools" />
       <div className="mt-10 space-y-12">
         {GROUPS.map((group) => (

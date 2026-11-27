@@ -67,9 +67,9 @@ const timelineItems = [
   })),
 ].sort((a, b) => a.sortDate.localeCompare(b.sortDate))
 
-function ExperienceTimeline() {
+function ExperienceTimeline({ className }) {
   return (
-    <Section>
+    <Section className={className}>
       <SectionTitle title="Experience & education" />
       <div className="mt-10">
         <Timeline items={timelineItems} markerColor="bg-raspberry" />

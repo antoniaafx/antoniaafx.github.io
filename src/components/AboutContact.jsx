@@ -13,7 +13,7 @@ import ContactForm from './ContactForm'
 // redirects (App.jsx), and the "Contact Me" CTA elsewhere on the site
 // (ContactCta.jsx) — Resume itself moved to the hero as a recruiter-facing
 // download, not a step in this section's own hierarchy.
-function AboutContact() {
+function AboutContact({ className = '' }) {
   return (
     // scroll-mt-16 matches the sticky navbar's height (h-16 in Navbar.jsx)
     // so scrolling/jumping to #contact lands with this section's top clear
@@ -21,7 +21,7 @@ function AboutContact() {
     // part of the normal tab order, but focusable via ScrollToTop's
     // post-scroll `.focus()` call so keyboard/screen-reader users actually
     // land here, not silently still on whatever link triggered the jump.
-    <Section id="contact" background="ink" className="scroll-mt-16" tabIndex={-1}>
+    <Section id="contact" background="ink" className={`scroll-mt-16 ${className}`} tabIndex={-1}>
       {/* Heading/description/links share the SAME grid row as the note
           (`items-start`), so both columns get one shared, natural top edge
           with no manual offsets. ~40/60 left/note via `fr` units (not raw

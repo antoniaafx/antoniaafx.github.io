@@ -21,9 +21,9 @@ import Section from './Section'
 // its own UI chip rather than a quiet detail). Projects (above) and
 // Experience (below) still carry more visual/informational weight by
 // design, so this stays understated.
-function AboutPreview() {
+function AboutPreview({ className }) {
   return (
-    <Section>
+    <Section className={className}>
       <div className="max-w-2xl">
         <span aria-hidden="true" className="block h-0.5 w-10 rounded-full bg-accent" />
         <h2 className="mt-4 type-section-title">A little about me</h2>

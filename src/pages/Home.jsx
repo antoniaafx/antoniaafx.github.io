@@ -35,8 +35,8 @@ import AboutContact from '../components/AboutContact'
 // recruiter should be able to see it without leaving this page, per the
 // brief for this pass.
 //
-// Contact reuses AboutContact as-is (id="contact" lives on that
-// component itself — see AboutContact.jsx).
+// Split the gap between adjacent sections. The three About sections use
+// half that gap at their internal boundaries.
 function Home() {
   return (
     <>
@@ -44,19 +44,20 @@ function Home() {
         description="UX/UI Designer portfolio showcasing product design, UX research, and prototyping work."
         path="/"
       />
-      <Hero />
+      <Hero className="pb-12! sm:pb-16!" />
 
-      <Section id="work" background="ink" className="scroll-mt-16" tabIndex={-1}>
+      <Section id="work" background="ink" className="scroll-mt-16 pt-12 pb-12 sm:pt-16 sm:pb-16" tabIndex={-1}>
         <ProjectsGrid onDark showSubtitle={false} />
       </Section>
 
       <div id="about" className="scroll-mt-16" tabIndex={-1}>
-        <AboutPreview />
-        <ExperienceTimeline />
-        <AboutSkills />
+        <AboutPreview className="pt-12 pb-6 sm:pt-16 sm:pb-8" />
+        {/* The final timeline entry already contributes 8px below its text. */}
+        <ExperienceTimeline className="pt-6 pb-4 sm:pt-8 sm:pb-6" />
+        <AboutSkills className="pt-6 pb-12 sm:pt-8 sm:pb-16" />
       </div>
 
-      <AboutContact />
+      <AboutContact className="pt-12 sm:pt-16" />
     </>
   )
 }
