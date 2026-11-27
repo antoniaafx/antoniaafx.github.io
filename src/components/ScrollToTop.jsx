@@ -18,6 +18,14 @@ function ScrollToTop({ page }) {
   const lastNavigation = useRef(null)
 
   useLayoutEffect(() => {
+    // The browser can restore a stale position while the old route exits.
+    // Restore each navigation once its own page is available instead.
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => { window.history.scrollRestoration = previous }
+  }, [])
+
+  useLayoutEffect(() => {
     if (!page) return
 
     const previous = lastNavigation.current
