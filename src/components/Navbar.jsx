@@ -34,51 +34,54 @@ const mobileLinkClasses = (isActive) =>
     isActive ? 'border-accent text-ink' : 'border-transparent hover:border-line hover:text-ink'
   }`
 
-// Lightweight scroll-spy — only active while on "/" (elsewhere these
-// section ids don't exist in the DOM, so the observer would just find
-// nothing forever). Re-attaches on every route change so navigating back
-// to "/" reconnects to the freshly-mounted sections rather than reusing
-// stale observer state from a previous visit. No reset-to-null branch for
-// `!enabled`: the caller only ever reads `active` alongside its own
-// `isHome` check (`isHome && activeSection === link.id`), so a stale value
-// sitting unused while disabled is harmless — and skipping that branch
-// avoids calling setState synchronously from inside the effect body.
-function useActiveSection(ids, enabled) {
-  const [active, setActive] = useState(null)
+function useActiveSection(page) {
+  const [selection, setSelection] = useState(null)
 
   useEffect(() => {
-    if (!enabled) return undefined
+    if (!page) return undefined
 
-    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    if (elements.length === 0) return undefined
+    const sections = SECTION_IDS.map((id) => page.querySelector(`#${id}`)).filter(Boolean)
+    if (sections.length === 0) return undefined
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting)
-        if (visible.length === 0) return
-        const topMost = visible.reduce((a, b) => (a.boundingClientRect.top <= b.boundingClientRect.top ? a : b))
-        setActive(topMost.target.id)
-      },
-      // Counts a section "active" once it's crossed just below the sticky
-      // header and before it's scrolled past the upper half of the
-      // viewport — reads as "this is what you're currently looking at"
-      // rather than triggering the instant a section's top pixel appears.
-      { rootMargin: '-96px 0px -55% 0px', threshold: 0 },
-    )
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ids` is a module-level constant array
-  }, [enabled])
+    let frame
+    function update() {
+      const scrollBottom = window.scrollY + window.innerHeight
+      const atBottom = window.scrollY > 0 && scrollBottom >= document.documentElement.scrollHeight - 1
+      // A section takes over as its start crosses the line below the navbar.
+      // At the bottom the last section can be active even if it is short.
+      const section = atBottom ? sections.at(-1) : sections.findLast((element) => element.getBoundingClientRect().top <= 96)
+      const id = section?.id ?? null
+      setSelection((current) => current?.page === page && current.id === id ? current : { page, id })
+    }
+    function scheduleUpdate() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
 
-  return active
+    const resizeObserver = new ResizeObserver(scheduleUpdate)
+    resizeObserver.observe(page)
+    sections.forEach((section) => resizeObserver.observe(section))
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    scheduleUpdate()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      resizeObserver.disconnect()
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+    }
+  }, [page])
+
+  return selection?.page === page ? selection.id : null
 }
 
-function Navbar() {
+function Navbar({ homePage }) {
   const { pathname } = useLocation()
   const shouldReduceMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
   const isHome = pathname === '/'
-  const activeSection = useActiveSection(SECTION_IDS, isHome)
+  const activeSection = useActiveSection(homePage)
 
   // Five items no longer fit a plain horizontal row below `sm` (measured:
   // zero margin left at ~420px, genuine overflow under ~375px) — below

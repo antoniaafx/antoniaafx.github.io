@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Navbar from './components/Navbar'
@@ -12,6 +13,10 @@ import { pageTransition } from './lib/motion'
 function App() {
   const location = useLocation()
   const shouldReduceMotion = useReducedMotion()
+  const [mountedPage, setMountedPage] = useState(null)
+  // During an exit, the old main can outlive its route. Only use the main
+  // that belongs to the current pathname for section tracking and scrolling.
+  const page = mountedPage?.dataset.pathname === location.pathname ? mountedPage : null
 
   // The standalone Resume and Contact pages were both removed — their
   // content lives in AboutContact (id="contact"), which About.jsx still
@@ -29,14 +34,14 @@ function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <ScrollToTop />
+      <ScrollToTop page={page} />
       <a
         href="#main-content"
         className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-control focus-visible:bg-ink focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-medium focus-visible:text-paper"
       >
         Skip to content
       </a>
-      <Navbar />
+      <Navbar homePage={location.pathname === '/' ? page : null} />
       {/* Note: <Routes> deliberately does NOT take an explicit `location`
           prop here. That's the usual recipe for animating route exits (so
           the outgoing route keeps matching while it plays its exit
@@ -50,8 +55,10 @@ function App() {
           brief duration. */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
+          ref={setMountedPage}
           id="main-content"
           key={location.pathname}
+          data-pathname={location.pathname}
           className="flex-1"
           initial={shouldReduceMotion ? false : 'initial'}
           animate="animate"
