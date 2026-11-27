@@ -51,7 +51,7 @@ function EvidenceResponse({ heading, pairs, footnote }) {
             <p className="type-body">
               {pair.evidenceText}
               {pair.flag && (
-                <sup className="ml-0.5 font-medium text-accent-dark">
+                <sup className="ml-0.5 text-accent-dark">
                   *<span className="sr-only"> (design goal, not a direct research finding)</span>
                 </sup>
               )}

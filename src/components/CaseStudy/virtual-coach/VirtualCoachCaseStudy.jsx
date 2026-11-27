@@ -219,7 +219,7 @@ function LearningLoopDiagram({ steps }) {
             />
           ))}
         </svg>
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[6%] -translate-x-1/2 text-xl text-ink-muted">
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[6%] -translate-x-1/2 type-body">
           ↻
         </div>
         {steps.map((step, index) => {
@@ -234,7 +234,7 @@ function LearningLoopDiagram({ steps }) {
             >
               <div className="rounded-control border border-line bg-paper px-2.5 py-2 shadow-soft">
                 <span className="type-label text-accent-dark">{index + 1}</span>
-                <p className="mt-0.5 font-display text-sm font-semibold text-ink">{step.label}</p>
+                <p className="mt-0.5 type-compact-subsection">{step.label}</p>
               </div>
             </li>
           )
@@ -245,13 +245,13 @@ function LearningLoopDiagram({ steps }) {
         {steps.map((step, index) => (
           <li key={step.label} className="flex gap-4">
             <div className="flex flex-col items-center">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-paper">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent type-label text-paper">
                 {index + 1}
               </span>
               {index < n - 1 && <span aria-hidden="true" className="mt-1 w-px flex-1 bg-line" />}
             </div>
             <div className="pb-6">
-              <p className="font-semibold text-ink">{step.label}</p>
+              <p className="type-compact-subsection">{step.label}</p>
               <p className="mt-1 type-body">{step.description}</p>
             </div>
           </li>
@@ -435,13 +435,7 @@ function VirtualCoachCaseStudy() {
           190px further right than every other chapter's. Prose stays
           readable via its own `max-w-3xl` wrapper instead — alignment and
           measure are two different jobs now, not one container doing both.
-          The "How might we" pull-quote is preserved exactly (wording
-          untouched) — only its typography changed, from a display-font
-          heading-scale treatment (`font-display text-2xl/3xl`, competing
-          with the chapter heading itself) down to the same `text-lg
-          font-medium text-ink` tier Keg & Barrel's Key Insight uses for
-          "the one statement that matters most" — still visually distinct
-          via the accent rule and weight, no longer a second heading.
+          The design question uses the lead style and an accent rule.
           Objectives (Understand/Balance/Identify) are learning objectives
           — what the experience needed to teach, not challenges in their
           own right — so a one-line lead-in now states that relationship
@@ -456,7 +450,7 @@ function VirtualCoachCaseStudy() {
         <SectionTitle title="The challenge" />
         <div className="mt-10 max-w-3xl">
           <p className="type-body">{challenge.body}</p>
-          <p className="mt-8 border-l-2 border-accent pl-6 type-lead font-semibold">{challenge.question}</p>
+          <p className="mt-8 border-l-2 border-accent pl-6 type-lead">{challenge.question}</p>
         </div>
         <div className="mt-12">
           <p className="max-w-3xl type-body">To answer that, the experience needed to help users:</p>
@@ -523,7 +517,7 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 04 — What the research told me. StatCallout's big-number pattern
+      {/* 04 — What the research told me. StatCallout's finding and explanation pattern
           is the model "evidence looks like evidence" treatment. The
           decisions half now uses EvidenceResponse — the same shared
           mapping grammar "Where the platform fell short" uses further
@@ -1208,7 +1202,7 @@ function VirtualCoachCaseStudy() {
         <Container size="breakout">
           <div className="mt-14 grid grid-cols-[repeat(1,max-content)] justify-center gap-x-8 gap-y-10 sm:mt-16 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-[repeat(4,max-content)]">
             {showcase.screens.map((item) => (
-              <div key={item.key} className="text-center">
+              <figure key={item.key} className="text-center">
                 <PhoneScreen
                   screen={showcaseAltOverrides[item.key] ? { ...screens[item.key], alt: showcaseAltOverrides[item.key] } : screens[item.key]}
                   size="smLg"
@@ -1216,9 +1210,11 @@ function VirtualCoachCaseStudy() {
                   className="mx-auto"
                   priority={item.key === 'home'}
                 />
-                <p className="mt-3 type-caption">{item.label}</p>
-                {item.sublabel && <p className="type-caption">{item.sublabel}</p>}
-              </div>
+                <figcaption className="mt-3">
+                  <p className="type-compact-subsection">{item.label}</p>
+                  {item.sublabel && <p className="type-caption">{item.sublabel}</p>}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </Container>

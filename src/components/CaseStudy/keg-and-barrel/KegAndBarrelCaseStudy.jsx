@@ -63,10 +63,10 @@ function SiteFlowDiagram({ steps }) {
       {steps.map((step, index) => (
         <li key={step} className="flex flex-col items-stretch gap-3 sm:flex-1 sm:flex-row sm:items-center">
           <div className="flex flex-1 items-center justify-center rounded-control border border-line bg-paper px-6 py-6 text-center shadow-soft">
-            <p className="font-display text-xl font-semibold text-ink sm:text-2xl">{step}</p>
+            <p className="type-compact-subsection">{step}</p>
           </div>
           {index < steps.length - 1 && (
-            <span aria-hidden="true" className="flex items-center justify-center text-lg text-ink-muted">
+            <span aria-hidden="true" className="flex items-center justify-center type-body">
               <span className="sm:hidden">↓</span>
               <span className="hidden sm:inline">→</span>
             </span>
@@ -155,7 +155,7 @@ function KegAndBarrelCaseStudy() {
           <p className="type-label text-accent-dark">{understanding.insight.heading}</p>
           <div className="mt-4 space-y-3">
             {understanding.insight.items.map((item) => (
-              <p key={item} className="type-lead font-semibold">
+              <p key={item} className="type-lead">
                 {item}
               </p>
             ))}
