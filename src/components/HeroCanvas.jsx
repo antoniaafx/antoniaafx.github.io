@@ -111,8 +111,8 @@ function HeroCanvas() {
                 <Button to="/#work" variant="primary" size="md">
                   View Projects
                 </Button>
-                <Button href="/Antonia_Afxentiou_CV.pdf" download variant="secondary" size="md">
-                  Download Resume
+                <Button href="/cv/antonia-afxentiou-cv.pdf" download="ANTONIA_AFXENTIOU_CV.pdf" variant="secondary" size="md">
+                  Download CV
                 </Button>
               </div>
             </div>
