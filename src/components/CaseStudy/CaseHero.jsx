@@ -15,7 +15,16 @@ import { fadeInUp, staggerContainer } from '../../lib/motion'
 // uses) gives this section's bottom padding the same value as every later
 // case-study chapter's own top/bottom padding — hero → first chapter reads
 // as the same rhythm as chapter → chapter, not a one-off larger gap.
-function CaseHero({ title, description, role, timeline, tools = [], responsibilities, heroImage }) {
+function CaseHero({
+  title,
+  description,
+  role,
+  timeline,
+  tools = [],
+  responsibilities,
+  heroImage,
+  coverAspect = 'aspect-video',
+}) {
   const shouldReduceMotion = useReducedMotion()
   const containerMotion = shouldReduceMotion
     ? {}
@@ -82,7 +91,7 @@ function CaseHero({ title, description, role, timeline, tools = [], responsibili
           {...itemMotion}
           className="mt-10 overflow-hidden rounded-panel border border-line bg-paper-muted shadow-lifted"
         >
-          <div className="aspect-[16/9]">
+          <div className={coverAspect}>
             {heroImage ? (
               <img src={heroImage} alt={title} className="h-full w-full object-cover" />
             ) : (

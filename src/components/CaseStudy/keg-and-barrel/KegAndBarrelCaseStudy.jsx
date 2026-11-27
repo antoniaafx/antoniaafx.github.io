@@ -1,5 +1,4 @@
 import Section from '../../Section'
-import Container from '../../Container'
 import SectionTitle from '../../SectionTitle'
 import CaseHero from '../CaseHero'
 import ReflectionSection from '../ReflectionSection'
@@ -24,12 +23,6 @@ import { challenge, understanding, structuring, designingExperience, finalWebsit
 // Structuring differs from both neighbors, which is what signals "new
 // chapter" — no extra margin needed.
 //
-// Every chapter (Hero through ContactCta) uses `spacing="chapter"` (see
-// Section.jsx) — a 192px (desktop) / 128px (mobile) combined chapter-to-
-// chapter gap, not the sitewide `py-20 sm:py-28` default's 224px/160px.
-// Both case studies share this one `chapter` rhythm, distinct from Home's
-// larger `default` rhythm (Home is a page of large standalone modules; a
-// case study is one continuous narrative).
 function Dot() {
   return <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted" aria-hidden="true" />
 }
@@ -82,13 +75,13 @@ function KegAndBarrelCaseStudy() {
 
   return (
     <>
-      <CaseHero {...project} />
+      <CaseHero {...project} coverAspect="aspect-[3/2]" />
 
       {/* 01 — Project Foundations. The major-chapter heading uses the same
           SectionTitle/h2 treatment as every other chapter. Under it, The
           Challenge / Target audience / Goals are three peer categories, all
           at the h3 category tier (see the top-of-file note), all at the
-          same mt-10 rhythm, all in the shared `content`-width container
+          same prose measure, all in the shared `content`-width container
           with prose held to max-w-3xl so this section's left edge and line
           length match every other section. "The Challenge" no longer has
           its own SectionTitle/h2 — that's what previously made Target
@@ -99,17 +92,17 @@ function KegAndBarrelCaseStudy() {
           styling, so none of the three categories outweighs the others. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Project Foundations" />
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-3 max-w-3xl">
           <h3 className="type-compact-subsection">The Challenge</h3>
-          <p className="mt-3 type-body">{challenge.problem}</p>
+          <p className="mt-2 type-body">{challenge.problem}</p>
         </div>
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-6 max-w-3xl">
           <h3 className="type-compact-subsection">Target audience</h3>
-          <p className="mt-3 type-body">{challenge.context}</p>
+          <p className="mt-2 type-body">{challenge.context}</p>
         </div>
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-6 max-w-3xl">
           <h3 className="type-compact-subsection">Goals</h3>
-          <div className="mt-4">
+          <div className="mt-2">
             <DotList items={challenge.goals} />
           </div>
         </div>
@@ -125,12 +118,12 @@ function KegAndBarrelCaseStudy() {
           rule rather than another mid-section block. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Understanding the Experience" subtitle={understanding.intro} />
-        <div className="mt-12 max-w-3xl">
+        <div className="mt-6 max-w-3xl">
           <h3 className="type-compact-subsection">{understanding.research.heading}</h3>
-          <p className="mt-3 type-body">{understanding.research.body}</p>
+          <p className="mt-2 type-body">{understanding.research.body}</p>
         </div>
 
-        <div className="mt-8 max-w-5xl">
+        <div className="mt-6 max-w-5xl">
           <h3 className="type-compact-subsection">{understanding.competitors.heading}</h3>
           <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-line">
             {understanding.competitors.items.map((item, index) => (
@@ -145,15 +138,15 @@ function KegAndBarrelCaseStudy() {
                   </div>
                 </div>
                 <p className="mt-3 type-compact-subsection">{item.name}</p>
-                <p className="mt-1 type-body">{item.note}</p>
+                <p className="mt-2 type-body">{item.note}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-14 max-w-3xl border-t border-line pt-10">
+        <div className="mt-6 max-w-3xl border-t border-line pt-6">
           <p className="type-label text-accent-dark">{understanding.insight.heading}</p>
-          <div className="mt-4 space-y-3">
+          <div className="mt-2 space-y-3">
             {understanding.insight.items.map((item) => (
               <p key={item} className="type-lead">
                 {item}
@@ -163,52 +156,19 @@ function KegAndBarrelCaseStudy() {
         </div>
       </Section>
 
-      {/* 03 — Structuring the Website. The three-step site flow is a real
-          (small, deliberately simple) diagram — see SiteFlowDiagram above —
-          with the "Step N" labels removed so each node reads as a plain
-          named stop (Home → Menu → Contact) rather than a numbered
-          procedure; the node text is centered in a taller card so nothing
-          looks like it's missing.
-          `background="muted"` (differs from Understanding's `default`
-          right above it) is what marks this as a new chapter — no extra
-          margin needed. The two Section boxes sit directly adjacent, so
-          the color change happens right at their shared edge with no
-          exposed body-background gap. */}
-      <Section background="muted" containerSize="content" spacing="chapter">
+      <Section background="muted" spacing="chapter">
         <SectionTitle title="Structuring the Website" />
-        <div className="mt-10 max-w-3xl">
-          <SiteFlowDiagram steps={structuring.flow} />
-          <p className="mt-6 type-body">{structuring.description}</p>
+        <div className="mt-3 max-w-3xl">
+          <p className="type-body">{structuring.description}</p>
+          <div className="mt-6">
+            <SiteFlowDiagram steps={structuring.flow} />
+          </div>
         </div>
       </Section>
 
-      {/* 04 — Designing the Experience. Text stays in a readable column on
-          one side; the eventual Menu screenshot gets a real, dedicated
-          column of its own (not a small gallery cell) so it will carry
-          genuine presence once the real asset lands — still a placeholder
-          today, per the strict no-fabrication rule.
-          Single `content` Container for the whole section (heading AND the
-          two-column body) — an earlier pass split these across a
-          `content` Container for the heading and a wider `wide` Container
-          for the body, meant to give the image extra room. `content`
-          (max-w-6xl/1152px) and `wide` (max-w-[74rem]/1184px) are each
-          independently centered, so above ~1184px they land at different
-          left edges — a 16px drift between the heading and the paragraph
-          below it. The image is already capped at max-w-sm regardless of
-          the column's actual width, so `wide` was never load-bearing here;
-          one shared Container removes the drift at the source instead of
-          patching it with an offset. `lg:items-start` (not `items-center`)
-          keeps the text column flush with the top of the row, right under
-          the heading. Text column width is max-w-3xl, the same readable
-          measure Understanding/Structuring's intro paragraphs use — the
-          grid's own 0.62fr allocation already renders narrower than that at
-          this ratio, so the cap is a consistency match, not a visible
-          change. Background is `default` (not muted) to differ from
-          Structuring right before it — see the top-of-file alternation
-          note. */}
-      <Section containerSize="content" spacing="chapter">
+      <Section spacing="chapter">
         <SectionTitle title="Designing the Experience" />
-        <div className="mt-10 grid gap-12 lg:grid-cols-[0.62fr_0.38fr] lg:items-start">
+        <div className="mt-3 grid gap-x-12 gap-y-6 lg:grid-cols-[0.62fr_0.38fr] lg:items-start">
           <div className="max-w-3xl space-y-6">
             <p className="type-body">{designingExperience.process}</p>
             <p className="type-body">{designingExperience.system}</p>
@@ -228,49 +188,28 @@ function KegAndBarrelCaseStudy() {
         </div>
       </Section>
 
-      {/* 05 — Final Website. BREAKOUT — the visual climax. A large desktop
-          frame dominates, with the mobile companion overlapping its
-          bottom-right corner at sm+ (a controlled, single overlap — not
-          device chrome or a perspective mockup) and simply stacking below
-          it on mobile, where an absolute overlap would just look cramped.
-          Both are still placeholders — see the Phase 2 report for the
-          exact composition these are designed around. Background is
-          `muted` (not default) to differ from Designing right before it —
-          see the top-of-file alternation note. */}
-      <Section background="muted" containerSize="breakout" container={false} spacing="chapter">
-        <Container size="content">
-          <SectionTitle title="Final Website" subtitle={finalWebsite.intro} />
-        </Container>
-        <Container size="breakout">
-          <div className="relative mt-14 sm:mt-16 sm:pb-16">
-            <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-panel border border-line bg-paper shadow-lifted">
-              <div className="aspect-[16/10]">
-                {finalWebsite.images[0]?.src ? (
-                  <img
-                    src={finalWebsite.images[0].src}
-                    alt={finalWebsite.images[0].caption}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <ImagePlaceholder label="Homepage — desktop, coming soon" />
-                )}
-              </div>
-            </div>
-            <div className="mx-auto -mt-8 w-40 overflow-hidden rounded-panel border border-line bg-paper shadow-lifted sm:absolute sm:bottom-0 sm:right-[8%] sm:mt-0 sm:w-56">
-              <div className="aspect-[9/19.5]">
-                {finalWebsite.images[1]?.src ? (
-                  <img
-                    src={finalWebsite.images[1].src}
-                    alt={finalWebsite.images[1].caption}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <ImagePlaceholder label="Homepage — mobile, coming soon" />
-                )}
-              </div>
-            </div>
-          </div>
-        </Container>
+      <Section background="muted" spacing="chapter">
+        <SectionTitle title="Final Website" subtitle={finalWebsite.intro} />
+        <div className="mt-6 grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_12rem] lg:grid-cols-[minmax(0,1fr)_14rem]">
+          {finalWebsite.images.map((image) => {
+            const isDesktop = image.span === 'wide'
+
+            return (
+              <figure key={image.caption} className={isDesktop ? 'min-w-0' : 'mx-auto w-40 md:w-full'}>
+                <div className="overflow-hidden rounded-panel border border-line bg-paper shadow-lifted">
+                  <div className={isDesktop ? 'aspect-[16/10] text-center' : 'aspect-[9/19.5] text-center'}>
+                    {image.src ? (
+                      <img src={image.src} alt={image.caption} className="h-full w-full object-cover" />
+                    ) : (
+                      <ImagePlaceholder label={`${image.caption}, coming soon`} />
+                    )}
+                  </div>
+                </div>
+                <figcaption className="mt-3 type-caption">{image.caption}</figcaption>
+              </figure>
+            )
+          })}
+        </div>
       </Section>
 
       {/* 06 — Outcome. Same `content`-width container as the rest of the
@@ -285,7 +224,7 @@ function KegAndBarrelCaseStudy() {
           alternation note. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Outcome" />
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-3 max-w-3xl">
           <DotList items={outcome.improvements} />
         </div>
       </Section>
@@ -293,7 +232,7 @@ function KegAndBarrelCaseStudy() {
       {/* 'muted' — differs from Outcome right before it, continuing the
           alternation through to the end of the page (see the top-of-file
           note). */}
-      <ReflectionSection {...reflection} background="muted" />
+      <ReflectionSection {...reflection} background="muted" compactSpacing />
       <ContactCta />
     </>
   )
