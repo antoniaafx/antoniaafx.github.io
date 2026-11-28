@@ -22,20 +22,21 @@
 // from section `testing` describe the *original prototype* specifically
 // and must stay labelled as such — never attribute them to the redesign.
 
-import vcHome from '../assets/images/projects/virtual-coach/home.png'
-import vcLevels from '../assets/images/projects/virtual-coach/levels.png'
-import vcLevel2 from '../assets/images/projects/virtual-coach/level-2.png'
+import vcHome from '../assets/images/projects/virtual-coach/homepage.png'
+import vcLevels from '../assets/images/projects/virtual-coach/lessons.png'
+import vcLevel2 from '../assets/images/projects/virtual-coach/level_2.png'
 import vcAchievements from '../assets/images/projects/virtual-coach/achievements.png'
-import vcStreak from '../assets/images/projects/virtual-coach/streak.png'
+import vcStreak from '../assets/images/projects/virtual-coach/streaks.png'
 import vcRecipes from '../assets/images/projects/virtual-coach/recipes.png'
 import vcHabits from '../assets/images/projects/virtual-coach/habits.png'
 import vcFriends from '../assets/images/projects/virtual-coach/FRIENDS.png'
 import vcLeaderboard from '../assets/images/projects/virtual-coach/leaderboard.png'
 import vcProfile from '../assets/images/projects/virtual-coach/profile.png'
-import vcEditProfile from '../assets/images/projects/virtual-coach/edit-profile.png'
+import vcEditProfile from '../assets/images/projects/virtual-coach/edit_profile.png'
 import vcLogin from '../assets/images/projects/virtual-coach/login.png'
-import vcIntroduction from '../assets/images/projects/virtual-coach/coach-introduction.png'
-import vcWelcome from '../assets/images/projects/virtual-coach/welcome.png'
+import vcIntroduction from '../assets/images/projects/virtual-coach/introduction_3.png'
+import vcOnboardingGoals from '../assets/images/projects/virtual-coach/introduction_4.png'
+import vcWelcome from '../assets/images/projects/virtual-coach/introduction_1.png'
 import vcSplash from '../assets/images/projects/virtual-coach/splash.png'
 import vcCard from '../assets/images/projects/virtual-coach/virtual-coach-card.png'
 
@@ -46,64 +47,39 @@ import vcCard from '../assets/images/projects/virtual-coach/virtual-coach-card.p
 // rendered <img> so the browser can reserve the correct box before the
 // image loads, preventing layout shift on a page with this many screens.
 //
-// `level-1.png` is intentionally not wired in here: it's labelled "Level
-// 1: The Basics" but its task copy is an unedited copy of Level 2's
-// Protein content (down to the same "prtotein" typo) — using it would
-// visibly expose that mismatch. Level 2 already covers the "from lesson
-// to challenge" story on its own.
-//
-// Login and Splash are registered but not currently referenced by any
-// section — a normal login form and a splash screen don't carry
-// design-thinking weight on their own. Recipes is also registered but not
-// used: `recipes.png`'s meal-category descriptions are unfinished
-// placeholder copy ("blah blah blah" under Breakfast/Lunch/Dinner/
-// Snacks), which would read as broken UI if shown. All three are left in
-// this registry rather than deleted — real screens from the redesign,
-// genuine portfolio evidence even when not currently narrated on the
-// page, and removing the export entries here wouldn't delete the
-// underlying files anyway. Recipes in particular should be wired back in
-// once its placeholder text is replaced with real copy.
-//
-// `xpProgress` has no `src` — no real asset currently shows the Levels+XP
-// progress state on its own (Levels itself is already used elsewhere as
-// the Building Progression's primary screenshot, so cropping it again
-// here would just repeat that same screen rather than add evidence).
-// PhoneScreen renders its built-in placeholder for any screen with no
-// `src`, so this entry is a real, intentional asset slot, not a broken
-// reference. TODO(Antonia): add the real screen at
-// src/assets/images/projects/virtual-coach/xp-progress.png, then add
-// `src`/`width`/`height` here to match.
-// ---------------------------------------------------------------------
+// Level 1 stays out of the gallery because its Basics screen still uses
+// Protein activity copy. Recipes contains unfinished descriptions.
+// Login, Splash and Edit Profile are available as unused redesign exports.
 export const screens = {
   home: {
     src: vcHome,
     width: 390,
-    height: 1771,
-    alt: "Virtual Coach home screen showing a daily streak tracker, friends' progress, and quick links to Levels, Recipes and Habits.",
+    height: 1192,
+    alt: 'Virtual Coach Home screen showing the current Protein level, a two-day streak, and weekly lesson and XP totals.',
   },
   levels: {
     src: vcLevels,
     width: 390,
-    height: 2265,
-    alt: 'Virtual Coach Levels screen showing completed, current and locked nutrition learning levels, leading up to a final Boss Battle.',
+    height: 2492,
+    alt: 'Virtual Coach Lessons screen showing the path from completed and current levels to locked nutrition lessons and the final Boss Battle.',
   },
   level2: {
     src: vcLevel2,
     width: 390,
-    height: 1839,
-    alt: 'Virtual Coach Level 2: Protein screen showing the Watch, Compare, Recipe and Boss Battle task sequence.',
+    height: 942,
+    alt: 'Virtual Coach Level 2: Protein screen showing two completed activities, Protein Recipe with a 30 XP reward, and the locked Protein Boss activity.',
   },
   achievements: {
     src: vcAchievements,
     width: 390,
-    height: 1263,
+    height: 1498,
     alt: 'Virtual Coach Achievements screen showing level badges and earned or in-progress learning badges with progress toward each one.',
   },
   streak: {
     src: vcStreak,
     width: 390,
     height: 844,
-    alt: 'Virtual Coach Streak screen showing a 1-day streak, a weekly progress row, and a Claim Reward button.',
+    alt: 'Virtual Coach Streak screen showing a two-day streak, a weekly progress row, and a Claim Reward button for 20 XP.',
   },
   recipes: {
     src: vcRecipes,
@@ -115,59 +91,61 @@ export const screens = {
     src: vcHabits,
     width: 390,
     height: 844,
-    alt: 'Virtual Coach Habit Tracker showing completed and incomplete nutrition habits, with tabs for Nutrition, Learning and Goals.',
+    alt: 'Virtual Coach Habit Tracker showing 25 percent completion, two pending nutrition habits, and a completed water habit.',
   },
   friends: {
     src: vcFriends,
     width: 390,
     height: 844,
-    alt: 'Virtual Coach Friends screen showing a searchable friends list and pending friend requests.',
+    alt: 'Virtual Coach Friends screen showing search, the Add Friend action, a Requests area, and a list of friends.',
   },
   leaderboard: {
     src: vcLeaderboard,
     width: 390,
     height: 844,
-    alt: "Virtual Coach Leaderboard screen showing local rankings and each friend's points.",
+    alt: 'Virtual Coach Leaderboard screen showing Local, Global and Friends tabs, a podium, and ranked point totals.',
   },
   profile: {
     src: vcProfile,
     width: 390,
-    height: 844,
-    alt: "Virtual Coach Profile screen showing a user's avatar, followers and friends count.",
+    height: 1182,
+    alt: 'Virtual Coach Profile screen showing a user avatar, friend count, weekly performance, achievements and personal goals.',
   },
   editProfile: {
     src: vcEditProfile,
     width: 390,
-    height: 844,
-    alt: 'Virtual Coach Edit Profile screen with name, username and password fields.',
+    height: 843,
+    alt: 'Virtual Coach Edit Profile screen with photo, display name, username, password and birthday settings.',
   },
   login: {
     src: vcLogin,
     width: 390,
     height: 844,
-    alt: 'Virtual Coach Login screen with username and password fields.',
+    alt: 'Virtual Coach Login screen with username and password fields, password recovery, and a Sign Up link.',
   },
   introduction: {
     src: vcIntroduction,
     width: 390,
     height: 844,
-    alt: "Coach V introducing itself and asking the user to introduce themselves before starting.",
+    alt: 'Coach V guiding a new user to choose goals for their plan.',
+  },
+  onboardingGoals: {
+    src: vcOnboardingGoals,
+    width: 390,
+    height: 844,
+    alt: 'Virtual Coach onboarding screen for selecting health and wellness goals, including energy, digestion, and sleep.',
   },
   welcome: {
     src: vcWelcome,
     width: 390,
     height: 844,
-    alt: 'Coach V welcoming a returning user back by name.',
+    alt: 'Coach V welcoming a new user and inviting them to introduce themselves.',
   },
   splash: {
     src: vcSplash,
     width: 390,
     height: 844,
     alt: 'Virtual Coach splash screen showing the Coach V logo mark.',
-  },
-  // Intentional placeholder — see the registry comment above.
-  xpProgress: {
-    alt: 'Virtual Coach Levels + XP progress screen (asset pending)',
   },
 }
 
@@ -330,12 +308,13 @@ export const learningSystem = {
   // instead, one level down.
   levelsIntro: 'The learning experience is structured into six major levels, each building on the last.',
   levelsList: ['The Basics', 'Protein', 'Fats', 'Carbohydrates', 'Fiber', 'Water'],
+  // Representative Y coordinates in lessons.png, in visual reading order.
   levelsCallouts: [
-    'Visible progression',
-    'Completed, current and locked states',
-    'Star performance',
-    'Coach V guidance throughout',
-    'A final Boss Battle to close the path',
+    { text: 'Coach V guidance throughout', imageY: 170 }, // Coach V speech bubble
+    { text: 'Visible progression', imageY: 542 }, // Current Protein level progress bar
+    { text: 'Star performance', imageY: 890 }, // The Basics stars on the path
+    { text: 'Completed, current and locked states', imageY: 1320 }, // First locked stage
+    { text: 'A final Boss Battle to close the path', imageY: 2310 }, // Final badge and label
   ],
 }
 
@@ -366,14 +345,10 @@ export const coachV = {
     'Celebrate streaks',
     'Contextualise learning',
   ],
-  // 3 → 2: the Streak screen no longer appears here — it now appears once,
-  // in Building Progression, where it belongs alongside the rest of the
-  // progression system rather than being shown a second time to illustrate
-  // "celebration." Coach V's celebratory role is still stated in `roles`
-  // above ("Celebrate streaks"), in text, per the approved Phase 1 rule.
   states: [
     { key: 'welcome', caption: 'Welcome' },
     { key: 'introduction', caption: 'Guide' },
+    { key: 'onboardingGoals', caption: 'Choose goals' },
   ],
 }
 
@@ -508,37 +483,6 @@ export const revisit = {
     label: 'Now · Independent redesign',
     items: ['Figma', 'Refined interface system', 'Clearer hierarchy', 'Stronger visual consistency', 'Product thinking informed by reflection'],
   },
-}
-
-// Rebuilt from a single dominant-anchor + two small supporting screens
-// into a four-screen showcase at one consistent scale — the previous
-// "one giant Home + two tiny supporting screens" hierarchy read as three
-// unrelated screenshots on a canvas rather than a deliberate system, and
-// this section's job is specifically to show that the redesign carries
-// consistently across different areas of the product, not to single one
-// screen out as more important. Four distinct facets, not four random
-// screens: Home (overview), Levels (the learning system), Profile
-// (identity), Friends (social) — each already introduced earlier in the
-// case study in some form, but none shown here the same way (see each
-// screen's own crop in VirtualCoachCaseStudy.jsx). Habits was left out
-// deliberately — it's the most recently and most fully shown screen
-// (two chapters up, in "Supporting the core loop"), so including it here
-// too would repeat rather than add a new facet. Recipes was ruled out
-// again for the same reason as before: `recipes.png`'s meal-category
-// copy is unfinished placeholder text ("blah blah blah"), which would
-// visibly undercut the section meant to be the case study's visual
-// payoff. `sublabel` is optional orientation, not another explanation —
-// one line, no paragraph. Crop windows (section-specific presentation,
-// not case-study content) live in VirtualCoachCaseStudy.jsx alongside
-// the other screen-crop decisions, the same pattern `mechanicRows` uses.
-export const showcase = {
-  intro: 'A closer look at the independent redesign across the product.',
-  screens: [
-    { key: 'home', label: 'Home', sublabel: 'Entry & overview' },
-    { key: 'levels', label: 'Levels', sublabel: 'Learning journey' },
-    { key: 'profile', label: 'Profile', sublabel: 'Progress & identity' },
-    { key: 'friends', label: 'Friends', sublabel: 'Social motivation' },
-  ],
 }
 
 // 7 → 4. The dropped items' substance isn't deleted — it's folded into

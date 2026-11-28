@@ -11,23 +11,12 @@ import ImagePlaceholder from '../../ImagePlaceholder'
 // into that ratio — real screenshots are never stretched or cropped to
 // fit an assumed aspect ratio.
 //
-// Size tiers, smallest to largest: `sm` (currently unused directly, kept
-// for any future small-evidence screen paired with its own explanatory
-// text); `smLg` (Meet Coach V's Welcome/Guide pair, and Supporting the
-// core loop's Habit Tracker/Leaderboard pair — a screen shown right next
-// to its own text, so it stays secondary to that text rather than
-// dominating it); `md` (Motivation mechanics' four-screen showcase row —
-// no adjacent text competing for attention there, so these read as a
-// standalone product showcase and can run larger than `smLg` while
-// staying well short of `lg`); `lg` (Levels, Level 2 — each section's own
-// dominant screen); `xl` (currently unused directly, kept for any future
-// single breakout-scale anchor — Home in "The redesigned interface" uses
-// `smLg` + `frameAspect` instead, see that prop's own comment below).
+// Shared widths keep related screens at one readable scale.
 const SIZES = {
   sm: 'w-32 sm:w-36',
-  smLg: 'w-36 sm:w-[10.5rem]',
-  md: 'w-36 sm:w-48 lg:w-52',
-  lg: 'w-56 sm:w-64',
+  smLg: 'w-40 sm:w-[10.5rem]',
+  md: 'w-44 sm:w-48 lg:w-52',
+  lg: 'w-60 sm:w-64',
   xl: 'w-80 sm:w-96 lg:w-[28rem]',
 }
 
@@ -48,11 +37,7 @@ const SIZES = {
 // the crop's OWN aspect ratio also sets the rendered frame's outer size,
 // so screens with different crop aspects render at different heights at
 // the same width (correct for most sections, where each screen is its
-// own explanation). The Redesigned Interface showcase needs the opposite:
-// four screens presented as equal examples, where each one's `crop` still
-// picks its own real-content window (so a short screen doesn't grow empty
-// space to match a tall one) but the OUTER container must be identical
-// for all four. `frameAspect` sets that outer box instead, and the crop
+// own explanation). `frameAspect` sets a separate outer box, and the crop
 // renders inside it at its own true aspect ratio, letterboxed with the
 // frame's own existing `bg-paper-muted` (no new color) — the equivalent
 // of `object-fit: contain` for a virtually-cropped (not really-cropped)

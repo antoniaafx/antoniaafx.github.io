@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import Section from '../../Section'
 import Container from '../../Container'
 import SectionTitle from '../../SectionTitle'
@@ -26,7 +27,6 @@ import {
   testing,
   prototypeLimitations,
   revisit,
-  showcase,
   nextSteps,
   reflection,
   screens,
@@ -36,7 +36,7 @@ import {
 // the users → What the research told me → Mapping the experience →
 // Designing how users learn → Building progression → From lesson to
 // challenge → Meet Coach V → Testing the original prototype → Revisiting
-// Virtual Coach → The redesigned interface → What I'd test next →
+// Virtual Coach → What I'd test next →
 // Reflection / Contact) follows the chronology documented at the top of
 // virtualCoach.js: everything through "Testing the original prototype" is
 // the original academic project, "Revisiting Virtual Coach" is the pivot,
@@ -254,119 +254,122 @@ function LearningLoopDiagram({ steps }) {
   )
 }
 
-function VirtualCoachCaseStudy() {
-  // Building progression's four motivation-mechanic rows, in the display
-  // order the section actually uses (Consistency → Progress → Challenge
-  // → Mastery) — `motivation.drivers`' own array order differs (Mastery
-  // sits third there), so this is built explicitly rather than relying on
-  // the data file's order to happen to match. Each row's `screen`/`crop`/
-  // `alt` are section-specific presentation choices (which asset, which
-  // window into it), not case-study content, which is why they live here
-  // and not in virtualCoach.js alongside `motivation.drivers` itself.
-  const driverByLabel = (label) => motivation.drivers.find((driver) => driver.label === label)
-  // Every screen in this chapter (the four mechanics AND Habit Tracker/
-  // Leaderboard below) shares ONE crop aspect ratio: `390/844` — Meet
-  // Coach V's own natural, uncropped single-screen ratio (Welcome/
-  // Introduction are each a real 390×844 screen, shown with no `crop` at
-  // all). An earlier pass unified these six to `390/600` — same width,
-  // same height as each other, but visibly SHORTER/smaller than Coach V's
-  // own screens at the identical `smLg` width (258px tall vs. Coach V's
-  // 362px), which is why the chapter still read as "too small" against
-  // the rest of the case study even after that fix. `390/844` at `smLg`
-  // renders at the exact same 168×362 box Coach V's own screens do
-  // (verified live) — not just a matching width token, a literal visual
-  // match. Streak/Habit Tracker/Leaderboard are themselves already real
-  // 390×844 screens, so this crop shows them in full (identical to
-  // rendering them with no `crop` prop — using `crop` anyway keeps one
-  // consistent code path across all six, rather than three cropped +
-  // three not). Level 2 and Achievements are longer scroll captures, so
-  // this is a genuine window into each, sized to match, not their full
-  // extent.
-  const mechanicAspect = '390/844'
-  const mechanicRows = [
-    { driver: driverByLabel('Consistency'), screen: screens.streak, crop: { aspect: mechanicAspect, focus: 0 } },
-    // Placeholder gets the SAME crop footprint the real screen will use
-    // once it exists — otherwise the empty slot would be the one cell
-    // that doesn't match the row's shared scale.
-    { driver: driverByLabel('Progress'), screen: screens.xpProgress, crop: { aspect: mechanicAspect, focus: 0 } },
-    {
-      driver: driverByLabel('Challenge'),
-      screen: screens.level2,
-      // focus 54 (was 67, tuned for the previous 600px-tall window): an
-      // 844px-tall window can't start any later than ~54% of this
-      // 1839px-tall source without running past its bottom edge, so this
-      // is that maximum — the window still ends exactly at the source's
-      // last pixel, still showing the Fight the Protein Boss card at the
-      // bottom of the frame, just with more of the Recipe card visible
-      // above it now that the window itself is taller.
-      crop: { aspect: mechanicAspect, focus: 54 },
-      alt: 'Virtual Coach Level 2 screen showing the Fight the Protein Boss task card.',
-    },
-    {
-      driver: driverByLabel('Mastery'),
-      screen: screens.achievements,
-      // 600 → 844: same top-aligned window, just extended further to
-      // match the shared aspect — shows MORE of the real achievements
-      // list than before (this source is 1263px tall, so an 844px window
-      // is still well within it), not different or less content.
-      crop: { aspect: mechanicAspect, focus: 0 },
-      alt: 'Virtual Coach Achievements screen showing level badges and the start of the general achievements list.',
-    },
-  ]
+function BuildingProgression() {
+  const screenRef = useRef(null)
+  const [activeNote, setActiveNote] = useState(-1)
 
-  // The redesigned-interface showcase's crop windows, keyed by screen —
-  // section-specific presentation (which window into each long scroll
-  // capture), not case-study content, same reasoning as `mechanicRows`
-  // above.
-  //
-  // All four now share ONE crop aspect (`390/540`) applied directly via
-  // `crop`, with no separate `frameAspect`/letterboxing step — the
-  // previous version gave each screen its own "real content" crop height
-  // (Profile 300px, Levels 490px, Home/Friends 540px) and then used
-  // `frameAspect` to pad the shorter ones out to a shared 540px OUTER box,
-  // which is exactly what produced the reported bug: Profile's real UI
-  // sat in the top ~56% of its frame with a visibly empty `bg-paper-muted`
-  // band filling the rest — a real screenshot floating inside an
-  // artificial placeholder, not "four equally-presented phone screens."
-  // Verified by sampling actual pixel variance per row of each source
-  // image (a canvas row-luminance-variance scan, not a guess) before
-  // choosing 540px as the shared window:
-  //   Home: real content (header, streak card, friends-progress card)
-  //     runs to ~y540 before the next block — already what the old crop
-  //     showed, unchanged.
-  //   Friends: header/search/Add Friend/Requests + one full friend row
-  //     runs to ~y540 — already what the old crop showed, unchanged.
-  //   Levels: Level 1's card is complete by ~y460; a 540px window also
-  //     picks up Level 2's badge starting to appear, which reads as
-  //     "progression continuing" rather than a mid-card cut — a genuine
-  //     improvement over the previous 490px crop, not just a forced match.
-  //   Profile: the rich header/avatar/stats block genuinely ends near
-  //     y300 (confirmed by the scan — variance drops to near-zero right
-  //     there), but a second, real (if quieter) content block — not
-  //     empty placeholder space — continues to ~y540. A 540px window is
-  //     still 540 real source pixels of the actual Profile screen, shown
-  //     edge-to-edge like the other three; it is not padded, stretched,
-  //     or letterboxed. The trade-off (a quieter middle stretch, the same
-  //     kind of internal breathing room any real UI has between cards) is
-  //     categorically different from the previous bug (a large blank
-  //     band added BY the presentation system on top of a fully-cropped
-  //     screenshot).
-  // Home was deliberately NOT extended further to also show its nav/
-  // features row (which starts around y620) — doing so would require
-  // pushing the shared window taller, which would only reopen the same
-  // problem for Profile in a different form. header + streak + friends-
-  // progress already reads as "home entry & overview," matching this
-  // screen's own caption.
-  const showcaseCrops = {
-    home: { aspect: '390/540', focus: 0 },
-    levels: { aspect: '390/540', focus: 0 },
-    profile: { aspect: '390/540', focus: 0 },
-    friends: { aspect: '390/540', focus: 0 },
-  }
-  const showcaseAltOverrides = {
-    home: 'Virtual Coach home screen showing a daily streak tracker and friends\' progress.',
-    levels: 'Virtual Coach Levels screen showing the header, Coach V\'s intro, and Level 1.',
-  }
+  useEffect(() => {
+    const image = screenRef.current?.querySelector('img')
+    if (!image) return undefined
+
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const navbar = document.querySelector('header')
+    const resizeObserver = new ResizeObserver(scheduleUpdate)
+    let frame = null
+
+    function update() {
+      frame = null
+      const { top, height } = image.getBoundingClientRect()
+      const navbarBottom = navbar?.getBoundingClientRect().bottom ?? 0
+      const readingPoint = navbarBottom + (window.innerHeight - navbarBottom) * 0.4
+      const imageY = height > 0 ? ((readingPoint - top) / height) * screens.levels.height : -1
+      setActiveNote(imageY < screens.levels.height
+        ? learningSystem.levelsCallouts.findLastIndex((note) => imageY >= note.imageY)
+        : -1)
+    }
+
+    function scheduleUpdate() {
+      if (desktop.matches && frame === null) frame = requestAnimationFrame(update)
+    }
+
+    function handleViewportChange() {
+      if (desktop.matches) {
+        scheduleUpdate()
+      } else {
+        if (frame !== null) cancelAnimationFrame(frame)
+        frame = null
+        setActiveNote(-1)
+      }
+    }
+
+    resizeObserver.observe(image)
+    const page = image.closest('main')
+    if (page) resizeObserver.observe(page)
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    desktop.addEventListener('change', handleViewportChange)
+    scheduleUpdate()
+
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame)
+      resizeObserver.disconnect()
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      desktop.removeEventListener('change', handleViewportChange)
+    }
+  }, [])
+
+  return (
+    <div className="mt-8">
+      <h3 className="type-subsection">Building progression</h3>
+      <p className="mt-2 max-w-2xl type-body">{learningSystem.levelsIntro}</p>
+
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[auto_1fr]">
+        <div ref={screenRef} className="min-w-0">
+          <PhoneScreen
+            screen={screens.levels}
+            size="lg"
+            className="mx-auto max-w-full"
+          />
+        </div>
+        <div className="max-w-md lg:sticky lg:top-20">
+          <ol className="grid grid-cols-2 gap-x-6 gap-y-2">
+            {learningSystem.levelsList.map((level, index) => (
+              <li key={level} className="flex gap-2 type-body">
+                <span className="text-ink-muted">{index + 1}.</span>
+                {level}
+              </li>
+            ))}
+          </ol>
+          <ul className="relative mt-6 space-y-4 before:absolute before:top-3 before:bottom-3 before:left-1 before:w-px before:bg-line">
+            {learningSystem.levelsCallouts.map(({ text }, index) => {
+              const isActive = index === activeNote
+
+              return (
+                <li
+                  key={text}
+                  aria-current={isActive ? 'true' : undefined}
+                  className="relative grid pl-5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-2 left-0 size-2 rounded-full border border-accent-dark ${isActive ? 'bg-accent-dark' : 'bg-paper'}`}
+                  />
+                  <span className={`col-start-1 row-start-1 ${isActive ? 'type-compact-subsection' : 'type-body'}`}>
+                    {text}
+                  </span>
+                  {/* Reserve space for both weights so wrapping never shifts the guide. */}
+                  <span aria-hidden="true" className={`invisible col-start-1 row-start-1 select-none ${isActive ? 'type-body' : 'type-compact-subsection'}`}>
+                    {text}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function VirtualCoachCaseStudy() {
+  const driverByLabel = (label) => motivation.drivers.find((driver) => driver.label === label)
+  const mechanicRows = [
+    { driver: driverByLabel('Consistency'), screen: screens.streak },
+    { driver: driverByLabel('Progress'), screen: screens.home },
+    { driver: driverByLabel('Challenge') },
+    { driver: driverByLabel('Mastery'), screen: screens.achievements },
+  ]
 
   // Both mappings below share EvidenceResponse's one visual grammar
   // (a one-time column heading, no per-row eyebrow) instead of two
@@ -412,34 +415,25 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 02 — The challenge. `content` container, not `narrow` — `narrow`
-          (max-w-3xl/768px) and `content` (max-w-6xl/1152px) each center
-          independently, so at 1280px `narrow`'s left edge sits roughly
-          190px further right than every other chapter's. Prose stays
-          readable via its own `max-w-3xl` wrapper instead — alignment and
-          measure are two different jobs now, not one container doing both.
-          The design question uses the lead style and an accent rule.
-          Objectives (Understand/Balance/Identify) are learning objectives
-          — what the experience needed to teach, not challenges in their
-          own right — so a one-line lead-in now states that relationship
-          instead of leaving three unexplained mini-columns under "The
-          challenge." */}
+      {/* Keep one reading width inside the shared chapter alignment. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="The challenge" />
         <div className="mt-3 max-w-3xl">
           <p className="type-body">{challenge.body}</p>
-          <p className="mt-8 border-l-2 border-accent pl-6 type-lead">{challenge.question}</p>
-        </div>
-        <div className="mt-6">
-          <p className="max-w-3xl type-body">To answer that, the experience needed to help users:</p>
-          <div className="mt-6 grid gap-8 sm:grid-cols-3">
+          <p className="mt-6 type-lead">{challenge.question}</p>
+
+          <p className="mt-6 type-body">To answer that, the experience needed to help users:</p>
+          <ul role="list" className="mt-3 divide-y divide-line">
             {challenge.objectives.map((objective) => (
-              <div key={objective.label}>
+              <li
+                key={objective.label}
+                className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-6"
+              >
                 <p className="type-label">{objective.label}</p>
-                <p className="mt-2 type-body">{objective.body}</p>
-              </div>
+                <p className="type-body">{objective.body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </Section>
 
@@ -589,298 +583,55 @@ function VirtualCoachCaseStudy() {
         </Container>
       </Section>
 
-      {/* 07 — Designing for motivation (was "Building progression" — that
-          name now only covers the chapter's own first subsection; the
-          chapter itself covers three ideas — the six-level structure,
-          the four motivation mechanics, and the two supporting features
-          — which "Building progression" alone no longer described).
-          The three H3s share an 8px gap to their introductions.
-          Dividers separate the peer subsections. Three
-          internal tiers, one chapter: Primary (Levels, `lg`) → Motivation
-          mechanics → Supporting the core loop. Hierarchy is explicit in
-          scale, not just order:
-          Levels is the section's one dominant visual, clearly larger than
-          everything below it (`lg`, 256px). Motivation mechanics' own
-          four-screen showcase and Supporting the core loop's own Habit
-          Tracker/Leaderboard pair both run at `md` (208px desktop) —
-          deliberately between `smLg` and `lg`, big enough to read as
-          real showcases without approaching Primary's own dominance;
-          sharing one tier across both is deliberate too, since the brief
-          asked for these two subsections to read as the same visual
-          scale while staying compositionally distinct (four-across +
-          list vs. two columns + text-below). All six of these screens
-          (plus the `xpProgress` placeholder) still share one crop aspect
-          (`mechanicAspect`, see above); Meet Coach V's own `smLg` tier
-          (used elsewhere on the page, not in this chapter) sits one step
-          below `md`, so the overall size hierarchy across the page stays
-          Primary, then Motivation mechanics and Supporting the core loop
-          together, then Meet Coach V.
-          Single `content` Container for the whole section (heading and
-          body share it) — `content` and `wide` each center independently,
-          so splitting them across a section drifts the body ~16px left of
-          the heading above ~1184px. The Primary phone is a fixed-width
-          frame (`lg` = w-56/w-64, not stretched to fill its column), so it
-          doesn't depend on any extra width `wide` would have provided
-          either — one shared Container removes the drift without
-          affecting how any of this content actually renders. */}
+      {/* Progression, mechanics and supporting features share the chapter. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="Designing for motivation" subtitle={learningSystem.motivationIntro} />
 
-        <div className="mt-6">
-          <h3 className="type-subsection">Building progression</h3>
-          <p className="mt-2 max-w-2xl type-body">{learningSystem.levelsIntro}</p>
+        <BuildingProgression />
 
-          {/* Primary. Levels is a long scroll capture (390×2265 — header,
-            speech bubble, then 6 level badges + Boss Battle, each ~285px
-            tall) — shown uncropped at `lg` width it rendered 1475px tall,
-            more than 3x the text column's height and turning "Primary"
-            into an unreadable vertical sliver instead of a dominant hero
-            visual. Cropped to header + Level 1 (completed) + Level 2
-            (current) + most of Level 3 (locked) — enough to show all
-            three states the callouts below actually name ("Completed,
-            current and locked states" / "Star performance") in one
-            glance. The remaining levels are already named in full by the
-            ordered list beside it, so nothing the reader needs is lost —
-            only the repetitive tail of near-identical locked circles. Alt
-            text is overridden to match: the un-cropped registry alt
-            mentions the Boss Battle, which this crop no longer shows.
-            1070 → 850: even with `lg:items-start` giving the screenshot
-            and text column the same TOP, the screenshot (702px tall at
-            1070) still ran ~2.3x taller than the text beside it (six-level
-            grid + callouts, ~300px) — past where the text ends, the
-            screenshot just kept going alone, reading as disconnected
-            rather than "one composition" despite the shared top. 850
-            (558px tall) keeps the same header + L1 + L2 + most of L3 view,
-            just less of L3's empty tail below it, landing closer to (not
-            equal to — the screenshot is still deliberately the dominant
-            visual here) the text column's own height. `gap-10` → `gap-8`
-            and the text column gets `max-w-md`: the previous `1fr` column
-            let the six-level grid and callouts stretch across the entire
-            remaining ~860px of the content container, which read as
-            sparse ("engineered around the container" rather than "sized
-            for its own content") — capping it keeps the two columns
-            reading as one tight pairing instead of a wide first column
-            and a mostly-empty second one. `lg:grid-cols-[auto_1fr]`
-            (unchanged from the previous pass) still sizes the screenshot
-            column to the phone's own width, not a fraction of the row —
-            fractional columns previously left ~100px of dead space on
-            each side of the 256px phone inside an oversized column. */}
-          <div className="mt-6 grid gap-8 lg:grid-cols-[auto_1fr] lg:items-start">
-          <PhoneScreen
-            screen={{
-              ...screens.levels,
-              alt: 'Virtual Coach Levels screen showing completed, current and locked nutrition learning levels.',
-            }}
-            size="lg"
-            crop={{ aspect: '390/850', focus: 0 }}
-            className="mx-auto"
-          />
-          <div className="max-w-md">
-            <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {learningSystem.levelsList.map((level, index) => (
-                <li key={level} className="rounded-control border border-line px-3 py-2 type-body">
-                  <span className="mr-1.5 text-ink-muted">{index + 1}.</span>
-                  {level}
-                </li>
-              ))}
-            </ol>
-            <div className="mt-6">
-              <DotList items={learningSystem.levelsCallouts} />
-            </div>
-          </div>
-          </div>
-        </div>
-
-        {/* Motivation mechanics — REBUILT into two distinct vertical
-            layers instead of four screenshot+text pairs. The pair
-            treatment (screenshot beside its own caption, repeated four
-            times) kept reading as four small, disconnected illustrations
-            rather than one system, no matter how tightly each individual
-            pair was spaced — pairing screenshot with text was itself the
-            wrong job split for this content: the four screens are meant
-            to read as one piece of VISUAL EVIDENCE (the system, shown),
-            and the four write-ups are meant to read as one piece of
-            EXPLANATION (why each mechanism exists) — two different jobs,
-            now two different, clearly separated blocks instead of one
-            mixed together four times.
-            This heading uses the same subsection role as Building progression. */}
-        <div className="mt-6 border-t border-line pt-6">
+        <div className="mt-8 border-t border-line pt-6 lg:mt-12">
           <h3 className="type-subsection">Motivation mechanics</h3>
           <p className="mt-2 max-w-2xl type-body">{motivation.intro}</p>
 
-          {/* Layer 1 — the four-screen showcase. `size="md"` (see
-              PhoneScreen.jsx) — a new tier between `smLg` and `lg`: with
-              no adjacent text competing for room in this row (unlike
-              every other screen tier on this page), these four can run
-              larger than Meet Coach V's `smLg` reference while staying
-              well under `lg` (Levels, this chapter's own Primary), so the
-              row reads as a real showcase rather than an undersized copy
-              of Coach V's pairing. All four already share `mechanicAspect`
-              (see above) — same crop aspect, same size token, so their
-              outer frames are pixel-identical with no letterboxing
-              needed (The Redesigned Interface further down now uses the
-              same one-shared-crop-aspect approach for its own four
-              screens, for the same reason). `grid-cols-[repeat(2,minmax(0,
-              max-content))] lg:grid-cols-[repeat(4,minmax(0,max-content))]`
-              — 2×2 below `lg` (four `md`-width phones don't comfortably
-              fit one row before then), one row of four from `lg` up;
-              `minmax(0, …)` is the same overflow-safety floor used
-              elsewhere on this page (a bare `max-content` track doesn't
-              shrink to fit a container that's too narrow for it — a real,
-              previously-confirmed bug, not just a defensive habit).
-              `gap-x-6 gap-y-6 lg:gap-x-10`: generous, deliberate space
-              between screens — not tight pairing gaps (`gap-4`, used
-              elsewhere for screenshot+its-own-caption), since nothing here
-              needs to read as "belonging" to its immediate neighbour; the
-              four belong to the row as a whole. Left-aligned (no
-              `justify-center`), same reasoning as every other block in
-              this chapter — one shared left edge with the heading above
-              it and the editorial list below it, not a separately
-              centred showcase. Progress has no real asset yet — see the
-              `xpProgress` comment in virtualCoach.js — so it renders
-              PhoneScreen's built-in placeholder at this exact same `md`/
-              `mechanicAspect` footprint; wiring in the real screen later
-              needs no layout change. */}
-          <div className="mt-6 grid grid-cols-[repeat(2,minmax(0,max-content))] items-start gap-x-6 gap-y-6 lg:grid-cols-[repeat(4,minmax(0,max-content))] lg:gap-x-10">
-            {mechanicRows.map((row) => (
-              <PhoneScreen
-                key={row.driver.label}
-                screen={row.alt ? { ...row.screen, alt: row.alt } : row.screen}
-                size="md"
-                crop={row.crop}
-              />
-            ))}
-          </div>
-
-          {/* Layer 2 — the editorial explanation list. Deliberately
-              REUSES "What I'd test next"'s own grid system verbatim
-              (`grid gap-x-10 gap-y-6 sm:grid-cols-2`, each cell
-              `border-t border-line pt-4`, number as the cell's own first
-              line rather than a separate number column) rather than the
-              previous version's single-column `divide-y` list of four
-              full-width rows — that stacked four `py-8` rows tall,
-              reading as disconnected from the compact showcase above it
-              and out of rhythm with the rest of the page's own numbered-
-              list convention (What I'd test next uses this exact system
-              already, further down this same page). Same content
-              `Container` on both (Building progression and What I'd test
-              next are both `containerSize="content"`), so "overall
-              content width" already matches without an extra wrapper
-              here. `sm:grid-cols-2` is the same breakpoint/collapse
-              behaviour too: one column below `sm`, two at `sm:` and up —
-              no separate tablet/mobile tuning needed since it's the same
-              rule already proven to work at every width on that section.
-              Typography inside each cell keeps Motivation mechanics' own
-              hierarchy rather than copying "What I'd test next"'s literal
-              3-line pattern (number/title/body) verbatim: the category
-              eyebrow (CONSISTENCY, PROGRESS, …) stays a distinct fourth
-              line (`text-sm font-semibold uppercase tracking-wide`)
-              between the number and the feature title, since Motivation
-              mechanics has one more real tier of information (mechanic
-              category vs. concrete feature name) than What I'd test
-              next's plain question/answer pairs do — the brief was
-              explicit that only the GRID/divider/spacing system should
-              be reused, not the text hierarchy itself.
-              The achievement-examples line ("Protein Master · Quiz Whiz
-              · Meal Builder · Balanced Plate") stays removed (from the
-              previous pass) — that data still exists in
-              `motivation.achievementsExamples` for any future use, only
-              this rendering of it is gone. */}
-          <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          <div className="mt-6 grid items-start gap-x-10 gap-y-6 lg:grid-cols-2">
             {mechanicRows.map((row, index) => (
-              <div key={row.driver.label} className="border-t border-line pt-4">
-                <p className="type-label">
-                  {String(index + 1).padStart(2, '0')}
-                </p>
-                <p className="mt-1 type-label">{row.driver.label}</p>
-                <p className="mt-1 type-compact-subsection">{row.driver.title}</p>
-                <p className="mt-2 type-body">{row.driver.body}</p>
+              <div key={row.driver.label} className="flex flex-col items-start gap-4 border-t border-line pt-4 first:border-transparent sm:flex-row sm:gap-6 lg:[&:nth-child(2)]:border-transparent">
+                <div className="min-w-0">
+                  <p className="type-label">
+                    {String(index + 1).padStart(2, '0')}
+                  </p>
+                  <p className="mt-1 type-label">{row.driver.label}</p>
+                  <p className="mt-1 type-compact-subsection">{row.driver.title}</p>
+                  <p className="mt-2 type-body">{row.driver.body}</p>
+                </div>
+                {row.screen && (
+                  <PhoneScreen screen={row.screen} size="md" className="max-w-full shrink-0 sm:order-first" />
+                )}
               </div>
             ))}
           </div>
         </div>
 
-        {/* Supporting the core loop — Habit Tracker and Leaderboard, the
-            chapter's third subsection. Heading/intro copy unchanged.
-            REBUILT again, from an alternating pair of full-width rows
-            (Habit Tracker screen-left/text-right, then a divider, then
-            Leaderboard reversed text-left/screen-right) into TWO COMPACT
-            FEATURE PAIRS sitting on one shared row. The alternating
-            version solved text width but cost height — two ~450px-tall
-            rows plus a divider between them made the two sibling
-            features read as sequential mini-sections rather than one
-            compact subsection; putting them back on one row (each pair
-            still screenshot-then-text, same direction for both this
-            time — no more mirroring) fixes that without reintroducing
-            the "phone and paragraph squeezed into a narrow shared track"
-            problem an even earlier version had.
-            NOT four equal `1fr` columns (screen/text/screen/text) — that
-            was flagged explicitly as the wrong technique and would
-            recreate the squeeze. Instead the OUTER wrapper is
-            `grid-cols-[repeat(2,minmax(0,max-content))]`: each column is
-            exactly one PAIR's own natural width (phone + its internal gap
-            + its text's own max-width), not a fraction of the row, the
-            same technique Motivation mechanics' own showcase already
-            proved out. `min-[1152px]:` (not `sm:` or `lg:`) is the
-            breakpoint that switches this outer grid from stacked
-            (`grid-cols-1`) to side-by-side: computed from the actual
-            container system, not a generic Tailwind step — `content`
-            Container is `max-w-6xl` (1152px), and for ANY viewport at or
-            above that the container's inner width is a constant 1088px
-            (1152 − 2×32px `lg:px-8` padding), so 1152px is the real point
-            past which two pairs can safely share a row: two `md` phones
-            (208px) + two internal gaps (40px) + two `max-w-3xs` text
-            blocks (256px) + one between-pairs gap (64px) = 1072px, fits
-            1088px with margin. Below 1152px the two pairs STACK as whole
-            blocks (`gap-y-12`, 48px) — not the individual screenshots/
-            text pieces separately — while each pair's OWN internal
-            `sm:flex-row` (640px) keeps screenshot-beside-text intact all
-            the way down to tablet width, only dropping to a vertical
-            stack within a pair once mobile genuinely has no room (a
-            single pair's own minimum, ~504px, comfortably fits even at
-            768px tablet width on its own).
-            Gap relationship (explicitly required to hold): internal
-            pair gap `sm:gap-x-10` (40px, phone↔text within one pair) is
-            smaller than the between-pairs gap `min-[1152px]:gap-x-16`
-            (64px) — both real spacing-scale steps, not arbitrary
-            pixels. Text is capped at `max-w-3xs` (Tailwind's own 16rem/
-            256px token, not a bespoke value) — wide enough that both
-            descriptions wrap to 2–3 lines instead of a narrow choppy
-            column, narrow enough that two pairs still fit one row at
-            1152px+.
-            Optical alignment: `sm:pt-20` (80px) on the text block, same
-            computed "upper portion, not dead-center" placement verified
-            in the previous pass (lands the text block's own vertical
-            centre ~29% down the phone's height) — kept because the
-            underlying math (phone height, text block height) is
-            unchanged, only the horizontal arrangement around it changed.
-            The divider that used to separate the two rows is gone
-            entirely, per instruction — nothing marks a boundary between
-            the two pairs now beyond the deliberate 64px gap itself;
-            Habit Tracker and Leaderboard read as two members of one row,
-            not two sequential sections. No card/background/shadow on
-            either pair — grouping still comes from spacing and
-            alignment only. */}
-        <div className="mt-6 border-t border-line pt-6">
+        <div className="mt-8 border-t border-line pt-6 lg:mt-12">
           <h3 className="type-subsection">{beyondLesson.heading}</h3>
           <p className="mt-2 max-w-2xl type-body">{beyondLesson.sectionIntro}</p>
 
-          <div className="mt-6 grid grid-cols-1 gap-y-12 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
+          <div className="mt-6 grid grid-cols-1 gap-y-6 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
             <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
-              <PhoneScreen screen={screens.habits} size="md" crop={{ aspect: mechanicAspect, focus: 0 }} />
-              <div className="sm:pt-20">
+              <PhoneScreen screen={screens.habits} size="md" />
+              <div>
                 <p className="type-label">
                   {beyondLesson.items[1].category}
                 </p>
-                <p className="mt-1 type-subsection">{beyondLesson.items[1].label}</p>
+                <p className="mt-1 type-compact-subsection">{beyondLesson.items[1].label}</p>
                 <p className="mt-2 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
               </div>
             </div>
             <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
-              <PhoneScreen screen={screens.leaderboard} size="md" crop={{ aspect: mechanicAspect, focus: 0 }} />
-              <div className="sm:pt-20">
+              <PhoneScreen screen={screens.leaderboard} size="md" />
+              <div>
                 <p className="type-label">{social.category}</p>
-                <p className="mt-1 type-subsection">{social.title}</p>
+                <p className="mt-1 type-compact-subsection">{social.title}</p>
                 <p className="mt-2 max-w-3xs type-body">{social.intro}</p>
               </div>
             </div>
@@ -888,70 +639,22 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 08 — From lesson to challenge. STANDARD, unchanged apart from a
-          small vertical-alignment correction. The Learn/Apply/Test
-          detail-crop gallery that used to sit below the Level 2 screen
-          was removed in an earlier pass — it repeated ground already
-          covered three times over (the four-step Timeline to its left,
-          the learning loop two chapters up, and the Level 2 screen right
-          above it). `screens.level2` is still rendered here at full size
-          as this section's own strong interface example (header + Watch
-          + Compare, the same crop as before); Building progression above
-          separately crops the same source capture to its Boss Battle
-          card for a different purpose, so the asset is now shared across
-          two sections, each with its own distinct crop window — not
-          duplicated views of the same content.
-          Level 2 is a long scroll capture (390×1839) — shown in full at
-          `lg` width it rendered 1198px tall against a ~450px Timeline,
-          leaving the timeline stranded in a huge empty column; cropped to
-          the header + Watch + Compare cards (the four steps' full
-          sequence is already carried by the Timeline text beside it), it
-          lands close to the Timeline's own height (~624px vs ~544px).
-          No manual offset on the screenshot: both columns already share
-          `lg:items-start` (same grid-row top), and neither Timeline's "1"
-          badge/"Watch" heading nor the screenshot frame carries any extra
-          margin or padding above it, so their top edges already land on
-          the same pixel — verified live via getBoundingClientRect (both
-          at y=8577.78 at 1280px). An earlier pass added a `lg:-mt-3`
-          nudge here from an eyeballed "reads slightly lower" read; that
-          measurement shows the two were already exactly aligned before
-          it, so the nudge was pulling the screenshot 12px out of
-          alignment rather than into it — removed rather than re-tuned. */}
+      {/* Keep the full Protein activity list beside the lesson timeline. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="From lesson to challenge" subtitle={lesson.intro} />
         <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[0.5fr_0.5fr] lg:items-start">
           <Timeline items={lesson.steps} />
           <PhoneScreen
-            screen={{
-              ...screens.level2,
-              alt: 'Virtual Coach Level 2: Protein screen showing the Watch and Compare tasks.',
-            }}
+            screen={screens.level2}
             size="lg"
-            crop={{ aspect: '390/950', focus: 0 }}
             className="mx-auto"
           />
         </div>
       </Section>
 
-      {/* 09 — Meet Coach V. STANDARD. A deliberate, restrained pair
-          (Welcome + Introduction), UI-focused, no decorative additions —
-          sized at `smLg` (see PhoneScreen.jsx), a moderate step up from
-          the site's default `sm` so the two screens hold their own
-          against the surrounding whitespace without growing large enough
-          to compete with the text column they're meant to stay secondary
-          to. No manual offset on the screens column: both columns already
-          share `lg:items-start` (same grid-row top), and neither the
-          "Coach V isn't just a mascot..." paragraph nor the PhoneScreen
-          frame carries any extra margin/padding above it, so their top
-          edges already land on the same pixel — verified live via
-          getBoundingClientRect (both at y=9521.37 at 1280px). An earlier
-          pass added a `lg:-mt-2` nudge here from an eyeballed "reads
-          slightly lower" read, same as From lesson to challenge's own
-          `-mt-3` above; removed for the same reason (it was already
-          aligned, so the nudge was working against it). */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
-        <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-2 lg:items-start">
+        <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
           <div>
             <p className="type-body">{coachV.intro}</p>
             <div className="mt-6">
@@ -965,14 +668,14 @@ function VirtualCoachCaseStudy() {
               </ul>
             </div>
           </div>
-          <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
+          <div className="flex flex-wrap items-start justify-center gap-4 lg:justify-start">
             {coachV.states.map((state) => (
-              <div key={state.key}>
+              <figure key={state.key}>
                 <PhoneScreen screen={screens[state.key]} size="smLg" />
-                <p className="mt-2 text-center type-caption">
+                <figcaption className="mt-3 text-center type-caption">
                   {state.caption}
-                </p>
-              </div>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
@@ -1076,90 +779,6 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 12 — The redesigned interface (climax). BREAKOUT, and the
-          highest-priority visual section on the page — the payoff after
-          research → learning model → progression → interaction → Coach V
-          → testing → the Then/Now pivot immediately above.
-          Rebuilt from a dominant-Home + two-tiny-supporting-screens
-          hierarchy into a four-screen showcase at one consistent scale
-          (all four cropped to a comparable portrait height — see
-          `showcaseCrops` below) — the previous composition read as three
-          unrelated screenshots on a canvas (one giant, two different
-          smaller sizes, no explained relationship between them); this
-          reads as one deliberate system shown four ways.
-          `size="smLg"` (was `lg`) — at `lg` (256px) each screen filled a
-          full 1fr grid column of this section's own `breakout` container,
-          so the four read as spread-out, generic image cards rather than
-          phone-sized Figma frames, with more empty column padding than
-          actual gap between them. `smLg` is the same tier Meet Coach V
-          already uses — a real phone scale, not a card. The grid itself
-          switched from evenly-stretched `1fr` columns to `max-content`
-          columns + `justify-
-          center`: each column now sizes to its own phone's real width
-          instead of 1/4 of the breakout container, and the whole track
-          set centers as one group — this is what makes the four read as
-          one tight, curated collection rather than four cards scattered
-          across a wide row. Column COUNT per breakpoint is unchanged (1 →
-          2 → 4), so the responsive behaviour itself still matches the
-          spec; only how much width each column claims changed.
-          See the `showcase` comment in virtualCoach.js for why these
-          specific four screens (Home/Levels/Profile/Friends) and not
-          Habits or Recipes.
-          All four now share one crop aspect (`390/540`, see
-          `showcaseCrops` above) applied directly through `crop` — no
-          `frameAspect` here any more. An earlier version gave each
-          screen its own real-content crop height (Profile 300px, Levels
-          490px, Home/Friends 540px) and used `frameAspect` to letterbox
-          the shorter ones out to a shared 540px outer box; that produced
-          a real, reported bug — Profile's actual UI occupied only the
-          top ~56% of its frame, with a visibly empty `bg-paper-muted`
-          band filling the rest, reading as a small screenshot floating
-          in a placeholder rather than a real phone screen. Sharing one
-          crop aspect directly removes the letterboxing step entirely:
-          every screen's frame is exactly as tall as its own crop window,
-          and since all four windows are now the same height at the same
-          width, all four frames are identical with no separate
-          contain/letterbox math needed. `size="smLg"` stays the same
-          tier Meet Coach V already uses — a real phone scale, not a
-          card. */}
-      <Section background="muted" containerSize="breakout" container={false} spacing="chapter">
-        <Container size="content">
-          <SectionTitle title="The redesigned interface" subtitle={showcase.intro} />
-        </Container>
-        <Container size="breakout">
-          <div className="mt-6 grid grid-cols-[repeat(1,max-content)] justify-center gap-x-8 gap-y-10 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-[repeat(4,max-content)]">
-            {showcase.screens.map((item) => (
-              <figure key={item.key} className="text-center">
-                <PhoneScreen
-                  screen={showcaseAltOverrides[item.key] ? { ...screens[item.key], alt: showcaseAltOverrides[item.key] } : screens[item.key]}
-                  size="smLg"
-                  crop={showcaseCrops[item.key]}
-                  className="mx-auto"
-                  priority={item.key === 'home'}
-                />
-                <figcaption className="mt-3">
-                  <p className="type-compact-subsection">{item.label}</p>
-                  {item.sublabel && <p className="type-caption">{item.sublabel}</p>}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* 13 — What I'd test next. `content` container, not `narrow` — same
-          alignment fix as The Challenge/Understanding the users: `narrow`
-          (max-w-3xl/768px) and `content` (max-w-6xl/1152px) center
-          independently, so `narrow`'s left edge lands well right of every
-          other chapter's. No inner max-w wrapper needed here — unlike a
-          flowing-prose section, this content is a 2-column grid of short
-          Q&A blocks, so the grid's own column division already keeps each
-          cell's line length reasonable; the only prose (`nextSteps.intro`)
-          is already width-capped by SectionTitle's own subtitle wrapper.
-          A compact numbered editorial list (top rule + number per item)
-          instead of a card grid, covering the same 4 themes
-          (`nextSteps.items`). No chapter number of its own: from here on,
-          this and Reflection are the closing beat. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="What I'd test next" subtitle={nextSteps.intro} />
         <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
