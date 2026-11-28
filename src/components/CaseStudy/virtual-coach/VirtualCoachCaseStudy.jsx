@@ -528,15 +528,6 @@ function MotivationMechanics() {
 }
 
 function VirtualCoachCaseStudy() {
-  // Both mappings below share EvidenceResponse's one visual grammar
-  // (a one-time column heading, no per-row eyebrow) instead of two
-  // unrelated implementations of the same "evidence → response" idea.
-  const decisionPairs = decisions.pairs.map((pair) => ({
-    evidenceText: pair.topText,
-    responseText: pair.bottomText,
-    flag: pair.top === 'Design goal',
-  }))
-
   const limitationPairs = prototypeLimitations.pairs.map((pair) => ({
     evidenceText: pair.designed,
     responseText: pair.limitation,
@@ -643,75 +634,72 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* 04 — What the research told me. StatCallout's finding and explanation pattern
-          is the model "evidence looks like evidence" treatment. The
-          decisions half now uses EvidenceResponse — the same shared
-          mapping grammar "Where the platform fell short" uses further
-          down the page — instead of the previous stacked list that
-          repeated an "Insight"/"Design goal" eyebrow above every one of
-          four short rows. One column heading pair ("Research insight" /
-          "Design response") states the relationship once; the fourth
-          row's asterisk + footnote carries the insight/design-goal
-          distinction without repeating a label on every item.
-          `content` Container for the whole section (heading and the
-          evidence below) — this used to split `content` (heading) from
-          `wide` (evidence), the same pattern that caused Keg & Barrel's
-          Designing-the-Experience misalignment: `content` (max-w-6xl/
-          1152px) and `wide` (max-w-[74rem]/1184px) each center
-          independently, so above ~1184px they land at different left
-          edges. The StatCallout grid doesn't depend on the extra 32px
-          `wide` provided either, so one shared Container removes the
-          drift at the source. */}
       <Section background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="What the research told me" subtitle={research.intro} />
-        <div className="mt-6 grid gap-10 sm:grid-cols-3">
+        <div className="mt-6 grid divide-y divide-line rounded-panel border border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {research.stats.map((stat) => (
-            <StatCallout key={stat.value + stat.label} {...stat} />
+            <div key={stat.value + stat.label} className="p-4 sm:p-5">
+              <StatCallout {...stat} />
+            </div>
           ))}
         </div>
 
-        {/* No screenshot here — the Recipes phone that used to sit in this
-            row moved out entirely (screens belong to the sections that
-            show the resulting interface, not the reasoning that led to
-            it). */}
-        {/* Intro stays max-w-3xl (a reading-comfort measure for prose);
-            the mapping itself doesn't — same full-width treatment
-            "Where the platform fell short" uses below, since it's a
-            table-like composition, not running text. */}
-        <div className="mt-6 border-t border-line pt-6">
+        <div className="mt-8">
           <p className="max-w-3xl type-body">{decisions.intro}</p>
-          <div className="mt-6">
-            <EvidenceResponse
-              heading={{ left: 'Research insight', right: 'Design response' }}
-              pairs={decisionPairs}
-              footnote="* Design goal, not a direct research finding."
-            />
+          <div className="mt-3 overflow-hidden rounded-panel border border-line">
+            <table role="table" className="block w-full table-fixed border-collapse wrap-break-word sm:table">
+              <caption className="sr-only">Research insights and design responses</caption>
+              <thead role="rowgroup" className="block border-b border-line sm:table-header-group">
+                <tr role="row" className="grid grid-cols-2 sm:table-row">
+                  <th role="columnheader" scope="col" className="px-4 py-3 text-left type-label">Research insight</th>
+                  <td aria-hidden="true" className="hidden w-8 sm:table-cell" />
+                  <th role="columnheader" scope="col" className="px-4 py-3 text-left type-label">Design response</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup" className="block divide-y divide-line sm:table-row-group">
+                {decisions.pairs.map(({ top, topText, bottomText }) => (
+                  <tr key={topText} role="row" className="grid gap-2 px-4 py-3 sm:table-row sm:p-0">
+                    <td role="cell" className="align-top type-body sm:px-4 sm:py-3">
+                      {topText}
+                      {top === 'Design goal' && (
+                        <>
+                          <sup aria-hidden="true" className="ml-0.5 text-accent-dark">*</sup>
+                          <span className="sr-only"> (design goal, not a direct research finding)</span>
+                        </>
+                      )}
+                    </td>
+                    <td aria-hidden="true" className="text-center align-middle text-ink-muted">
+                      <span className="inline-block rotate-90 sm:rotate-0">→</span>
+                    </td>
+                    <td role="cell" className="align-top type-body font-semibold sm:px-4 sm:py-3">{bottomText}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p className="mt-2 type-caption">* Design goal, not a direct research finding.</p>
         </div>
       </Section>
 
-      {/* 05 — Mapping the experience. The coded hub-and-spoke diagram
-          (VirtualCoachUserFlow.jsx) is gone — it was reconstructed from
-          memory rather than the lost original FigJam export, and reading
-          as a finished, authoritative diagram overstated that. This slot
-          now holds a plain, quiet placeholder at the diagram's old `wide`
-          footprint instead, reusing ImageGallery's own established
-          image-slot recipe (`overflow-hidden rounded-panel border
-          border-line bg-paper-muted shadow-soft`, `aspect-[16/9]` for a
-          wide image) rather than inventing a new empty-state treatment —
-          a real FigJam export will replace it directly. WIDE container is
-          kept (unchanged from before) so that asset has the same room to
-          breathe the coded diagram did. */}
       <Section background="muted" containerSize="wide" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="Mapping the experience" subtitle={flow.intro} />
         </Container>
         <Container size="wide">
-          <div className="mt-6 overflow-hidden rounded-panel border border-line bg-paper-muted shadow-soft">
-            <div className="aspect-[16/9]">
-              <ImagePlaceholder label="User flow diagram — final Figma asset to be added" />
+          <figure className="mt-6">
+            <div className="relative overflow-hidden rounded-panel border border-line bg-paper shadow-soft">
+              <img {...flow.diagram} loading="lazy" className="block h-auto w-full brightness-95" />
+              {/* The PNG uses the same pink for the arrows and node fills. Tint only the band between the nodes. */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-accent-dark mask-no-repeat [mask-size:100%_100%] [clip-path:inset(34.5%_0)]"
+                style={{ maskImage: `url("${flow.diagram.src}")` }}
+              />
             </div>
-          </div>
+            <figcaption aria-hidden="true" className="mt-2 type-caption lg:hidden">
+              {flow.diagram.alt}
+            </figcaption>
+          </figure>
         </Container>
       </Section>
 
@@ -797,10 +785,10 @@ function VirtualCoachCaseStudy() {
       </Section>
 
       <Section background="muted" containerSize="content" spacing="chapter">
-        <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
-        <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+        <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
           <div>
-            <p className="type-body">{coachV.intro}</p>
+            <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
+            <p className="mt-6 type-body">{coachV.intro}</p>
             <div className="mt-6">
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
                 {coachV.roles.map((role) => (
@@ -822,6 +810,22 @@ function VirtualCoachCaseStudy() {
               </figure>
             ))}
           </div>
+        </div>
+        <div className="mt-8">
+          <h3 id="coach-v-expressions" className="type-subsection">Coach V’s expressions</h3>
+          <p className="mt-2 max-w-2xl type-body">
+            I designed these expressions to give Coach V a range of reactions, from a friendly welcome to encouragement and celebration.
+          </p>
+          <ul role="list" aria-labelledby="coach-v-expressions" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+            {coachV.expressions.map(({ src, alt, caption }) => (
+              <li key={src}>
+                <figure className="flex flex-col items-center">
+                  <img src={src} alt={alt} width={80} height={95} loading="lazy" className="h-auto w-19 lg:w-20" />
+                  <figcaption className="mt-2 text-center type-caption">{caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 

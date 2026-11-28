@@ -14,9 +14,7 @@ import { hero } from '../../../data/virtualCoach'
 // composition had to.
 // `spacing="caseHero"` — see CaseHero's own comment; gives this hero's
 // bottom padding the same value as this case study's later chapter→chapter
-// transitions. No "Academic Group Project → Independent Redesign"
-// positioning line here — that attribution is stated in prose in "Where it
-// started" right below instead.
+// transitions.
 function VirtualCoachHero() {
   const shouldReduceMotion = useReducedMotion()
   const containerMotion = shouldReduceMotion
@@ -52,6 +50,10 @@ function VirtualCoachHero() {
             <dd className="mt-1 type-metadata-value">{hero.team}</dd>
           </div>
         </motion.dl>
+
+        <motion.p {...itemMotion} className="mt-4 max-w-2xl type-body">
+          {hero.attribution}
+        </motion.p>
 
         {/* Full container width, same as CaseHero's own image block — the
             composite is the hero's dominant visual, not a supporting

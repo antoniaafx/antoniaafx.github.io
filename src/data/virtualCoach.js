@@ -13,9 +13,8 @@
 //
 // Redesign note: the screens referenced below are Antonia's *independent*
 // redesign, done after the academic project was complete — not the
-// original Genially prototype. Only the "Testing the original prototype"
-// section describes the original prototype; every other screen mention is
-// the redesign unless stated otherwise.
+// original Genially prototype. References to the original prototype are
+// labelled separately from the redesign and its screens.
 //
 // Research accuracy: the original evaluation had 13 participants. Every
 // figure below is copied from that source data, not invented. Findings
@@ -39,6 +38,13 @@ import vcOnboardingGoals from '../assets/images/projects/virtual-coach/introduct
 import vcWelcome from '../assets/images/projects/virtual-coach/introduction_1.png'
 import vcSplash from '../assets/images/projects/virtual-coach/splash.png'
 import vcCard from '../assets/images/projects/virtual-coach/virtual-coach-card.png'
+import vcStoryboard from '../assets/images/projects/virtual-coach/Micro-Storyboard_ Virtual Coach.png'
+import vcNormal from '../assets/images/projects/virtual-coach/normal_vc.png?no-inline'
+import vcDetermined from '../assets/images/projects/virtual-coach/determined_vc.png?no-inline'
+import vcHappy from '../assets/images/projects/virtual-coach/happy_vc.png?no-inline'
+import vcExcellent from '../assets/images/projects/virtual-coach/excellent_vc.png?no-inline'
+import vcGoodTry from '../assets/images/projects/virtual-coach/goodTry_vc.png?no-inline'
+import vcPleased from '../assets/images/projects/virtual-coach/pleased_vc.png?no-inline'
 
 // ---------------------------------------------------------------------
 // SCREENS — the real redesign screens, added to
@@ -160,6 +166,7 @@ export const hero = {
   focus: 'UX/UI Design · UX Research · Gamification',
   tools: 'Figma · FigJam · Genially · Google Forms',
   team: '4 students',
+  attribution: 'My team built and evaluated the original prototype in Genially. I later redesigned the interface independently in Figma.',
   // The finished three-phone composite (Profile/Achievements, daily
   // streak, Levels) also used as the project-grid card cover (see
   // projects.js) — one real pixel dimension (3:2), so its aspect-ratio
@@ -256,9 +263,6 @@ export const research = {
 }
 
 export const decisions = {
-  // Simplified now that the mapping below marks the one design-goal row
-  // directly (see EvidenceResponse's `flag`/footnote) — this no longer
-  // needs to explain the marking mechanism itself, only the fact.
   intro: 'Most of the mechanisms below came directly from a survey response; one reflects a broader strategy we set for sustaining engagement.',
   pairs: [
     { top: 'Insight', topText: 'Users wanted practical meal guidance.', bottomText: 'Recipes' },
@@ -280,6 +284,12 @@ export const decisions = {
 // `onboarding` array) — one flow, not two shown side by side.
 export const flow = {
   intro: 'Before building the prototype, we mapped the application flow in FigJam.',
+  diagram: {
+    src: vcStoryboard,
+    alt: 'Home Page branches to Community, Levels, Recipes, Habits, and Profile.',
+    width: 3304,
+    height: 1330,
+  },
 }
 
 // Unchanged data shape — `loop` renders alone in "Designing how users
@@ -344,6 +354,14 @@ export const coachV = {
     'Communicate encouragement',
     'Celebrate streaks',
     'Contextualise learning',
+  ],
+  expressions: [
+    { src: vcNormal, alt: 'Coach V with open eyes and a small smile', caption: 'Normal' },
+    { src: vcDetermined, alt: 'Coach V with angled eyebrows and an open mouth', caption: 'Determined' },
+    { src: vcHappy, alt: 'Coach V smiling with closed eyes', caption: 'Happy' },
+    { src: vcExcellent, alt: 'Coach V with gold stars for eyes', caption: 'Excellent' },
+    { src: vcGoodTry, alt: 'Coach V with closed eyes, an open mouth, and two marks on its forehead', caption: 'Good Try' },
+    { src: vcPleased, alt: 'Coach V with closed eyes and a wide smile', caption: 'Pleased' },
   ],
   states: [
     { key: 'welcome', caption: 'Welcome' },
