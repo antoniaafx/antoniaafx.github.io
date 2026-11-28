@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Section from '../../Section'
 import Container from '../../Container'
 import SectionTitle from '../../SectionTitle'
@@ -254,58 +254,90 @@ function LearningLoopDiagram({ steps }) {
   )
 }
 
+function observeVisibleScroll(element, query, update, onInactive) {
+  const media = window.matchMedia(query)
+  let visible = false
+  let frame = null
+
+  function schedule() {
+    if (!visible || !media.matches || frame !== null) return
+    frame = requestAnimationFrame(() => {
+      frame = null
+      update()
+    })
+  }
+
+  function stop() {
+    window.removeEventListener('scroll', schedule)
+    window.removeEventListener('resize', schedule)
+    if (frame !== null) cancelAnimationFrame(frame)
+    frame = null
+  }
+
+  function sync() {
+    if (!visible || !media.matches) {
+      stop()
+      onInactive?.()
+      return
+    }
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    schedule()
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    visible = entries.at(-1).isIntersecting
+    sync()
+  })
+  observer.observe(element)
+  media.addEventListener('change', sync)
+
+  return {
+    schedule,
+    disconnect() {
+      observer.disconnect()
+      observer.takeRecords()
+      media.removeEventListener('change', sync)
+      stop()
+    },
+  }
+}
+
 function BuildingProgression() {
   const screenRef = useRef(null)
+  const lastNote = useRef(-1)
   const [activeNote, setActiveNote] = useState(-1)
 
   useEffect(() => {
     const image = screenRef.current?.querySelector('img')
     if (!image) return undefined
 
-    const desktop = window.matchMedia('(min-width: 64rem)')
     const navbar = document.querySelector('header')
-    const resizeObserver = new ResizeObserver(scheduleUpdate)
-    let frame = null
+
+    function selectNote(index) {
+      if (index === lastNote.current) return
+      lastNote.current = index
+      setActiveNote(index)
+    }
 
     function update() {
-      frame = null
       const { top, height } = image.getBoundingClientRect()
       const navbarBottom = navbar?.getBoundingClientRect().bottom ?? 0
       const readingPoint = navbarBottom + (window.innerHeight - navbarBottom) * 0.4
       const imageY = height > 0 ? ((readingPoint - top) / height) * screens.levels.height : -1
-      setActiveNote(imageY < screens.levels.height
+      selectNote(imageY < screens.levels.height
         ? learningSystem.levelsCallouts.findLastIndex((note) => imageY >= note.imageY)
         : -1)
     }
 
-    function scheduleUpdate() {
-      if (desktop.matches && frame === null) frame = requestAnimationFrame(update)
-    }
-
-    function handleViewportChange() {
-      if (desktop.matches) {
-        scheduleUpdate()
-      } else {
-        if (frame !== null) cancelAnimationFrame(frame)
-        frame = null
-        setActiveNote(-1)
-      }
-    }
-
+    const scroll = observeVisibleScroll(image, '(min-width: 64rem)', update, () => selectNote(-1))
+    const resizeObserver = new ResizeObserver(scroll.schedule)
     resizeObserver.observe(image)
     const page = image.closest('main')
     if (page) resizeObserver.observe(page)
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate)
-    desktop.addEventListener('change', handleViewportChange)
-    scheduleUpdate()
-
     return () => {
-      if (frame !== null) cancelAnimationFrame(frame)
       resizeObserver.disconnect()
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
-      desktop.removeEventListener('change', handleViewportChange)
+      scroll.disconnect()
     }
   }, [])
 
@@ -314,24 +346,32 @@ function BuildingProgression() {
       <h3 className="type-subsection">Building progression</h3>
       <p className="mt-2 max-w-2xl type-body">{learningSystem.levelsIntro}</p>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[auto_1fr]">
-        <div ref={screenRef} className="min-w-0">
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-8">
+        <div ref={screenRef} className="relative min-w-0">
           <PhoneScreen
             screen={screens.levels}
             size="lg"
             className="mx-auto max-w-full"
           />
+          {/* The final Boss Battle badge starts about 87% down lessons.png. */}
+          <span
+            id="virtual-coach-boss-battle"
+            role="group"
+            aria-label="Final Boss Battle on the Lessons screenshot"
+            tabIndex={-1}
+            className="pointer-events-none absolute top-[87%] left-1/2 h-px w-40 max-w-full -translate-x-1/2 scroll-mt-32"
+          />
         </div>
-        <div className="max-w-md lg:sticky lg:top-20">
-          <ol className="grid grid-cols-2 gap-x-6 gap-y-2">
+        <div className="max-w-md lg:order-first lg:max-w-none lg:self-stretch">
+          <ol role="list" className="divide-y divide-line rounded-panel border border-line">
             {learningSystem.levelsList.map((level, index) => (
-              <li key={level} className="flex gap-2 type-body">
-                <span className="text-ink-muted">{index + 1}.</span>
+              <li key={level} className="flex gap-2 px-4 py-3 type-body">
+                <span className="w-5 shrink-0 text-ink-muted">{index + 1}.</span>
                 {level}
               </li>
             ))}
           </ol>
-          <ul className="relative mt-6 space-y-4 before:absolute before:top-3 before:bottom-3 before:left-1 before:w-px before:bg-line">
+          <ol role="list" className="relative mt-6 space-y-3 before:absolute before:inset-y-4.5 before:left-4.5 before:w-px before:bg-line lg:sticky lg:top-32 lg:space-y-5 lg:before:inset-y-5 lg:before:left-5">
             {learningSystem.levelsCallouts.map(({ text }, index) => {
               const isActive = index === activeNote
 
@@ -339,23 +379,148 @@ function BuildingProgression() {
                 <li
                   key={text}
                   aria-current={isActive ? 'true' : undefined}
-                  className="relative grid pl-5"
+                  className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4"
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute top-2 left-0 size-2 rounded-full border border-accent-dark ${isActive ? 'bg-accent-dark' : 'bg-paper'}`}
-                  />
-                  <span className={`col-start-1 row-start-1 ${isActive ? 'type-compact-subsection' : 'type-body'}`}>
+                    className={`col-start-1 row-start-1 grid size-9 place-items-center rounded-full border type-button-sm transition-none lg:size-10 ${isActive ? 'border-accent bg-accent text-paper' : 'border-line bg-paper text-ink-muted'}`}
+                  >
+                    {index + 1}
+                  </span>
+                  <span className={`col-start-2 row-start-1 ${isActive ? 'type-compact-subsection' : 'type-body'}`}>
                     {text}
                   </span>
                   {/* Reserve space for both weights so wrapping never shifts the guide. */}
-                  <span aria-hidden="true" className={`invisible col-start-1 row-start-1 select-none ${isActive ? 'type-body' : 'type-compact-subsection'}`}>
+                  <span aria-hidden="true" className={`invisible col-start-2 row-start-1 select-none ${isActive ? 'type-body' : 'type-compact-subsection'}`}>
                     {text}
                   </span>
                 </li>
               )
             })}
-          </ul>
+          </ol>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MotivationProgress({ steps, activeIndex, className }) {
+  return (
+    <div role="img" aria-label={`Mechanic ${activeIndex + 1} of ${steps.length}`} className={className}>
+      {steps.map(({ driver }, index) => (
+        <span
+          key={driver.label}
+          className={`size-2 rounded-full border border-accent${index === activeIndex ? ' bg-accent' : ''}`}
+        />
+      ))}
+    </div>
+  )
+}
+
+function MotivationMechanics() {
+  const driverByLabel = (label) => motivation.drivers.find((driver) => driver.label === label)
+  const steps = [
+    { driver: driverByLabel('Consistency'), screen: screens.streak },
+    { driver: driverByLabel('Progress'), screen: screens.home },
+    { driver: driverByLabel('Mastery'), screen: screens.achievements },
+    { driver: driverByLabel('Challenge'), placeholder: 'Boss Battles screenshot' },
+  ]
+  const stackRef = useRef(null)
+  const progressRef = useRef(null)
+  const lastStep = useRef(0)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  useLayoutEffect(() => {
+    const stack = stackRef.current
+    const progress = progressRef.current
+    if (!stack || !progress) return undefined
+
+    const panels = Array.from(stack.children)
+
+    function updateProgress() {
+      const { top, height } = progress.getBoundingClientRect()
+      const readingPoint = top + height / 2
+      const index = Math.max(0, panels.findLastIndex((panel) => panel.getBoundingClientRect().top <= readingPoint))
+      if (index === lastStep.current) return
+      lastStep.current = index
+      setActiveIndex(index)
+    }
+
+    // Short panels hold below the Back to work pill. Tall panels keep scrolling
+    // until their bottom fits in view, then hold at the resulting offset.
+    function measurePanel(panel) {
+      panel.style.setProperty('--panel-height', `${panel.offsetHeight}px`)
+    }
+
+    const scroll = observeVisibleScroll(
+      stack,
+      '(min-width: 64rem) and (prefers-reduced-motion: no-preference)',
+      updateProgress,
+    )
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        if (target !== stack) measurePanel(target)
+      }
+      scroll.schedule()
+    })
+    for (const panel of panels.slice(0, -1)) {
+      measurePanel(panel)
+      observer.observe(panel)
+    }
+    observer.observe(stack)
+    return () => {
+      observer.disconnect()
+      scroll.disconnect()
+    }
+  }, [])
+
+  return (
+    <div className="mt-8 lg:mt-12">
+      <Container>
+        <div className="border-t border-line pt-6">
+          <h3 className="type-subsection">Motivation mechanics</h3>
+          <p className="mt-2 max-w-2xl type-body">{motivation.intro}</p>
+        </div>
+      </Container>
+
+      <div className="isolate mt-6 grid">
+        <div ref={stackRef} className="col-start-1 row-start-1 flex flex-col gap-4 lg:motion-safe:gap-12">
+          {steps.map(({ driver, screen, placeholder }, index) => (
+            <div
+              key={driver.label}
+              className="relative not-first:rounded-panel not-first:bg-paper
+                not-first:before:pointer-events-none not-first:before:absolute not-first:before:inset-0 not-first:before:rounded-panel not-first:before:opacity-20
+                not-first:before:shadow-[0_-8px_12px_-6px_var(--color-ink)] not-first:before:[clip-path:inset(-1rem_0_calc(100%_-_var(--radius-panel)))]
+                lg:motion-safe:not-last:sticky lg:motion-safe:not-last:top-[min(8rem,calc(100dvh_-_var(--panel-height,0px)_-_1.5rem))]"
+            >
+              <Container className="py-4">
+                <figure className="grid items-start gap-y-3 lg:motion-safe:grid-cols-[auto_minmax(0,1fr)] lg:motion-safe:gap-x-8">
+                  <div className="w-60 max-w-full sm:w-64">
+                    {screen ? (
+                      <PhoneScreen screen={screen} size="lg" className="max-w-full" />
+                    ) : (
+                      <div className="aspect-[390/844] overflow-hidden rounded-panel border border-line bg-paper-muted text-center shadow-soft">
+                        <ImagePlaceholder label={placeholder} />
+                      </div>
+                    )}
+                  </div>
+                  <figcaption>
+                    <p className="type-label text-accent-dark">{driver.label}</p>
+                    <h4 className="mt-1 type-compact-subsection">{driver.title}</h4>
+                    <p className="mt-2 type-body">{driver.body}</p>
+                    <div aria-hidden="true" className="mt-3 mr-6 hidden h-px bg-line lg:motion-safe:block" />
+                    <MotivationProgress steps={steps} activeIndex={index} className="mt-3 flex gap-2 lg:motion-safe:hidden" />
+                  </figcaption>
+                </figure>
+              </Container>
+            </div>
+          ))}
+        </div>
+
+        <div ref={progressRef} className="pointer-events-none sticky top-52 z-10 col-start-1 row-start-1 mt-20 hidden self-start lg:motion-safe:block">
+          <Container className="flex justify-end">
+            <MotivationProgress steps={steps} activeIndex={activeIndex} className="flex flex-col gap-2" />
+          </Container>
         </div>
       </div>
     </div>
@@ -363,14 +528,6 @@ function BuildingProgression() {
 }
 
 function VirtualCoachCaseStudy() {
-  const driverByLabel = (label) => motivation.drivers.find((driver) => driver.label === label)
-  const mechanicRows = [
-    { driver: driverByLabel('Consistency'), screen: screens.streak },
-    { driver: driverByLabel('Progress'), screen: screens.home },
-    { driver: driverByLabel('Challenge') },
-    { driver: driverByLabel('Mastery'), screen: screens.achievements },
-  ]
-
   // Both mappings below share EvidenceResponse's one visual grammar
   // (a one-time column heading, no per-row eyebrow) instead of two
   // unrelated implementations of the same "evidence → response" idea.
@@ -415,25 +572,26 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      {/* Keep one reading width inside the shared chapter alignment. */}
       <Section containerSize="content" spacing="chapter">
         <SectionTitle title="The challenge" />
         <div className="mt-3 max-w-3xl">
           <p className="type-body">{challenge.body}</p>
-          <p className="mt-6 type-lead">{challenge.question}</p>
+          <p className="mt-8 max-w-xl type-subsection">{challenge.question}</p>
 
           <p className="mt-6 type-body">To answer that, the experience needed to help users:</p>
-          <ul role="list" className="mt-3 divide-y divide-line">
-            {challenge.objectives.map((objective) => (
-              <li
-                key={objective.label}
-                className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-6"
-              >
-                <p className="type-label">{objective.label}</p>
-                <p className="type-body">{objective.body}</p>
+          <ol role="list" className="mt-3 space-y-4">
+            {challenge.objectives.map((objective, index) => (
+              <li key={objective.label} className="flex items-start gap-3">
+                <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-raspberry text-sm font-semibold text-paper">
+                  {index + 1}
+                </span>
+                <div>
+                  <p className="type-compact-subsection">{objective.label}</p>
+                  <p className="mt-1 type-body">{objective.body}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </Section>
 
@@ -584,59 +742,42 @@ function VirtualCoachCaseStudy() {
       </Section>
 
       {/* Progression, mechanics and supporting features share the chapter. */}
-      <Section containerSize="content" spacing="chapter">
-        <SectionTitle title="Designing for motivation" subtitle={learningSystem.motivationIntro} />
+      <Section container={false} spacing="chapter">
+        <Container>
+          <SectionTitle title="Designing for motivation" subtitle={learningSystem.motivationIntro} />
 
-        <BuildingProgression />
+          <BuildingProgression />
+        </Container>
 
-        <div className="mt-8 border-t border-line pt-6 lg:mt-12">
-          <h3 className="type-subsection">Motivation mechanics</h3>
-          <p className="mt-2 max-w-2xl type-body">{motivation.intro}</p>
+        <MotivationMechanics />
 
-          <div className="mt-6 grid items-start gap-x-10 gap-y-6 lg:grid-cols-2">
-            {mechanicRows.map((row, index) => (
-              <div key={row.driver.label} className="flex flex-col items-start gap-4 border-t border-line pt-4 first:border-transparent sm:flex-row sm:gap-6 lg:[&:nth-child(2)]:border-transparent">
-                <div className="min-w-0">
+        <Container className="mt-8 lg:mt-12">
+          <div className="border-t border-line pt-6">
+            <h3 className="type-subsection">{beyondLesson.heading}</h3>
+            <p className="mt-2 max-w-2xl type-body">{beyondLesson.sectionIntro}</p>
+
+            <div className="mt-6 grid grid-cols-1 gap-y-6 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
+              <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
+                <PhoneScreen screen={screens.habits} size="md" />
+                <div>
                   <p className="type-label">
-                    {String(index + 1).padStart(2, '0')}
+                    {beyondLesson.items[1].category}
                   </p>
-                  <p className="mt-1 type-label">{row.driver.label}</p>
-                  <p className="mt-1 type-compact-subsection">{row.driver.title}</p>
-                  <p className="mt-2 type-body">{row.driver.body}</p>
+                  <p className="mt-1 type-compact-subsection">{beyondLesson.items[1].label}</p>
+                  <p className="mt-2 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
                 </div>
-                {row.screen && (
-                  <PhoneScreen screen={row.screen} size="md" className="max-w-full shrink-0 sm:order-first" />
-                )}
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-8 border-t border-line pt-6 lg:mt-12">
-          <h3 className="type-subsection">{beyondLesson.heading}</h3>
-          <p className="mt-2 max-w-2xl type-body">{beyondLesson.sectionIntro}</p>
-
-          <div className="mt-6 grid grid-cols-1 gap-y-6 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
-            <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
-              <PhoneScreen screen={screens.habits} size="md" />
-              <div>
-                <p className="type-label">
-                  {beyondLesson.items[1].category}
-                </p>
-                <p className="mt-1 type-compact-subsection">{beyondLesson.items[1].label}</p>
-                <p className="mt-2 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
-              </div>
-            </div>
-            <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
-              <PhoneScreen screen={screens.leaderboard} size="md" />
-              <div>
-                <p className="type-label">{social.category}</p>
-                <p className="mt-1 type-compact-subsection">{social.title}</p>
-                <p className="mt-2 max-w-3xs type-body">{social.intro}</p>
+              <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
+                <PhoneScreen screen={screens.leaderboard} size="md" />
+                <div>
+                  <p className="type-label">{social.category}</p>
+                  <p className="mt-1 type-compact-subsection">{social.title}</p>
+                  <p className="mt-2 max-w-3xs type-body">{social.intro}</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Container>
       </Section>
 
       {/* Keep the full Protein activity list beside the lesson timeline. */}

@@ -45,6 +45,9 @@ const PADDING = {
   caseHero: '-mt-14 pt-17 pb-16 sm:pb-24',
 }
 
+// Long chapters may never fit 20% of their height in the viewport.
+const chapterReveal = { ...revealOnce, amount: 'some' }
+
 function Section({
   id,
   as = 'section',
@@ -67,7 +70,7 @@ function Section({
       ? {
           initial: 'hidden',
           whileInView: 'visible',
-          viewport: revealOnce,
+          viewport: spacing === 'chapter' ? chapterReveal : revealOnce,
           variants: fadeInUp,
         }
       : {}

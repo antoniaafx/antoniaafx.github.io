@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Navigate, useLocation, useRoutes } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -10,8 +10,19 @@ import CaseStudy from './pages/CaseStudy'
 import About from './pages/About'
 import { pageTransition } from './lib/motion'
 
+const routes = [
+  { path: '/', element: <Home /> },
+  { path: '/projects', element: <Projects /> },
+  { path: '/projects/:slug', element: <CaseStudy /> },
+  { path: '/about', element: <About /> },
+  { path: '/resume', element: null },
+  { path: '/contact', element: null },
+]
+
 function App() {
   const location = useLocation()
+  // Match outside AnimatePresence so an exiting main keeps its own route tree.
+  const pageContent = useRoutes(routes)
   const shouldReduceMotion = useReducedMotion()
   const [mountedPage, setMountedPage] = useState(null)
   // During an exit, the old main can outlive its route. Only use the main
@@ -42,17 +53,6 @@ function App() {
         Skip to content
       </a>
       <Navbar homePage={location.pathname === '/' ? page : null} />
-      {/* Note: <Routes> deliberately does NOT take an explicit `location`
-          prop here. That's the usual recipe for animating route exits (so
-          the outgoing route keeps matching while it plays its exit
-          animation), but in this app + dependency versions it left
-          client-side navigation stuck showing the previous page forever
-          (URL updated, content didn't — confirmed by bisecting down to
-          this exact prop). Without it, Routes re-renders reactively off
-          router context as normal; the only cost is the outgoing page
-          unmounts a beat before its exit animation finishes, which reduced
-          motion already disables and full motion barely shows given the
-          brief duration. */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           ref={setMountedPage}
@@ -66,12 +66,7 @@ function App() {
           variants={pageTransition.variants}
           transition={pageTransition.transition}
         >
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:slug" element={<CaseStudy />} />
-            <Route path="/about" element={<About />} />
-          </Routes>
+          {pageContent}
         </motion.main>
       </AnimatePresence>
       <Footer />
