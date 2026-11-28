@@ -66,7 +66,7 @@ const projects = [
     id: 'molos-waste',
     title: 'Rethinking Waste at Molos',
     description:
-      'A university group project that turned field research on litter at Limassol’s Molos waterfront into a storyboard about caring for shared green spaces.',
+      'A design-for-social-impact project that turned field research at Limassol’s Molos waterfront into a short video concept about leaving shared lawns litter-free.',
     problemStatement: 'How can we encourage visitors to leave Molos’s lawns litter-free?',
   },
   {
