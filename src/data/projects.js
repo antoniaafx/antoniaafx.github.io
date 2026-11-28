@@ -63,7 +63,13 @@ const projects = [
     problemStatement: 'Turning nutrition education into an interactive learning journey.',
     heroImage: virtualCoachCard,
   },
-
+  {
+    id: 'molos-waste',
+    title: 'Rethinking Waste at Molos',
+    description:
+      'A university group project that turned field research on litter at Limassol’s Molos waterfront into a storyboard about caring for shared green spaces.',
+    problemStatement: 'How can we encourage visitors to leave Molos’s lawns litter-free?',
+  },
 ]
 
 export default projects
