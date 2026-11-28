@@ -43,4 +43,12 @@ export const education = [
     sortDate: '2023-09',
     courses: ['Human-Centered Design', 'Human-Computer Interaction', 'Design for Social Change'],
   },
+
+  {
+    id: 'highschool-degree',
+    degree: "High School Diploma in Graphic Design",
+    institution: 'Paphos Technical and Vocation School of Education and Training',
+    dates: 'September 2020 – May 2023',
+    sortDate: '2020-09',
+  },
 ]
