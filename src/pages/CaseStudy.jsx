@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import Section from '../components/Section'
 import Button from '../components/Button'
+import Estonia1944CaseStudy from '../components/CaseStudy/estonia-1944/Estonia1944CaseStudy'
 import KegAndBarrelCaseStudy from '../components/CaseStudy/keg-and-barrel/KegAndBarrelCaseStudy'
 import MolosWasteCaseStudy from '../components/CaseStudy/molos-waste/MolosWasteCaseStudy'
 import VirtualCoachCaseStudy from '../components/CaseStudy/virtual-coach/VirtualCoachCaseStudy'
@@ -14,6 +15,7 @@ import projects from '../data/projects'
 // renderer to reuse. Adding a project's full case study means adding it
 // here, not filling in more fields on the projects.js entry.
 const CASE_STUDIES = {
+  'estonia-1944': Estonia1944CaseStudy,
   'keg-and-barrel': KegAndBarrelCaseStudy,
   'molos-waste': MolosWasteCaseStudy,
   'virtual-coach': VirtualCoachCaseStudy,
