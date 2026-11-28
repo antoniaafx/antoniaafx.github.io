@@ -16,7 +16,7 @@ Source for [antoniaafx.github.io](https://antoniaafx.github.io), a single-page p
 | Path | Page | Notes |
 | --- | --- | --- |
 | `/` | Home | Hero, Work, About preview, Contact — the primary experience |
-| `/projects` | Projects | The same project grid as Home's Work section; intentionally not linked from the navbar, kept as a standalone listing |
+| `/projects` | — | Redirects to Home's Work section (`/#work`) |
 | `/projects/:slug` | Case study | Renders the matching component from `CaseStudy.jsx`'s `CASE_STUDIES` map; an id with no full case study yet falls back to a "not published" placeholder instead of a broken page |
 | `/about` | About | Full bio, experience/education timeline, skills |
 | `/resume`, `/contact` | — | Redirect to `/#contact` (see `App.jsx`) |
@@ -35,7 +35,7 @@ src/
 public/               Static files served as-is (favicons, CV PDF, sitemap, robots.txt)
 ```
 
-Each project's content lives in its own data file (`src/data/kegAndBarrel.js`, `src/data/virtualCoach.js`) and its own case-study component (`src/components/CaseStudy/<project>/`) — there's no shared generic case-study template, since the two projects' stories don't fit the same shape. `src/data/projects.js` only carries the card/grid-level fields (title, description, hero image) both projects need for the homepage and `/projects` listing.
+Each case study has a dedicated component under `src/components/CaseStudy/<project>/`. The homepage's project cards use `src/data/projects.js` for their titles, descriptions and cover images.
 
 Adding a new project: add a full entry to `projects.js`, write its own data file and case-study component, then add one line to `CaseStudy.jsx`'s `CASE_STUDIES` map.
 

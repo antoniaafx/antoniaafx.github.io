@@ -33,9 +33,7 @@ function CaseStudy() {
     )
   }
 
-  // Projects can exist in data/projects.js (and link from /projects or the
-  // homepage) before their full case study is written — show a clean
-  // placeholder rather than a blank or broken page.
+  // Show a placeholder for projects whose case study is still in progress.
   return (
     <Section spacing="hero">
       <PageMeta

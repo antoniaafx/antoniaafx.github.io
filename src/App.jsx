@@ -5,14 +5,13 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
-import Projects from './pages/Projects'
 import CaseStudy from './pages/CaseStudy'
 import About from './pages/About'
 import { pageTransition } from './lib/motion'
 
 const routes = [
   { path: '/', element: <Home /> },
-  { path: '/projects', element: <Projects /> },
+  { path: '/projects', element: <Navigate to="/#work" replace /> },
   { path: '/projects/:slug', element: <CaseStudy /> },
   { path: '/about', element: <About /> },
   { path: '/resume', element: null },

@@ -4,25 +4,14 @@ import ProjectCard from './ProjectCard'
 import { fadeInUp, staggerContainer, revealOnce } from '../lib/motion'
 import projects from '../data/projects'
 
-// The homepage and Projects page share the same cards and grid.
-function ProjectsGrid({ headingLevel = 'h2', titleStyle = 'type-section-title', onDark = false, showSubtitle = true }) {
+function ProjectsGrid() {
   const shouldReduceMotion = useReducedMotion()
   const introMotion = shouldReduceMotion ? {} : { initial: 'hidden', animate: 'visible', variants: fadeInUp }
 
   return (
     <>
       <motion.div {...introMotion}>
-        <SectionTitle
-          as={headingLevel}
-          titleStyle={titleStyle}
-          title="Projects"
-          subtitle={
-            showSubtitle
-              ? 'A working record of how I approach a problem — research, structure, and interface design, from first questions to shipped product. Not a gallery of finished screens, but the explorations behind them.'
-              : undefined
-          }
-          onDark={onDark}
-        />
+        <SectionTitle title="Projects" onDark />
       </motion.div>
       <motion.div
         initial={shouldReduceMotion ? undefined : 'hidden'}
@@ -33,7 +22,7 @@ function ProjectsGrid({ headingLevel = 'h2', titleStyle = 'type-section-title', 
       >
         {projects.map((project) => (
           <motion.div key={project.id} variants={shouldReduceMotion ? undefined : fadeInUp}>
-            <ProjectCard heading={headingLevel === 'h1' ? 'h2' : 'h3'} {...project} />
+            <ProjectCard {...project} />
           </motion.div>
         ))}
       </motion.div>

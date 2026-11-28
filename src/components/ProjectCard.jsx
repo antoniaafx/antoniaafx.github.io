@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom'
 // below), not as a fixed per-card identity.
 //
 // The cover pairs an image and title with a short summary and project link.
-function ProjectCard({ id, title, description, problemStatement, heroImage, heading: Heading = 'h3' }) {
+function ProjectCard({ id, title, description, problemStatement, heroImage }) {
   const summary = problemStatement || description
 
   return (
@@ -47,7 +47,7 @@ function ProjectCard({ id, title, description, problemStatement, heroImage, head
       )}
 
       <div className="p-5 sm:p-6">
-        <Heading className="type-subsection">{title}</Heading>
+        <h3 className="type-subsection">{title}</h3>
         {summary && <p className="mt-1.5 line-clamp-2 type-body">{summary}</p>}
 
         {/* Stretched-link pattern: the whole cover is hoverable, so the
