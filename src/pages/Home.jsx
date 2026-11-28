@@ -14,17 +14,6 @@ import AboutContact from '../components/AboutContact'
 // keyboard/screen-reader focus there after an anchor jump, not just the
 // scroll position.
 //
-// Work replaces the old "Featured Work" rail (FeaturedProjects/
-// FeaturedProjectCard — both removed, no longer used anywhere) with the
-// exact same grid the standalone /projects page uses (ProjectsGrid) —
-// every project gets identical visual weight, no spotlighted first
-// project, matching the small, still-growing collection of work this
-// portfolio actually has. It keeps the old section's dark/grain
-// background (`background="ink"`, the same treatment ContactCta/
-// AboutContact already use elsewhere) and drops the supporting
-// paragraph — both restored/removed here only, not on the standalone
-// /projects page, via ProjectsGrid's own `onDark`/`showSubtitle` props.
-//
 // About reuses three of the standalone About page's own sections
 // (AboutPreview, ExperienceTimeline, AboutSkills) rather than a new
 // implementation — AboutHero is the one section intentionally left out
@@ -47,7 +36,7 @@ function Home() {
       <Hero className="pb-12! sm:pb-16!" />
 
       <Section id="work" background="ink" className="scroll-mt-16 pt-12 pb-12 sm:pt-16 sm:pb-16" tabIndex={-1}>
-        <ProjectsGrid onDark showSubtitle={false} />
+        <ProjectsGrid />
       </Section>
 
       <div id="about" className="scroll-mt-16" tabIndex={-1}>

@@ -3,6 +3,7 @@ import PageMeta from '../components/PageMeta'
 import Section from '../components/Section'
 import Button from '../components/Button'
 import KegAndBarrelCaseStudy from '../components/CaseStudy/keg-and-barrel/KegAndBarrelCaseStudy'
+import MolosWasteCaseStudy from '../components/CaseStudy/molos-waste/MolosWasteCaseStudy'
 import VirtualCoachCaseStudy from '../components/CaseStudy/virtual-coach/VirtualCoachCaseStudy'
 import projects from '../data/projects'
 
@@ -14,6 +15,7 @@ import projects from '../data/projects'
 // here, not filling in more fields on the projects.js entry.
 const CASE_STUDIES = {
   'keg-and-barrel': KegAndBarrelCaseStudy,
+  'molos-waste': MolosWasteCaseStudy,
   'virtual-coach': VirtualCoachCaseStudy,
 }
 
@@ -26,14 +28,12 @@ function CaseStudy() {
     return (
       <>
         <PageMeta title={project.title} description={project.description} path={`/projects/${project.id}`} />
-        <CaseStudyComponent />
+        <CaseStudyComponent project={project} />
       </>
     )
   }
 
-  // Projects can exist in data/projects.js (and link from /projects or the
-  // homepage) before their full case study is written — show a clean
-  // placeholder rather than a blank or broken page.
+  // Show a placeholder for projects whose case study is still in progress.
   return (
     <Section spacing="hero">
       <PageMeta

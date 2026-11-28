@@ -4,13 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Container from './Container'
 import { EASE } from '../lib/motion'
 
-// The portfolio is now a one-page homepage (Hero → Work → About →
-// Contact) with case studies as separate pages — Home/Projects/About as
-// standalone nav destinations are gone. `/projects` and `/about` still
-// exist as real routes (src/pages/Projects.jsx, src/pages/About.jsx,
-// still mounted in App.jsx), just no longer linked from primary nav.
-// Every link here always targets a `/#id` on the homepage, from any
-// route, per its own comment below.
+// Primary navigation always targets sections of the homepage.
 const NAV_LINKS = [
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },

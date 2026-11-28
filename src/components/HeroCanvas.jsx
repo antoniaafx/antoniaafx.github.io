@@ -97,11 +97,8 @@ function HeroCanvas() {
                   action here was redundant. `secondary` variant keeps View
                   Projects the strongest CTA; same file/download behaviour
                   as the other Download Resume buttons on the site (see
-                  AboutHero.jsx). View Projects now targets `/#work` (the
-                  homepage's own Work section) instead of the legacy
-                  /projects route, since the one-page homepage is the
-                  primary path now — same content either way (ProjectsGrid
-                  powers both). */}
+                  AboutHero.jsx). View Projects targets the homepage's
+                  Work section. */}
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Button to="/#work" variant="primary" size="md">
                   View Projects

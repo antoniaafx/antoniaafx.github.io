@@ -1,7 +1,5 @@
-// Single source of truth for every project on the site — the /projects
-// grid and homepage Work section (both via ProjectsGrid/ProjectCard, which
-// only read id/title/description/problemStatement/heroImage) and each full
-// case study page's hero metadata (role/timeline/tools/responsibilities,
+// Data for the homepage project cards and case study hero metadata
+// (role/timeline/tools/responsibilities,
 // via CaseHero — see kegAndBarrel's entry). Virtual Coach's case study
 // renders its own hero from virtualCoach.js instead of CaseHero, so its
 // entry below only needs the card-level fields ProjectCard reads.
@@ -63,7 +61,13 @@ const projects = [
     problemStatement: 'Turning nutrition education into an interactive learning journey.',
     heroImage: virtualCoachCard,
   },
-
+  {
+    id: 'molos-waste',
+    title: 'Rethinking Waste at Molos',
+    description:
+      'A university group project that turned field research on litter at Limassol’s Molos waterfront into a storyboard about caring for shared green spaces.',
+    problemStatement: 'How can we encourage visitors to leave Molos’s lawns litter-free?',
+  },
 ]
 
 export default projects
