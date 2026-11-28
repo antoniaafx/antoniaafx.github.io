@@ -26,6 +26,7 @@
 
 import kegAndBarrelHero from '../assets/images/projects/keg-and-barrel/hero.webp'
 import virtualCoachCard from '../assets/images/projects/virtual-coach/virtual-coach-card.png'
+import estonia1944Cover from '../assets/images/projects/estonia-1944/cover.webp'
 
 const projects = [
   {
@@ -67,6 +68,17 @@ const projects = [
     description:
       'A university group project that turned field research on litter at Limassol’s Molos waterfront into a storyboard about caring for shared green spaces.',
     problemStatement: 'How can we encourage visitors to leave Molos’s lawns litter-free?',
+  },
+  {
+    id: 'estonia-1944',
+    title: 'Estonia 1944',
+    description:
+      'A choice-driven historical game prototype developed at Tallinn University, from museum research and branching story design to playtesting and iteration.',
+    problemStatement: 'A historical game prototype shaped by player research.',
+    role: 'Team member',
+    timeline: 'November–December 2025',
+    tools: ['FigJam', 'Figma', 'iMotions 10'],
+    heroImage: estonia1944Cover,
   },
 ]
 
