@@ -33,10 +33,7 @@ function CaseHero({
   return (
     <Section animate={false} spacing="caseHero">
       <motion.div {...containerMotion}>
-        <motion.p {...itemMotion} className="type-label text-accent-dark">
-          Case Study
-        </motion.p>
-        <motion.h1 {...itemMotion} className="mt-3 max-w-3xl type-page-title">
+        <motion.h1 {...itemMotion} className="max-w-3xl type-page-title">
           {title}
         </motion.h1>
         {description && (

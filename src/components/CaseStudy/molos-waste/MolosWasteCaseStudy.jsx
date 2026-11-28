@@ -10,7 +10,6 @@ function MolosWasteCaseStudy({ project }) {
         <SectionTitle
           as="h1"
           titleStyle="type-page-title"
-          eyebrow="CIS 445 · Design for Social Impact"
           title={project.title}
           subtitle={project.description}
         />

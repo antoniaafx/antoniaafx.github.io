@@ -157,10 +157,7 @@ function Estonia1944CaseStudy({ project }) {
             demo. A follow-up could check which revisions help players progress independently
             and what they take away about the historical setting.
           </p>
-          <p>
-            <strong>Team 06.</strong> Antonia Afxentiou, Anirban Tasfin Azad, Eduardo Castillo,
-            and Jian Gong.
-          </p>
+
         </div>
         <Button href={figmaUrl} target="_blank" rel="noreferrer" className="mt-6">
           View prototype in Figma
