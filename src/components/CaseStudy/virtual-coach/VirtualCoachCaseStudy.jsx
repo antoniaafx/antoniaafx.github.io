@@ -582,9 +582,12 @@ function VirtualCoachCaseStudy() {
           <ol role="list" className="mt-3 space-y-4">
             {challenge.objectives.map((objective, index) => (
               <li key={objective.label} className="flex items-start gap-3">
-                <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-raspberry text-sm font-semibold text-paper">
-                  {index + 1}
-                </span>
+                <div aria-hidden="true" className="flex shrink-0 flex-col items-center self-stretch">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-raspberry text-sm font-semibold text-paper">
+                    {index + 1}
+                  </span>
+                  {index < challenge.objectives.length - 1 && <span className="mt-2 -mb-2 w-px flex-1 bg-line" />}
+                </div>
                 <div>
                   <p className="type-compact-subsection">{objective.label}</p>
                   <p className="mt-1 type-body">{objective.body}</p>
