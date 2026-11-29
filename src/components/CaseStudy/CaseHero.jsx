@@ -35,7 +35,11 @@ function CaseHero({
   const itemMotion = shouldReduceMotion ? {} : { variants: fadeInUp }
 
   return (
-    <Section animate={false} spacing="caseHero">
+    <Section
+      animate={false}
+      spacing="caseHero"
+      className={showCover ? '' : 'pb-8! sm:pb-12!'}
+    >
       <motion.div {...containerMotion}>
         <motion.h1 {...itemMotion} className="max-w-3xl type-page-title">
           {title}
