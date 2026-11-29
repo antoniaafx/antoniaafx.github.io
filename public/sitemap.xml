@@ -16,6 +16,12 @@
 
   <!-- Case studies -->
   <url>
+    <loc>https://antoniaafx.github.io/projects/molos-waste</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://antoniaafx.github.io/projects/keg-and-barrel</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
