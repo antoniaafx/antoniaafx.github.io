@@ -442,9 +442,7 @@ export const social = {
 }
 
 export const testing = {
-  badge: 'Original academic prototype · 13 participants',
-  intro:
-    'The following findings came from testing the original academic prototype, not the independent UI redesign shown throughout this case study.',
+  intro: 'These findings come from testing the original academic prototype with 13 participants.',
   stats: [
     { value: '76.9%', label: 'rated the explanation of macronutrients as very or completely clear.' },
     { value: '61.5%', label: 'rated the mini-games as helping their understanding "very much," based on the original response scale.' },

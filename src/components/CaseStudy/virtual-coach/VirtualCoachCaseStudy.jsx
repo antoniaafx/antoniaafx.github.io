@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Section from '../../Section'
 import Container from '../../Container'
 import SectionTitle from '../../SectionTitle'
+import Button from '../../Button'
 import Timeline from '../../Timeline'
 import BackToWorkLink from '../BackToWorkLink'
 import ReflectionSection from '../ReflectionSection'
@@ -51,8 +52,7 @@ import {
 // chapter gap, not the sitewide `py-20 sm:py-28` default's 224px/160px;
 // Keg & Barrel shares this same rhythm, not a Virtual-Coach-specific
 // value. Background alternates by narrative beat, not every single
-// section: Challenge + Understanding the users share a background (both
-// "framing the problem"), Research + Mapping + Designing how users learn
+// section: Understanding the users, Research, Mapping and Designing how users learn
 // share one (all three are "the structural/learning-model phase" — the
 // Learning loop moved from grouping with Building progression to
 // grouping with Mapping the experience instead, per the full-page rhythm
@@ -60,8 +60,7 @@ import {
 // chapter, and sharing a background with the Learning loop section above
 // it left ~3,496px of unbroken background before any reset, the longest
 // run on the page), From lesson to challenge + Meet Coach V share one
-// (both "design in action"), What I'd test next + Reflection share the
-// closing background. Designing for motivation stands alone on its own
+// (both "design in action"). Designing for motivation stands alone on its own
 // background specifically so it begins on a visibly fresh one rather
 // than inheriting a long run — it's the one chapter-level background
 // that doesn't pair with a neighbour, and that's deliberate, not a gap in
@@ -363,10 +362,10 @@ function BuildingProgression() {
           />
         </div>
         <div className="max-w-md lg:order-first lg:max-w-none lg:self-stretch">
-          <ol role="list" className="divide-y divide-line rounded-panel border border-line">
+          <ol role="list" className="divide-y divide-line rounded-panel border border-line p-4 sm:p-6">
             {learningSystem.levelsList.map((level, index) => (
-              <li key={level} className="flex gap-2 px-4 py-3 type-body">
-                <span className="w-5 shrink-0 text-ink-muted">{index + 1}.</span>
+              <li key={level} className="flex gap-2 py-3 type-body first:pt-0 last:pb-0">
+                <span className="w-5 shrink-0 text-ink">{index + 1}.</span>
                 {level}
               </li>
             ))}
@@ -529,7 +528,14 @@ function MotivationMechanics() {
   )
 }
 
+const showCoachVExpressions = false
+
 function VirtualCoachCaseStudy() {
+  const researchPairs = decisions.pairs.map(({ top, topText, bottomText }) => ({
+    evidenceText: topText,
+    responseText: bottomText,
+    flag: top === 'Design goal',
+  }))
   const limitationPairs = prototypeLimitations.pairs.map((pair) => ({
     evidenceText: pair.designed,
     responseText: pair.limitation,
@@ -544,7 +550,8 @@ function VirtualCoachCaseStudy() {
           divider-separated list (dt/dd, matching the hero's own metadata
           pattern) instead of three bordered cards — this is light context,
           not content that needs a container. */}
-      <Section background="muted" containerSize="content" spacing="chapter">
+      {/* Keep long chapters visible when readers return and scroll before the reveal runs. */}
+      <Section animate={false} background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Where it started" />
         <div className="mt-3 grid gap-12 lg:grid-cols-[0.6fr_0.4fr] lg:items-start">
           <div className="max-w-2xl space-y-4">
@@ -565,7 +572,7 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      <Section containerSize="content" spacing="chapter">
+      <Section animate={false} containerSize="content" spacing="chapter" className="pb-10! sm:pb-14!">
         <SectionTitle title="The challenge" />
         <div className="mt-3 max-w-3xl">
           <p className="type-body">{challenge.body}</p>
@@ -610,7 +617,7 @@ function VirtualCoachCaseStudy() {
           once both directions have been compared, not another boxed
           item. Two columns at `sm:` keep seven short items compact
           without the single-column list running unnecessarily long. */}
-      <Section containerSize="content" spacing="chapter">
+      <Section animate={false} background="muted" containerSize="content" spacing="chapter" className="pt-10! sm:pt-14!">
         <SectionTitle title="Understanding the users" subtitle={users.intro} />
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {users.personas.map((persona) => (
@@ -636,7 +643,7 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      <Section background="muted" containerSize="content" spacing="chapter">
+      <Section animate={false} background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="What the research told me" subtitle={research.intro} />
         <div className="mt-6 grid divide-y divide-line rounded-panel border border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {research.stats.map((stat) => (
@@ -648,42 +655,18 @@ function VirtualCoachCaseStudy() {
 
         <div className="mt-8">
           <p className="max-w-3xl type-body">{decisions.intro}</p>
-          <div className="mt-3 overflow-hidden rounded-panel border border-line">
-            <table role="table" className="block w-full table-fixed border-collapse wrap-break-word sm:table">
-              <caption className="sr-only">Research insights and design responses</caption>
-              <thead role="rowgroup" className="block border-b border-line sm:table-header-group">
-                <tr role="row" className="grid grid-cols-2 sm:table-row">
-                  <th role="columnheader" scope="col" className="px-4 py-3 text-left type-label">Research insight</th>
-                  <td aria-hidden="true" className="hidden w-8 sm:table-cell" />
-                  <th role="columnheader" scope="col" className="px-4 py-3 text-left type-label">Design response</th>
-                </tr>
-              </thead>
-              <tbody role="rowgroup" className="block divide-y divide-line sm:table-row-group">
-                {decisions.pairs.map(({ top, topText, bottomText }) => (
-                  <tr key={topText} role="row" className="grid gap-2 px-4 py-3 sm:table-row sm:p-0">
-                    <td role="cell" className="align-top type-body sm:px-4 sm:py-3">
-                      {topText}
-                      {top === 'Design goal' && (
-                        <>
-                          <sup aria-hidden="true" className="ml-0.5 text-accent-dark">*</sup>
-                          <span className="sr-only"> (design goal, not a direct research finding)</span>
-                        </>
-                      )}
-                    </td>
-                    <td aria-hidden="true" className="text-center align-middle text-ink-muted">
-                      <span className="inline-block rotate-90 sm:rotate-0">→</span>
-                    </td>
-                    <td role="cell" className="align-top type-body font-semibold sm:px-4 sm:py-3">{bottomText}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-3">
+            <EvidenceResponse
+              caption="Research insights and design responses"
+              heading={{ left: 'Research insight', right: 'Design response' }}
+              pairs={researchPairs}
+            />
           </div>
           <p className="mt-2 type-caption">* Design goal, not a direct research finding.</p>
         </div>
       </Section>
 
-      <Section background="muted" containerSize="wide" container={false} spacing="chapter">
+      <Section animate={false} background="muted" containerSize="wide" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="Mapping the experience" subtitle={flow.intro} />
         </Container>
@@ -723,7 +706,7 @@ function VirtualCoachCaseStudy() {
           experience" (structure/learning-logic) rather than with
           "Designing for motivation" (the motivation system itself) —
           two related but genuinely distinct chapters. */}
-      <Section background="muted" containerSize="wide" container={false} spacing="chapter">
+      <Section animate={false} background="muted" containerSize="wide" container={false} spacing="chapter">
         <Container size="content">
           <SectionTitle title="Designing how users learn" subtitle={learningSystem.intro} />
         </Container>
@@ -735,7 +718,7 @@ function VirtualCoachCaseStudy() {
       </Section>
 
       {/* Progression, mechanics and supporting features share the chapter. */}
-      <Section container={false} spacing="chapter">
+      <Section animate={false} container={false} spacing="chapter">
         <Container>
           <SectionTitle title="Designing for motivation" subtitle={learningSystem.motivationIntro} />
 
@@ -770,7 +753,7 @@ function VirtualCoachCaseStudy() {
       </Section>
 
       {/* Keep the full Protein activity list beside the lesson timeline. */}
-      <Section background="muted" containerSize="content" spacing="chapter">
+      <Section animate={false} background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="From lesson to challenge" subtitle={lesson.intro} />
         <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[0.5fr_0.5fr] lg:items-start">
           <Timeline items={lesson.steps} />
@@ -782,7 +765,7 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      <Section background="muted" containerSize="content" spacing="chapter">
+      <Section animate={false} background="muted" containerSize="content" spacing="chapter">
         <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
           <div>
             <SectionTitle title="Meet Coach V" subtitle={coachV.subtitle} />
@@ -809,41 +792,28 @@ function VirtualCoachCaseStudy() {
             ))}
           </div>
         </div>
-        <div className="mt-8">
-          <h3 id="coach-v-expressions" className="type-subsection">Coach V’s expressions</h3>
-          <p className="mt-2 max-w-2xl type-body">
-            I designed these expressions to give Coach V a range of reactions, from a friendly welcome to encouragement and celebration.
-          </p>
-          <ul role="list" aria-labelledby="coach-v-expressions" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
-            {coachV.expressions.map(({ src, alt, caption }) => (
-              <li key={src}>
-                <figure className="flex flex-col items-center">
-                  <img src={src} alt={alt} width={80} height={95} loading="lazy" className="h-auto w-19 lg:w-20" />
-                  <figcaption className="mt-2 text-center type-caption">{caption}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {showCoachVExpressions && (
+          <div className="mt-8">
+            <h3 id="coach-v-expressions" className="type-subsection">Coach V’s expressions</h3>
+            <p className="mt-2 max-w-2xl type-body">
+              I designed these expressions to give Coach V a range of reactions, from a friendly welcome to encouragement and celebration.
+            </p>
+            <ul role="list" aria-labelledby="coach-v-expressions" className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+              {coachV.expressions.map(({ src, alt, caption }) => (
+                <li key={src}>
+                  <figure className="flex flex-col items-center">
+                    <img src={src} alt={alt} width={80} height={95} loading="lazy" className="h-auto w-19 lg:w-20" />
+                    <figcaption className="mt-2 text-center type-caption">{caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </Section>
 
-      {/* 10 — Testing the original prototype. STANDARD. `testing.badge`
-          stays the persistent "this is the original prototype" label,
-          placed before any finding. The platform-limitations half uses
-          EvidenceResponse with its own column heading ("Designed
-          experience" / "Prototype limitation") instead of repeating
-          "Designed"/"Prototype limitation" above each of three rows —
-          the same shared mapping grammar "What the research told me"
-          uses above, not a bordered-card layout. */}
-      <Section containerSize="content" spacing="chapter">
+      <Section animate={false} containerSize="content" spacing="chapter">
         <SectionTitle title="Testing the original prototype" />
-        {/* Plain caption, not a pill — this is a one-line disambiguation
-            for the whole section (everything below is about the original
-            prototype, not the redesign), read once and then held in mind,
-            not a short scannable tag the way `needs`/achievement examples
-            are. Matches the same caption treatment used for every other
-            label on this page. */}
-        <p className="mt-3 type-label">{testing.badge}</p>
         <p className="mt-2 max-w-2xl type-body">{testing.intro}</p>
         <div className="mt-6 grid gap-10 sm:grid-cols-3">
           {testing.stats.map((stat) => (
@@ -853,17 +823,21 @@ function VirtualCoachCaseStudy() {
         <p className="mt-6 type-caption">{testing.note}</p>
 
         <div className="mt-6 max-w-2xl border-t border-line pt-6">
-          <h3 className="type-compact-subsection">{testing.limitationsHeading}</h3>
+          <h3 className="type-subsection">{testing.limitationsHeading}</h3>
           <div className="mt-2">
             <DotList items={testing.limitations} />
           </div>
         </div>
 
         <div className="mt-6 border-t border-line pt-6">
-          <h3 className="type-compact-subsection">Where the platform fell short</h3>
+          <h3 className="type-subsection">Where the platform fell short</h3>
           <p className="mt-2 max-w-2xl type-body">{prototypeLimitations.intro}</p>
           <div className="mt-6">
-            <EvidenceResponse heading={{ left: 'Designed experience', right: 'Prototype limitation' }} pairs={limitationPairs} />
+            <EvidenceResponse
+              caption="Designed experiences and prototype limitations"
+              heading={{ left: 'Designed experience', right: 'Prototype limitation' }}
+              pairs={limitationPairs}
+            />
           </div>
           {/* Was six bordered Badge pills — stronger than six short
               "planned but not built" mentions need, next to a section
@@ -892,7 +866,7 @@ function VirtualCoachCaseStudy() {
       {/* 11 — Original → Redesign (Then/Now) — the pivot: everything
           above is the original project, everything below is the response
           to it. */}
-      <Section background="muted" containerSize="content" spacing="chapter">
+      <Section animate={false} background="muted" containerSize="content" spacing="chapter">
         <SectionTitle title="Revisiting Virtual Coach" />
         <div className="mt-3 max-w-2xl space-y-4">
           {revisit.body.map((paragraph) => (
@@ -925,23 +899,37 @@ function VirtualCoachCaseStudy() {
         </div>
       </Section>
 
-      <Section containerSize="content" spacing="chapter">
+      <Section animate={false} containerSize="content" spacing="chapter" className="pb-10! sm:pb-14!">
         <SectionTitle title="What I'd test next" subtitle={nextSteps.intro} />
-        <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-          {nextSteps.items.map((question, index) => (
-            <div key={question.label} className="border-t border-line pt-4">
-              <p className="type-label">{String(index + 1).padStart(2, '0')}</p>
-              <p className="mt-1 type-compact-subsection">{question.label}</p>
+        <div className="mt-6 grid max-w-2xl gap-6">
+          {nextSteps.items.map((question) => (
+            <div key={question.label}>
+              <p className="type-compact-subsection">{question.label}</p>
               <p className="mt-2 type-body">{question.body}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* No background override — 'default' is already ReflectionSection's
-          own default, matching "What I'd test next" right above it as the
-          closing background group. */}
-      <ReflectionSection {...reflection} compactSpacing />
+      <ReflectionSection {...reflection} background="muted" compactSpacing className="pt-10! sm:pt-14!" />
+
+      <Section background="muted" spacing="chapter" animate={false}>
+        <SectionTitle title="Explore the redesign" />
+        <p className="mt-3 max-w-2xl type-body">
+          I revisited the original academic prototype and redesigned Virtual Coach in Figma. The
+          redesign brings the nutrition lessons, practice activities, and rewards into a clearer
+          learning flow. The Figma file shows how those pieces fit together across the redesigned screens.
+        </p>
+        <Button
+          href="https://www.figma.com/design/tzdyg6kt7qdjlij40pAcfH/Virtual-Coach?node-id=1201-1484&t=bMF7lbFVF1F1qZAn-1"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-6"
+        >
+          View redesign in Figma
+        </Button>
+      </Section>
+
       <ContactCta />
     </>
   )

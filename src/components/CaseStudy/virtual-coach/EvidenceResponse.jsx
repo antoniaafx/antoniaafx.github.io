@@ -1,67 +1,35 @@
-// A row-based editorial composition: no container around each pair, just
-// a hairline rule between rows and a responsive two/three-column split.
-// Desktop: evidence | connector | response, side by side. Mobile:
-// evidence, then response, stacked — the connector glyph itself switches
-// between → and ↓ by breakpoint (both rendered, one hidden each way)
-// rather than the layout relying on it for meaning.
-//
-// `heading` (optional) renders one column-header row above the pairs —
-// e.g. "Research insight" / "Design response", or "Designed experience" /
-// "Prototype limitation" — so the relationship is stated once for the
-// whole mapping instead of repeating an eyebrow label on every row.
-// `pairs` no longer carry their own per-row labels: the shared heading
-// already says what column is what, so a per-row "Insight"/"Designed"
-// caption above every single item would just repeat it.
-//
-// `pair.flag` marks a row whose relationship isn't literally the same
-// kind as the others (e.g. a design goal rather than a direct research
-// finding) — shown as a small superscript asterisk on that row's evidence
-// text, explained once via `footnote` below the whole mapping rather than
-// a repeated label on every row. The asterisk carries a screen-reader-only
-// note inline (not just `footnote` at the end of the whole list), so the
-// distinction is announced at the row it actually applies to, not only
-// available to a reader who keeps going to the very end.
-//
-// Both columns use the body style, with semibold emphasis for responses.
-function Connector() {
+function EvidenceResponse({ caption, heading, pairs }) {
   return (
-    <span aria-hidden="true" className="flex items-center justify-center text-ink-muted">
-      <span className="sm:hidden">↓</span>
-      <span className="hidden sm:inline">→</span>
-    </span>
-  )
-}
-
-function EvidenceResponse({ heading, pairs, footnote }) {
-  return (
-    <div>
-      {heading && (
-        <div className="hidden border-b border-line pb-2 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-6">
-          <p className="type-label">{heading.left}</p>
-          <span aria-hidden="true" />
-          <p className="type-label">{heading.right}</p>
-        </div>
-      )}
-      <div className="divide-y divide-line border-y border-line sm:border-t-0">
-        {pairs.map((pair) => (
-          <div
-            key={pair.evidenceText}
-            className="grid gap-3 py-6 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-6"
-          >
-            <p className="type-body">
-              {pair.evidenceText}
-              {pair.flag && (
-                <sup className="ml-0.5 text-accent-dark">
-                  *<span className="sr-only"> (design goal, not a direct research finding)</span>
-                </sup>
-              )}
-            </p>
-            <Connector />
-            <p className="type-body font-semibold">{pair.responseText}</p>
-          </div>
-        ))}
-      </div>
-      {footnote && <p className="mt-4 type-caption">{footnote}</p>}
+    <div className="overflow-hidden rounded-panel border border-line">
+      <table role="table" className="block w-full table-fixed border-collapse wrap-break-word sm:table">
+        <caption className="sr-only">{caption}</caption>
+        <thead role="rowgroup" className="block border-b border-line sm:table-header-group">
+          <tr role="row" className="grid grid-cols-2 sm:table-row">
+            <th role="columnheader" scope="col" className="px-4 py-3 text-left type-label">{heading.left}</th>
+            <td aria-hidden="true" className="hidden w-8 sm:table-cell" />
+            <th role="columnheader" scope="col" className="px-4 py-3 text-left type-label">{heading.right}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block divide-y divide-line sm:table-row-group">
+          {pairs.map(({ evidenceText, responseText, flag }) => (
+            <tr key={evidenceText} role="row" className="grid gap-2 px-4 py-3 sm:table-row sm:p-0">
+              <td role="cell" className="align-top type-body sm:px-4 sm:py-3">
+                {evidenceText}
+                {flag && (
+                  <>
+                    <sup aria-hidden="true" className="ml-0.5 text-accent-dark">*</sup>
+                    <span className="sr-only"> (design goal, not a direct research finding)</span>
+                  </>
+                )}
+              </td>
+              <td aria-hidden="true" className="text-center align-middle text-ink-muted">
+                <span className="inline-block rotate-90 sm:rotate-0">→</span>
+              </td>
+              <td role="cell" className="align-top type-body font-semibold sm:px-4 sm:py-3">{responseText}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
