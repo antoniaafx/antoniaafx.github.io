@@ -1,16 +1,50 @@
+import { useState } from 'react'
 import BackToWorkLink from '../BackToWorkLink'
 import CaseHero from '../CaseHero'
+import ReflectionSection from '../ReflectionSection'
+import ImagePlaceholder from '../../ImagePlaceholder'
 import Section from '../../Section'
 import SectionTitle from '../../SectionTitle'
 import molos2050 from '../../../assets/images/projects/molos-waste/molos-2050.webp'
 import stakeholderMap from '../../../assets/images/projects/molos-waste/stakeholder-map.webp'
-import litterOnGrass from '../../../assets/images/projects/molos-waste/litter-on-grass.webp'
-import recyclingBins from '../../../assets/images/projects/molos-waste/recycling-bins.webp'
+import fieldwork01 from '../../../assets/images/projects/molos-waste/fieldwork-01.png'
+import fieldwork05 from '../../../assets/images/projects/molos-waste/fieldwork-05.png'
+import fieldwork16 from '../../../assets/images/projects/molos-waste/fieldwork-16.png'
+import fieldwork18 from '../../../assets/images/projects/molos-waste/fieldwork-18.png'
+import fieldwork35 from '../../../assets/images/projects/molos-waste/fieldwork-35.png'
+import fieldwork21 from '../../../assets/images/projects/molos-waste/fieldwork-21.png'
 
 const fieldwork = [
   { value: '5', label: 'Field visits' },
   { value: '7', label: 'Observation zones' },
   { value: '16', label: 'Interviews' },
+]
+
+const fieldworkPhotos = [
+  {
+    date: '8 October 2026',
+    dateTime: '2026-10-08',
+    photos: [
+      { src: fieldwork01, width: 1186, height: 873, alt: 'Cigarette butts and small pieces of litter in the grass beside a path.', caption: 'Cigarette butts on the lawn.' },
+      { src: fieldwork05, width: 883, height: 631, alt: 'Three recycling compartments with waste visible inside.', caption: 'Waste inside the recycling compartments.' },
+    ],
+  },
+  {
+    date: '9 October 2026',
+    dateTime: '2026-10-09',
+    photos: [
+      { src: fieldwork16, width: 454, height: 604, alt: 'Discarded cigarette butts in the grass.', caption: 'Cigarette butts in the grass.' },
+      { src: fieldwork18, width: 720, height: 525, alt: 'Recycling bins with faded labels.', caption: 'Faded labels on the recycling bins.' },
+    ],
+  },
+  {
+    date: '15 October 2026',
+    dateTime: '2026-10-15',
+    photos: [
+      { src: fieldwork35, width: 631, height: 616, alt: 'Litter among low bushes.', caption: 'Litter caught in the bushes.' },
+      { src: fieldwork21, width: 712, height: 529, alt: 'Recycling compartments containing the wrong types of waste.', caption: 'Waste sorted into the wrong recycling compartments.' },
+    ],
+  },
 ]
 
 const icebergLayers = [
@@ -73,6 +107,86 @@ const empathyMaps = [
   },
 ]
 
+function EmpathyMapCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const count = empathyMaps.length
+  const controlClass = 'grid size-11 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark'
+
+  function move(offset) {
+    setActiveIndex((index) => (index + offset + count) % count)
+  }
+
+  function handleKeyDown(event) {
+    const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+    if (!offset || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    move(offset)
+  }
+
+  return (
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Empathy maps"
+      className="mt-6"
+      onKeyDown={handleKeyDown}
+    >
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:gap-3">
+        <button type="button" aria-label="Previous empathy map" onClick={() => move(-1)} className={controlClass + ' border border-line bg-paper text-accent-dark'}>
+          <span aria-hidden="true" className="size-2.5 translate-x-0.5 rotate-45 border-b-2 border-l-2" />
+        </button>
+        <div className="grid rounded-panel border border-line bg-paper" aria-live="polite">
+          {/* Overlapping grid items let the tallest map size the frame at each width. */}
+          {empathyMaps.map(({ title, insight, entries }, index) => {
+            const isActive = index === activeIndex
+
+            return (
+              <div
+                key={title}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${count}`}
+                aria-hidden={isActive ? undefined : true}
+                className={`col-start-1 row-start-1 min-w-0 ${isActive ? '' : 'invisible'}`}
+              >
+                <div className="p-4 sm:px-6">
+                  <h3 className="type-subsection">{title}</h3>
+                  <p className="mt-1 type-body">{insight}</p>
+                </div>
+                <dl className="grid gap-x-6 gap-y-4 border-t border-line px-4 py-5 sm:grid-cols-2 sm:px-6">
+                  {entries.map(([label, detail]) => (
+                    <div key={label}>
+                      <dt className="font-semibold text-ink">{label}</dt>
+                      <dd className="mt-1 type-body">{detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )
+          })}
+        </div>
+        <button type="button" aria-label="Next empathy map" onClick={() => move(1)} className={controlClass + ' border border-line bg-paper text-accent-dark'}>
+          <span aria-hidden="true" className="size-2.5 -translate-x-0.5 rotate-45 border-t-2 border-r-2" />
+        </button>
+      </div>
+      <div role="group" aria-label="Choose an empathy map" className="mt-2 flex justify-center">
+        {empathyMaps.map(({ title }, index) => (
+          <button
+            key={title}
+            type="button"
+            aria-label={`Show map ${index + 1} of ${count}: ${title}`}
+            aria-current={index === activeIndex ? 'true' : undefined}
+            onClick={() => setActiveIndex(index)}
+            className={controlClass}
+          >
+            <span aria-hidden="true" className={`rounded-full border border-accent-dark ${index === activeIndex ? 'size-3 bg-accent-dark' : 'size-2.5 bg-paper'}`} />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 const scenes = [
   { title: 'A picnic at Molos', detail: 'Friends meet on the grass to unwind and spend time together.' },
   { title: 'What gets left behind', detail: 'Someone drops litter. The group leaves without clearing the picnic spot.' },
@@ -111,7 +225,7 @@ function MolosWasteCaseStudy({ project }) {
         team="Three students"
         showCover={false}
       >
-        For CIS 445 at Cyprus University of Technology, I designed our early project artefacts,
+        For a university project, my team and I designed early project artefacts,
         including the Molos 2050 vision and stakeholder map. During fieldwork, I took notes and
         rotated interview roles with my teammates.
       </CaseHero>
@@ -162,25 +276,18 @@ function MolosWasteCaseStudy({ project }) {
           ))}
         </ul>
         <p className="mt-6 max-w-2xl type-body">
-          On 8 October, we photographed cigarette butts and other litter on the grass beside a
-          path. We also documented what had been put in the recycling bins. The two photos show
-          what we looked for when we compared conditions across visits.
+          Across three October visits, we photographed litter on the lawns and checked the recycling bins.
+          Revisiting the same areas helped us compare conditions from one visit to the next.
         </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <ResearchFigure
-            src={litterOnGrass}
-            alt="Cigarette butts and small pieces of litter in the grass beside a path at Molos."
-            width={960}
-            height={707}
-            caption="Cigarette butts on the lawn, photographed on 8 October 2026."
-          />
-          <ResearchFigure
-            src={recyclingBins}
-            alt="Three recycling compartments at Molos with visible waste inside."
-            width={883}
-            height={631}
-            caption="Recycling bins documented during the same field visit."
-          />
+        <div className="mt-6 space-y-6">
+          {fieldworkPhotos.map(({ date, dateTime, photos }) => (
+            <div key={dateTime}>
+              <h3 className="type-compact-subsection"><time dateTime={dateTime}>{date}</time></h3>
+              <div className="mt-3 grid gap-6 md:grid-cols-2">
+                {photos.map((photo) => <ResearchFigure key={photo.src} {...photo} />)}
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -189,27 +296,7 @@ function MolosWasteCaseStudy({ project }) {
         <p className="mt-4 max-w-2xl type-body">
           We used five empathy maps to compare what people said, thought, did and felt about Molos.
         </p>
-        <div className="mt-6 max-w-3xl space-y-3">
-          {empathyMaps.map(({ title, insight, entries }) => (
-            <details key={title} className="group rounded-panel border border-line bg-paper">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-panel p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark sm:px-6 [&::-webkit-details-marker]:hidden">
-                <span>
-                  <span className="block type-subsection">{title}</span>
-                  <span className="mt-1 block type-body">{insight}</span>
-                </span>
-                <span aria-hidden="true" className="shrink-0 text-accent-dark group-open:rotate-180">⌄</span>
-              </summary>
-              <dl className="grid gap-x-6 gap-y-4 border-t border-line px-4 py-5 sm:grid-cols-2 sm:px-6">
-                {entries.map(([label, detail]) => (
-                  <div key={label}>
-                    <dt className="font-semibold text-ink">{label}</dt>
-                    <dd className="mt-1 type-body">{detail}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-          ))}
-        </div>
+        <EmpathyMapCarousel />
         <p className="mt-6 max-w-2xl type-body">
           These perspectives helped us examine how Sunday crowds, bin placement and cleaning
           routines shape where and when litter builds up.
@@ -261,6 +348,9 @@ function MolosWasteCaseStudy({ project }) {
           <strong lang="el">Άλλαξε εσύ, πριν αλλάξουν όλα γύρω σου</strong>. The story makes the
           cleaner’s work visible and lets one friend model the behaviour we wanted viewers to try.
         </p>
+        <div className="mt-6 aspect-video w-full overflow-hidden rounded-panel border border-line bg-paper">
+          <ImagePlaceholder label="Storyboard image coming soon" />
+        </div>
         <ol className="mt-6 max-w-3xl list-decimal space-y-4 pl-6 marker:font-semibold marker:text-accent-dark">
           {scenes.map(({ title, detail }) => (
             <li key={title} className="pl-2 type-body">
@@ -274,6 +364,24 @@ function MolosWasteCaseStudy({ project }) {
           visitors do before leaving would need to be tested.
         </p>
       </Section>
+
+      <Section background="muted" spacing="chapter" animate={false}>
+        <SectionTitle title="Final video" />
+        <p className="mt-4 max-w-2xl type-body">
+          We’re turning the five-scene storyboard into a short video about leaving Molos’s lawns
+          clean. It follows a group of friends on a picnic and shows what they can do before leaving.
+        </p>
+        <div className="mt-6 grid aspect-video w-full place-items-center overflow-hidden rounded-panel border border-line bg-paper">
+          <p className="type-caption">Video coming soon</p>
+        </div>
+      </Section>
+
+      <ReflectionSection
+        challenges="The challenge was turning a broad issue involving bin placement, visitor habits and municipal cleaning into one clear message."
+        learned="The fieldwork showed how the same park could feel clean to a first-time visitor and mean a heavier workload for cleaning staff on busy Sundays. That helped us focus the story on what people could do before leaving the lawn."
+        improve="Once the video is ready, I’d show it to people who use the lawns and ask what action they took away from the story."
+        compactSpacing
+      />
     </>
   )
 }
