@@ -32,6 +32,18 @@ export const experience = [
     ],
     achievements: [],
   },
+  {
+    id: 'environmental-vr-workshop',
+    title: 'Workshop: Co-designing VR Scenarios for Environmental Issues',
+    role: 'Workshop participant',
+    dates: '10 October 2026',
+    sortDate: '2026-10',
+    responsibilities: [
+      'Worked with my team to review a VR scenario about forest fires and proposed changes to make the characters more believable and the experience more immersive.',
+      'Co-created a revised storyboard with AI-assisted visuals, proposing sound cues and a rewind scene to show how a character could have acted differently.',
+    ],
+    achievements: [],
+  },
 ]
 
 export const education = [

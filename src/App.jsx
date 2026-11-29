@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useRoutes } from 'react-router-dom'
+import { matchPath, Navigate, useLocation, useRoutes } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import CaseStudy from './pages/CaseStudy'
 import About from './pages/About'
 import { pageTransition } from './lib/motion'
+import { isProjectVisible } from './data/projectVisibility'
 
 const routes = [
   { path: '/', element: <Home /> },
@@ -40,6 +41,11 @@ function App() {
   // landing on Home. This redirects instantly instead.
   if (location.pathname === '/resume' || location.pathname === '/contact') {
     return <Navigate to="/#contact" replace />
+  }
+
+  const projectRoute = matchPath('/projects/:slug', location.pathname)
+  if (projectRoute && !isProjectVisible(projectRoute.params.slug)) {
+    return <Navigate to="/#work" replace />
   }
 
   return (

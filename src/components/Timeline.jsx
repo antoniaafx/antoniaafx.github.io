@@ -21,8 +21,8 @@ function Timeline({ items = [], markerColor = 'bg-ink-muted' }) {
             </span>
             {index < items.length - 1 && <span className="mt-2 w-px flex-1 bg-line" aria-hidden="true" />}
           </div>
-          <div className="flex-1 pb-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <div className="min-w-0 flex-1 pb-2">
+            <div className="grid items-baseline gap-x-4 gap-y-1 md:grid-cols-[minmax(0,1fr)_auto]">
               <h3 className="type-subsection">{item.label}</h3>
               {item.meta && (
                 <span className="type-label">{item.meta}</span>
