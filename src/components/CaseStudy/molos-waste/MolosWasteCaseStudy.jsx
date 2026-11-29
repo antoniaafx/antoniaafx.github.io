@@ -20,10 +20,57 @@ const icebergLayers = [
   { title: 'Mental models', detail: 'Many people saw cleanliness as a shared responsibility. One interviewee noted that seeing litter already on the ground can make leaving more feel acceptable.' },
 ]
 
-const perspectives = [
-  { title: 'Frequent visitors', detail: 'They noticed when litter built up and where bins were hard to find. Occasional visitors often described Molos as clean and welcoming.' },
-  { title: 'People who gather on the lawns', detail: 'The grass mattered as a place to rest, have a picnic or meet friends. For some visitors, Sunday gatherings were part of their weekly routine.' },
-  { title: 'Cleaning staff and the municipality', detail: 'Our municipal visit confirmed that cleaning took place daily. Staff described a heavier workload on Sunday afternoons and gave out bags to help visitors collect their rubbish.' },
+const empathyMaps = [
+  {
+    title: 'Residents and frequent visitors',
+    insight: 'Easy-to-find bins support people who already take responsibility for their rubbish.',
+    entries: [
+      ['Say', 'Molos is usually clean. Crowds bring more litter.'],
+      ['Think', 'Everyone shares responsibility for keeping the park clean.'],
+      ['Do', 'Carry their rubbish until they find a bin. Some also pick up litter left by others.'],
+      ['Feel', 'Care about the park and worry about litter on the lawns and rocks.'],
+    ],
+  },
+  {
+    title: 'Tourists and occasional visitors',
+    insight: 'A clean, shaded waterfront makes a good first impression. One visitor wanted bins closer to benches.',
+    entries: [
+      ['Say', 'The park is attractive and clean. Some found the existing bins sufficient.'],
+      ['Think', 'Cleanliness reflects well on the area, and bin placement makes a difference.'],
+      ['Do', 'Use bins, enjoy the waterfront and spend time with other visitors.'],
+      ['Feel', 'Enjoy the waterfront and its shade.'],
+    ],
+  },
+  {
+    title: 'Migrant visitors',
+    insight: 'For one interviewee, the lawns made Molos a regular Sunday meeting place with friends.',
+    entries: [
+      ['Say', 'Molos is a good place to relax and meet friends. One visitor wanted more grassy areas.'],
+      ['Think', 'The lawns give everyone a place to gather.'],
+      ['Do', 'Meet friends and picnic on the grass. One visitor reported getting rubbish bags from the cleaning crew.'],
+      ['Feel', 'Enjoy spending their day off by the sea and appreciate a clean park.'],
+    ],
+  },
+  {
+    title: 'Local workers and professionals',
+    insight: 'People working in different parts of Molos had contrasting views of how clean it was.',
+    entries: [
+      ['Say', 'One restaurant worker called for more cleaning staff. A performer rated cleanliness highly.'],
+      ['Think', 'Visitor behaviour affects cleanliness, and businesses can help.'],
+      ['Do', 'See Molos at different times. One business joined environmental activities.'],
+      ['Feel', 'Value the park and differ in how satisfied they are with its upkeep.'],
+    ],
+  },
+  {
+    title: 'Municipal cleaning staff',
+    insight: 'Sunday afternoons bring a heavier workload. Staff distribute bags to help visitors collect their rubbish.',
+    entries: [
+      ['Say', 'More rubbish accumulates on Sunday afternoons. Private crews also help with cleaning.'],
+      ['Think', 'Busier periods call for more cleaning, and additional bins could help.'],
+      ['Do', 'Clean in shifts, empty bins and give out bags when the lawns are busy.'],
+      ['Feel', 'Take responsibility for the space and value seeing people enjoy it.'],
+    ],
+  },
 ]
 
 const scenes = [
@@ -138,20 +185,35 @@ function MolosWasteCaseStudy({ project }) {
       </Section>
 
       <Section background="muted" spacing="chapter" animate={false}>
-        <SectionTitle title="What the litter revealed" />
+        <SectionTitle title="Empathy maps" />
         <p className="mt-4 max-w-2xl type-body">
-          A positive impression of Molos could coexist with recurring litter in specific places.
-          We used empathy maps to compare what people said, did and valued about Molos, and to
-          understand why their experiences differed.
+          We used five empathy maps to compare what people said, thought, did and felt about Molos.
         </p>
-        <ul className="mt-6 grid gap-6 md:grid-cols-3">
-          {perspectives.map(({ title, detail }) => (
-            <li key={title}>
-              <h3 className="type-subsection">{title}</h3>
-              <p className="mt-2 type-body">{detail}</p>
-            </li>
+        <div className="mt-6 max-w-3xl space-y-3">
+          {empathyMaps.map(({ title, insight, entries }) => (
+            <details key={title} className="group rounded-panel border border-line bg-paper">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-panel p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark sm:px-6 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span className="block type-subsection">{title}</span>
+                  <span className="mt-1 block type-body">{insight}</span>
+                </span>
+                <span aria-hidden="true" className="shrink-0 text-accent-dark group-open:rotate-180">⌄</span>
+              </summary>
+              <dl className="grid gap-x-6 gap-y-4 border-t border-line px-4 py-5 sm:grid-cols-2 sm:px-6">
+                {entries.map(([label, detail]) => (
+                  <div key={label}>
+                    <dt className="font-semibold text-ink">{label}</dt>
+                    <dd className="mt-1 type-body">{detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           ))}
-        </ul>
+        </div>
+        <p className="mt-6 max-w-2xl type-body">
+          These perspectives helped us examine how Sunday crowds, bin placement and cleaning
+          routines shape where and when litter builds up.
+        </p>
       </Section>
 
       <Section spacing="chapter" animate={false}>
