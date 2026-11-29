@@ -1,6 +1,10 @@
 import BackToWorkLink from '../BackToWorkLink'
 import Section from '../../Section'
 import SectionTitle from '../../SectionTitle'
+import molos2050 from '../../../assets/images/projects/molos-waste/molos-2050.webp'
+import stakeholderMap from '../../../assets/images/projects/molos-waste/stakeholder-map.webp'
+import litterOnGrass from '../../../assets/images/projects/molos-waste/litter-on-grass.webp'
+import recyclingBins from '../../../assets/images/projects/molos-waste/recycling-bins.webp'
 
 const fieldwork = [
   { value: '5', label: 'Field visits' },
@@ -15,6 +19,12 @@ const icebergLayers = [
   { title: 'Mental models', detail: 'Many people saw cleanliness as a shared responsibility. One interviewee noted that seeing litter already on the ground can make leaving more feel acceptable.' },
 ]
 
+const perspectives = [
+  { title: 'Frequent visitors', detail: 'They noticed when litter built up and where bins were hard to find. Occasional visitors often described Molos as clean and welcoming.' },
+  { title: 'People who gather on the lawns', detail: 'The grass mattered as a place to rest, have a picnic or meet friends. For some visitors, Sunday gatherings were part of their weekly routine.' },
+  { title: 'Cleaning staff and the municipality', detail: 'Our municipal visit confirmed that cleaning took place daily. Staff described a heavier workload on Sunday afternoons and gave out bags to help visitors collect their rubbish.' },
+]
+
 const scenes = [
   { title: 'A picnic at Molos', detail: 'Friends meet on the grass to unwind and spend time together.' },
   { title: 'What gets left behind', detail: 'Someone drops litter. The group leaves without clearing the picnic spot.' },
@@ -22,6 +32,23 @@ const scenes = [
   { title: 'Small acts add up', detail: 'She imagines what Molos could look like if other visitors kept doing the same thing.' },
   { title: 'One person speaks up', detail: 'The story returns to the picnic. She asks her friends to pick up their litter before they leave.' },
 ]
+
+function ResearchFigure({ src, alt, width, height, caption }) {
+  return (
+    <figure>
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[4/3] w-full rounded-panel border border-line bg-paper object-contain"
+      />
+      <figcaption className="mt-2 type-caption">{caption}</figcaption>
+    </figure>
+  )
+}
 
 function MolosWasteCaseStudy({ project }) {
   return (
@@ -45,11 +72,41 @@ function MolosWasteCaseStudy({ project }) {
       </Section>
 
       <Section background="muted" spacing="chapter" animate={false}>
-        <SectionTitle title="Understanding how people use Molos" />
+        <SectionTitle title="Framing the challenge" />
         <p className="mt-4 max-w-2xl type-body">
-          Molos is a waterfront park where people walk, exercise and meet friends. We wanted to
-          understand where litter accumulated, what made disposal easier or harder, and how visitors
-          and cleaning staff understood their responsibilities.
+          Molos is a waterfront park where people walk, exercise and meet friends. We started by
+          imagining a Molos in 2050 with cleaner green spaces, more ways for visitors to take part
+          in caring for the park, and continued municipal support.
+        </p>
+        <p className="mt-4 max-w-2xl type-body">
+          We mapped 25 stakeholders, from visitors and cleaning crews to wildlife and the coastal
+          environment. Sorting them by who affects the site, who is affected, and who does both
+          helped us decide whose experience to seek out in the field.
+        </p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <ResearchFigure
+            src={molos2050}
+            alt="The group’s Molos 2050 vision board with notes on nature, social activity and municipal work."
+            width={1440}
+            height={810}
+            caption="Molos 2050, the team’s shared vision for the park."
+          />
+          <ResearchFigure
+            src={stakeholderMap}
+            alt="Three overlapping circles grouping stakeholders by whether they affect the site, are affected, or both."
+            width={1178}
+            height={851}
+            caption="The stakeholder map used to plan the fieldwork."
+          />
+        </div>
+      </Section>
+
+      <Section spacing="chapter" animate={false}>
+        <SectionTitle title="Research at the waterfront" />
+        <p className="mt-4 max-w-2xl type-body">
+          We visited on weekdays and weekends and used a shared interview guide in Greek and
+          English. We compared observations and photographs with accounts from people who use,
+          work in and maintain the park.
         </p>
         <ul className="mt-6 grid max-w-2xl grid-cols-3 gap-3 rounded-panel border border-line bg-paper p-4 sm:p-6">
           {fieldwork.map(({ value, label }) => (
@@ -60,16 +117,43 @@ function MolosWasteCaseStudy({ project }) {
           ))}
         </ul>
         <p className="mt-6 max-w-2xl type-body">
-          We photographed litter on weekdays and weekends and used a Greek and English interview
-          guide. We used empathy maps to compare perspectives from residents, visitors, local
-          workers and municipal staff.
+          We used empathy maps to compare what different groups said, did and valued about Molos.
         </p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <ResearchFigure
+            src={litterOnGrass}
+            alt="Cigarette butts and small pieces of litter in the grass beside a path at Molos."
+            width={960}
+            height={707}
+            caption="Cigarette butts on the lawn, photographed on 8 October 2026."
+          />
+          <ResearchFigure
+            src={recyclingBins}
+            alt="Three recycling compartments at Molos with visible waste inside."
+            width={883}
+            height={631}
+            caption="Recycling bins documented during the same field visit."
+          />
+        </div>
       </Section>
 
-      <Section spacing="chapter" animate={false}>
+      <Section background="muted" spacing="chapter" animate={false}>
         <SectionTitle title="What the litter revealed" />
         <p className="mt-4 max-w-2xl type-body">
-          The Iceberg Model helped us connect what we saw on the lawns with the conditions and
+          A positive impression of Molos could coexist with recurring litter in specific places.
+          The interviews helped us understand why people’s experiences differed.
+        </p>
+        <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          {perspectives.map(({ title, detail }) => (
+            <li key={title}>
+              <h3 className="type-subsection">{title}</h3>
+              <p className="mt-2 type-body">{detail}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-8 type-subsection">Looking at the system</h3>
+        <p className="mt-2 max-w-2xl type-body">
+          We used the Iceberg Model to connect what we saw on the lawns with the conditions and
           habits that let litter build up.
         </p>
         <dl className="mt-6 max-w-3xl divide-y divide-line border-y border-line">
@@ -80,9 +164,14 @@ function MolosWasteCaseStudy({ project }) {
             </div>
           ))}
         </dl>
+        <p className="mt-6 max-w-2xl type-body">
+          Our causal map suggested a possible feedback loop. As litter accumulates, the cleaning
+          workload grows and visible litter can make leaving more feel normal. This helped us see
+          where infrastructure, municipal services and visitor behaviour could each make a difference.
+        </p>
       </Section>
 
-      <Section background="muted" spacing="chapter" animate={false}>
+      <Section spacing="chapter" animate={false}>
         <SectionTitle title="Choosing a behaviour the video could address" />
         <div className="mt-4 max-w-2xl space-y-4 type-body">
           <p>
@@ -91,14 +180,15 @@ function MolosWasteCaseStudy({ project }) {
             take your rubbish and cigarette butts with you.
           </p>
           <p>
-            The repeated litter on the lawns and interviews about personal responsibility pointed
-            us toward that moment. Better bin placement and clearer signs were opportunities for
-            the wider site, while the video could show what visitors can do at the end of a picnic.
+            We considered adding benches before deciding to focus on how visitors leave the lawns
+            they already use. The park’s value as a meeting place gave the video its starting point.
+            A familiar picnic could show how one person’s decision affects the cleaner and the
+            people who come next.
           </p>
         </div>
       </Section>
 
-      <Section spacing="chapter" animate={false}>
+      <Section background="muted" spacing="chapter" animate={false}>
         <SectionTitle title="From fieldwork to storyboard" />
         <p className="mt-4 max-w-2xl type-body">
           We developed a five-scene storyboard and audiovisual script titled{' '}
