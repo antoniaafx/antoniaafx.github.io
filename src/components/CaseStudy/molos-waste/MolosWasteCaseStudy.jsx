@@ -100,13 +100,13 @@ function MolosWasteCaseStudy({ project }) {
       </Section>
 
       <Section spacing="chapter" animate={false}>
-        <SectionTitle title="Research at the waterfront" />
+        <SectionTitle title="Research at Molos" />
         <p className="mt-4 max-w-2xl type-body">
           We visited on weekdays and weekends and used a shared interview guide in Greek and
           English. We compared observations and photographs with accounts from people who use,
           work in and maintain the park.
         </p>
-        <ul className="mt-6 grid max-w-2xl grid-cols-3 gap-3 rounded-panel border border-line bg-paper p-4 sm:p-6">
+        <ul className="mt-6 grid max-w-2xl grid-cols-3 gap-3 rounded-panel border border-line bg-paper p-4 text-center sm:p-6">
           {fieldwork.map(({ value, label }) => (
             <li key={label}>
               <strong className="block type-subsection">{value}</strong>
@@ -115,7 +115,9 @@ function MolosWasteCaseStudy({ project }) {
           ))}
         </ul>
         <p className="mt-6 max-w-2xl type-body">
-          We used empathy maps to compare what different groups said, did and valued about Molos.
+          On 8 October, we photographed cigarette butts and other litter on the grass beside a
+          path. We also documented what had been put in the recycling bins. The two photos show
+          what we looked for when we compared conditions across visits.
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <ResearchFigure
@@ -139,7 +141,8 @@ function MolosWasteCaseStudy({ project }) {
         <SectionTitle title="What the litter revealed" />
         <p className="mt-4 max-w-2xl type-body">
           A positive impression of Molos could coexist with recurring litter in specific places.
-          The interviews helped us understand why people’s experiences differed.
+          We used empathy maps to compare what people said, did and valued about Molos, and to
+          understand why their experiences differed.
         </p>
         <ul className="mt-6 grid gap-6 md:grid-cols-3">
           {perspectives.map(({ title, detail }) => (
