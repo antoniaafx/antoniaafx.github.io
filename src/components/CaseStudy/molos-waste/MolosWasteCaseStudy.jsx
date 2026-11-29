@@ -1,4 +1,5 @@
 import BackToWorkLink from '../BackToWorkLink'
+import CaseHero from '../CaseHero'
 import Section from '../../Section'
 import SectionTitle from '../../SectionTitle'
 import molos2050 from '../../../assets/images/projects/molos-waste/molos-2050.webp'
@@ -54,22 +55,19 @@ function MolosWasteCaseStudy({ project }) {
   return (
     <>
       <BackToWorkLink />
-      <Section spacing="caseHero" animate={false}>
-        <SectionTitle
-          as="h1"
-          titleStyle="type-page-title"
-          title={project.title}
-          subtitle={project.description}
-        />
-        <p className="mt-5 type-body">
-          CIS 445 · Group project at Cyprus University of Technology · Autumn 2026
-        </p>
-        <p className="mt-4 max-w-2xl type-body">
-          <strong>My contribution.</strong> I designed our early project artefacts, including the
-          Molos 2050 vision and the stakeholder map. During fieldwork, I took notes and rotated
-          interview roles with my teammates.
-        </p>
-      </Section>
+      <CaseHero
+        title={project.title}
+        description={project.description}
+        role="Research and design"
+        focus="Environmental communication"
+        timeline="Autumn 2026"
+        team="Three students"
+        showCover={false}
+      >
+        For CIS 445 at Cyprus University of Technology, I designed our early project artefacts,
+        including the Molos 2050 vision and stakeholder map. During fieldwork, I took notes and
+        rotated interview roles with my teammates.
+      </CaseHero>
 
       <Section background="muted" spacing="chapter" animate={false}>
         <SectionTitle title="Framing the challenge" />
@@ -151,8 +149,11 @@ function MolosWasteCaseStudy({ project }) {
             </li>
           ))}
         </ul>
-        <h3 className="mt-8 type-subsection">Looking at the system</h3>
-        <p className="mt-2 max-w-2xl type-body">
+      </Section>
+
+      <Section spacing="chapter" animate={false}>
+        <SectionTitle title="Looking at the system" />
+        <p className="mt-4 max-w-2xl type-body">
           We used the Iceberg Model to connect what we saw on the lawns with the conditions and
           habits that let litter build up.
         </p>
@@ -171,7 +172,7 @@ function MolosWasteCaseStudy({ project }) {
         </p>
       </Section>
 
-      <Section spacing="chapter" animate={false}>
+      <Section background="muted" spacing="chapter" animate={false}>
         <SectionTitle title="Choosing a behaviour the video could address" />
         <div className="mt-4 max-w-2xl space-y-4 type-body">
           <p>
@@ -188,7 +189,7 @@ function MolosWasteCaseStudy({ project }) {
         </div>
       </Section>
 
-      <Section background="muted" spacing="chapter" animate={false}>
+      <Section spacing="chapter" animate={false}>
         <SectionTitle title="From fieldwork to storyboard" />
         <p className="mt-4 max-w-2xl type-body">
           We developed a five-scene storyboard and audiovisual script titled{' '}

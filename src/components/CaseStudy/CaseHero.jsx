@@ -18,11 +18,15 @@ function CaseHero({
   title,
   description,
   role,
+  focus,
   timeline,
   tools = [],
+  team,
   responsibilities,
   heroImage,
   coverAspect = 'aspect-video',
+  showCover = true,
+  children,
 }) {
   const shouldReduceMotion = useReducedMotion()
   const containerMotion = shouldReduceMotion
@@ -49,6 +53,12 @@ function CaseHero({
               <dd className="mt-1 type-metadata-value">{role}</dd>
             </div>
           )}
+          {focus && (
+            <div>
+              <dt className="type-label">Focus</dt>
+              <dd className="mt-1 type-metadata-value">{focus}</dd>
+            </div>
+          )}
           {timeline && (
             <div>
               <dt className="type-label">Timeline</dt>
@@ -61,6 +71,12 @@ function CaseHero({
               <dd className="mt-1 type-metadata-value">{tools.join(' · ')}</dd>
             </div>
           )}
+          {team && (
+            <div>
+              <dt className="type-label">Team</dt>
+              <dd className="mt-1 type-metadata-value">{team}</dd>
+            </div>
+          )}
           {responsibilities && (
             <div>
               <dt className="type-label">Responsibilities</dt>
@@ -69,18 +85,26 @@ function CaseHero({
           )}
         </motion.dl>
 
-        <motion.div
-          {...itemMotion}
-          className="mt-10 overflow-hidden rounded-panel border border-line bg-paper-muted shadow-lifted"
-        >
-          <div className={coverAspect}>
-            {heroImage ? (
-              <img src={heroImage} alt={title} className="h-full w-full object-cover" />
-            ) : (
-              <ImagePlaceholder label="Hero image coming soon" />
-            )}
-          </div>
-        </motion.div>
+        {children && (
+          <motion.p {...itemMotion} className="mt-4 max-w-2xl type-body">
+            {children}
+          </motion.p>
+        )}
+
+        {showCover && (
+          <motion.div
+            {...itemMotion}
+            className="mt-10 overflow-hidden rounded-panel border border-line bg-paper-muted shadow-lifted"
+          >
+            <div className={coverAspect}>
+              {heroImage ? (
+                <img src={heroImage} alt={title} className="h-full w-full object-cover" />
+              ) : (
+                <ImagePlaceholder label="Hero image coming soon" />
+              )}
+            </div>
+          </motion.div>
+        )}
       </motion.div>
     </Section>
   )

@@ -4,9 +4,7 @@ import { fadeInUp, staggerContainer } from '../../../lib/motion'
 import { hero } from '../../../data/virtualCoach'
 
 // Same mount-triggered stagger CaseHero uses (this is the first thing
-// visible on load, not scrolled into) — a custom hero rather than reusing
-// CaseHero itself, because this project needs a Team field CaseHero has no
-// slot for. The hero image itself now follows CaseHero's own image-block
+// visible on load, not scrolled into). The hero image follows CaseHero's image-block
 // recipe (rounded-panel/border-line/shadow-lifted, full container width)
 // instead of a separate treatment — `hero.image` is a single finished
 // three-phone composite, not a live screenshot, so there's no portrait-vs-
