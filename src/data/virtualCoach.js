@@ -162,7 +162,7 @@ export const screens = {
 export const hero = {
   title: 'Virtual Coach',
   subtitle: 'Turning nutrition education into an interactive learning journey.',
-  role: 'Project Lead & Lead UX/UI Designer',
+  role: 'Lead UX/UI Designer',
   focus: 'UX/UI Design · UX Research · Gamification',
   tools: 'Figma · FigJam · Genially · Google Forms',
   team: '4 students',
@@ -180,7 +180,7 @@ export const hero = {
 export const context = {
   intro: [
     'Virtual Coach began as a four-person university project exploring how interactive technology and gamification could make nutrition education easier to understand and more engaging.',
-    'I served as Project Lead and Lead UX/UI Designer, leading the interface design and contributing extensively across research, user flows, prototyping, gamification, educational content, testing and evaluation.',
+    'I served as Lead UX/UI Designer, leading the interface design and contributing extensively across research, user flows, prototyping, gamification, educational content, testing and evaluation.',
     "After completing the academic project, I independently returned to the concept and redesigned the interface to apply what I'd learned since.",
   ],
   // 6 → 3: "Original context", "Team" and "My role" are dropped — the
@@ -377,10 +377,10 @@ export const coachV = {
 export const motivation = {
   intro: 'Four mechanisms work together to keep the learning experience motivating.',
   drivers: [
-    { label: 'Consistency', title: 'Daily streak', body: 'Encourages users to return.' },
-    { label: 'Progress', title: 'Levels + XP', body: 'Makes advancement visible.' },
-    { label: 'Mastery', title: 'Achievements', body: 'Rewards specific accomplishments.' },
-    { label: 'Challenge', title: 'Boss Battles', body: 'Turns assessment into a milestone.' },
+    { label: 'Consistency', title: 'Daily streak', body: 'Encourages learners to build a consistent routine by returning each day to keep their streak going.' },
+    { label: 'Progress', title: 'Levels + XP', body: 'Makes progress visible as learners complete lessons, earn XP, and advance through levels.' },
+    { label: 'Mastery', title: 'Achievements', body: 'Recognises mastery with badges for specific accomplishments.' },
+    { label: 'Challenge', title: 'Boss Battles', body: 'Adds a final challenge that turns assessment into a milestone.' },
   ],
   achievementsExamples: [
     'Protein Master',
@@ -420,8 +420,7 @@ export const beyondLesson = {
     { label: 'Recipes', body: 'Turns nutrition guidance into practical meal inspiration.' },
     {
       label: 'Habit Tracker',
-      category: 'Everyday behaviour',
-      body: 'Extends learning into practical nutrition habits and personal goals.',
+      body: 'Helps learners turn nutrition lessons into everyday habits by setting personal goals and tracking their progress.',
     },
   ],
 }
@@ -438,9 +437,8 @@ export const beyondLesson = {
 // reads as a short feature description rather than a paragraph next to a
 // much shorter Habit Tracker one.
 export const social = {
-  category: 'Social motivation',
   title: 'Leaderboard',
-  intro: 'Explores optional competition through friends, shared progress and rankings.',
+  intro: 'Lets learners compare their progress with friends and use rankings as an optional way to stay motivated.',
 }
 
 export const testing = {

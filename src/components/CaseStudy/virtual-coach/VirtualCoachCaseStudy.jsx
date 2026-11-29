@@ -371,33 +371,36 @@ function BuildingProgression() {
               </li>
             ))}
           </ol>
-          <ol role="list" className="relative mt-6 space-y-3 before:absolute before:inset-y-4.5 before:left-4.5 before:w-px before:bg-line lg:sticky lg:top-32 lg:space-y-5 lg:before:inset-y-5 lg:before:left-5">
-            {learningSystem.levelsCallouts.map(({ text }, index) => {
-              const isActive = index === activeNote
+          <div className="mt-6 lg:sticky lg:top-32">
+            <h4 className="type-compact-subsection">How progress is shown</h4>
+            <ol role="list" className="relative mt-2 space-y-3 before:absolute before:inset-y-4.5 before:left-4.5 before:w-px before:bg-line lg:space-y-5 lg:before:inset-y-5 lg:before:left-5">
+              {learningSystem.levelsCallouts.map(({ text }, index) => {
+                const isActive = index === activeNote
 
-              return (
-                <li
-                  key={text}
-                  aria-current={isActive ? 'true' : undefined}
-                  className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`col-start-1 row-start-1 grid size-9 place-items-center rounded-full border type-button-sm transition-none lg:size-10 ${isActive ? 'border-accent bg-accent text-paper' : 'border-line bg-paper text-ink-muted'}`}
+                return (
+                  <li
+                    key={text}
+                    aria-current={isActive ? 'true' : undefined}
+                    className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4"
                   >
-                    {index + 1}
-                  </span>
-                  <span className={`col-start-2 row-start-1 ${isActive ? 'type-compact-subsection' : 'type-body'}`}>
-                    {text}
-                  </span>
-                  {/* Reserve space for both weights so wrapping never shifts the guide. */}
-                  <span aria-hidden="true" className={`invisible col-start-2 row-start-1 select-none ${isActive ? 'type-body' : 'type-compact-subsection'}`}>
-                    {text}
-                  </span>
-                </li>
-              )
-            })}
-          </ol>
+                    <span
+                      aria-hidden="true"
+                      className={`col-start-1 row-start-1 grid size-9 place-items-center rounded-full border type-button-sm transition-none lg:size-10 ${isActive ? 'border-accent bg-accent text-paper' : 'border-line bg-paper text-ink-muted'}`}
+                    >
+                      {index + 1}
+                    </span>
+                    <span className={`col-start-2 row-start-1 ${isActive ? 'type-compact-subsection' : 'type-body'}`}>
+                      {text}
+                    </span>
+                    {/* Reserve space for both weights so wrapping never shifts the guide. */}
+                    <span aria-hidden="true" className={`invisible col-start-2 row-start-1 select-none ${isActive ? 'type-body' : 'type-compact-subsection'}`}>
+                      {text}
+                    </span>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
         </div>
       </div>
     </div>
@@ -505,8 +508,7 @@ function MotivationMechanics() {
                     )}
                   </div>
                   <figcaption>
-                    <p className="type-label text-accent-dark">{driver.label}</p>
-                    <h4 className="mt-1 type-compact-subsection">{driver.title}</h4>
+                    <h4 className="type-compact-subsection">{driver.title}</h4>
                     <p className="mt-2 type-body">{driver.body}</p>
                     <div aria-hidden="true" className="mt-3 mr-6 hidden h-px bg-line lg:motion-safe:block" />
                     <MotivationProgress steps={steps} activeIndex={index} className="mt-3 flex gap-2 lg:motion-safe:hidden" />
@@ -751,18 +753,14 @@ function VirtualCoachCaseStudy() {
               <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
                 <PhoneScreen screen={screens.habits} size="md" />
                 <div>
-                  <p className="type-label">
-                    {beyondLesson.items[1].category}
-                  </p>
-                  <p className="mt-1 type-compact-subsection">{beyondLesson.items[1].label}</p>
+                  <p className="type-compact-subsection">{beyondLesson.items[1].label}</p>
                   <p className="mt-2 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
                 </div>
               </div>
               <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
                 <PhoneScreen screen={screens.leaderboard} size="md" />
                 <div>
-                  <p className="type-label">{social.category}</p>
-                  <p className="mt-1 type-compact-subsection">{social.title}</p>
+                  <p className="type-compact-subsection">{social.title}</p>
                   <p className="mt-2 max-w-3xs type-body">{social.intro}</p>
                 </div>
               </div>
