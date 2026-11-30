@@ -332,12 +332,6 @@ function MolosWasteCaseStudy({ project }) {
             behaviour we wanted to encourage was specific. Before leaving, check the grass and
             take your rubbish and cigarette butts with you.
           </p>
-          <p>
-            We considered adding benches before deciding to focus on how visitors leave the lawns
-            they already use. The park’s value as a meeting place gave the video its starting point.
-            A familiar picnic could show how one person’s decision affects the cleaner and the
-            people who come next.
-          </p>
         </div>
       </Section>
 
