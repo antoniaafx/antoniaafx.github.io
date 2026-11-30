@@ -86,98 +86,39 @@ function DotList({ items }) {
   )
 }
 
-// Five steps arranged in a circle (desktop/tablet) — this content is a
-// LOOP (Reward feeds back into the next level's Learn step), so a linear
-// Timeline is the wrong shape for it even in its own section. Positions
-// are plain trigonometry (no library): step
-// 0 at the top, evenly spaced clockwise. The circle and its connectors are
-// aria-hidden — decorative — while the step labels themselves are real,
-// readable text at every breakpoint, and a single caption below (not
-// hidden) states the loop-back relationship in words for anyone who can't
-// see or infer it from the shape. Mobile drops the circle for a vertical
-// numbered sequence with an explicit "loops back" marker at the end,
-// rather than shrinking the circle to the point of being unreadable.
 function LearningLoopDiagram({ steps }) {
-  const n = steps.length
-  const radius = 38
-  const angleOf = (index) => (index / n) * 2 * Math.PI - Math.PI / 2
-
-  // Five real SVG arcs, not five CSS triangles positioned near a separate
-  // CSS circle — the previous version computed each arrowhead's midpoint
-  // angle and rotation independently of the circle it was meant to sit
-  // on, which is exactly why the triangles read as floating nearby
-  // instead of belonging to the connector. Each arc runs on the SAME
-  // r=34 circle the visual guide traces (34 = 50 - 16, matching the old
-  // `inset-[16%]` circle exactly, so "circle diameter" is unchanged),
-  // with `marker-end` carrying the arrowhead. SVG computes the marker's
-  // tangent/rotation itself (`orient="auto"`) from the path's own
-  // direction at that endpoint — no manual trig for rotation, only for
-  // the endpoints themselves.
-  //
-  // `angularPad`: an earlier version ran each arc from node i's own angle
-  // to node i+1's exactly, with zero gap — visually that put the
-  // arrowhead's tip right at the next node's own angular position, close
-  // enough to its radius-38 card to read as touching/overlapping it
-  // instead of pointing at it from a clear distance. Trimming each arc's
-  // start/end by this padding (in radians) pulls both ends in from the
-  // node badges on either side of it, so every arrow now has visible
-  // clearance from the card it starts near and terminates before the
-  // card it points to, rather than running edge-to-edge underneath both.
+  const cardWidth = 28
+  const cardHeight = 14
   const arcRadius = 34
-  const angularPad = 0.22
-  const pointAt = (angle) => ({ x: 50 + arcRadius * Math.cos(angle), y: 50 + arcRadius * Math.sin(angle) })
-  const arcs = steps.map((_, index) => {
-    const start = pointAt(angleOf(index) + angularPad)
-    const end = pointAt(angleOf(index + 1) - angularPad)
-    return {
-      key: `${index}`,
-      d: `M ${start.x} ${start.y} A ${arcRadius} ${arcRadius} 0 0 1 ${end.x} ${end.y}`,
-    }
+  const pointAt = (angle, radius) => ({
+    x: 50 + radius * Math.cos(angle),
+    y: 50 + radius * Math.sin(angle),
   })
+  const nodes = steps.map((step, index) => {
+    const angle = (index / steps.length) * 2 * Math.PI - Math.PI / 2
+    return { ...step, angle, ...pointAt(angle, 37) }
+  })
+
+  // Trim each arc against its cards in SVG coordinates so the clearance scales with the diagram.
+  function outsideCard(node, direction) {
+    let angle = node.angle
+    while (true) {
+      const point = pointAt(angle, arcRadius)
+      if (Math.abs(point.x - node.x) > cardWidth / 2 + 2.5 ||
+          Math.abs(point.y - node.y) > cardHeight / 2 + 2.5) return point
+      angle += direction * 0.01
+    }
+  }
 
   return (
     <div>
-      {/* max-w-xs/md:max-w-sm → max-w-sm/md:max-w-md (320→384px,
-          384→448px — a ~20% increase at each step) and node width
-          w-24/md:w-28 → w-28/md:w-32 (96→112px, 112→128px, ~17%): this
-          is a genuine UX/product model, not a decorative aside, and it
-          was reading as a small graphic in a wide `Container size="wide"`
-          column. sm:block-only, so mobile (the separate numbered-list
-          treatment below) is completely unaffected by either change.
-          The SVG below replaces the old CSS dashed-circle guide entirely
-          — the five arcs it draws already trace that same circle, so a
-          separate circle underneath would just double the same line.
-          The step numbers and the caption below still carry the real,
-          accessible sequence/loop information — the SVG itself, like the
-          "↻" glyph, is aria-hidden. */}
-      <ol className="relative mx-auto hidden aspect-square max-w-sm list-none sm:block md:max-w-md">
-        {/* The dashed arc stays thin/muted (stroke-only, text-ink-muted/60,
-            unchanged), but the arrowhead is a SEPARATE, more-defined
-            element on top of it: its own `fill-ink` (full-strength ink,
-            not the muted/60% the arc uses) so direction reads at a
-            glance without thickening the connector line itself.
-            `orient="auto"` still derives the arrowhead's rotation from
-            the path's own tangent at that endpoint — it sits on the arc,
-            not floating near it.
-            `markerUnits="userSpaceOnUse"`: SVG markers default to
-            `markerUnits="strokeWidth"`, meaning `markerWidth`/
-            `markerHeight` are silently multiplied by the STROKE WIDTH of
-            the path using them — confirmed live (`marker.markerUnits`
-            read back as the strokeWidth default). With `strokeWidth
-            ="0.85"`, a `markerWidth` of 5 was actually rendering at
-            5 × 0.85 ≈ 4.25 user units, ~15% smaller than intended and
-            exactly the kind of quiet shrink that reads as "still hard to
-            see" without any single value looking obviously wrong.
-            `userSpaceOnUse` makes `markerWidth`/`markerHeight` absolute
-            units in the SVG's own 0–100 coordinate space instead — fully
-            decoupled from the connector's stroke width, so the arrowhead
-            can be sized for visibility on its own terms. */}
+      <ol role="list" className="relative mx-auto aspect-square max-w-sm list-none md:max-w-md">
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
           <defs>
             <marker
               id="loop-arrowhead"
               viewBox="0 0 8 8"
-              refX="6.3"
+              refX="8"
               refY="4"
               markerWidth="5.5"
               markerHeight="5.5"
@@ -187,68 +128,47 @@ function LearningLoopDiagram({ steps }) {
               <path d="M0,0 L8,4 L0,8 Z" className="fill-ink" />
             </marker>
           </defs>
-          {arcs.map((arc) => (
-            <path
-              key={arc.key}
-              d={arc.d}
-              fill="none"
-              className="stroke-ink-muted/60"
-              strokeWidth="0.85"
-              strokeDasharray="2 2"
-              strokeLinecap="round"
-              markerEnd="url(#loop-arrowhead)"
-            />
-          ))}
+          {nodes.map((node, index) => {
+            const start = outsideCard(node, 1)
+            const end = outsideCard(nodes[(index + 1) % nodes.length], -1)
+            return (
+              <path
+                key={node.label}
+                d={`M ${start.x} ${start.y} A ${arcRadius} ${arcRadius} 0 0 1 ${end.x} ${end.y}`}
+                fill="none"
+                className="stroke-ink-muted/60"
+                strokeWidth="0.85"
+                strokeDasharray="2 2"
+                strokeLinecap="round"
+                markerEnd="url(#loop-arrowhead)"
+              />
+            )
+          })}
         </svg>
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[6%] -translate-x-1/2 type-body">
-          ↻
-        </div>
-        {steps.map((step, index) => {
-          const angle = angleOf(index)
-          const left = 50 + radius * Math.cos(angle)
-          const top = 50 + radius * Math.sin(angle)
-          return (
-            <li
-              key={step.label}
-              className="absolute w-28 -translate-x-1/2 -translate-y-1/2 text-center md:w-32"
-              style={{ left: `${left}%`, top: `${top}%` }}
-            >
-              <div className="rounded-control border border-line bg-paper px-2.5 py-2 shadow-soft">
-                <span className="type-label text-accent-dark">{index + 1}</span>
-                <p className="mt-0.5 type-compact-subsection">{step.label}</p>
-              </div>
-            </li>
-          )
-        })}
-      </ol>
-
-      <ol className="max-w-md list-none space-y-0 sm:hidden">
-        {steps.map((step, index) => (
-          <li key={step.label} className="flex gap-4">
-            <div className="flex flex-col items-center">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent type-label text-paper">
-                {index + 1}
-              </span>
-              {index < n - 1 && <span aria-hidden="true" className="mt-1 w-px flex-1 bg-line" />}
-            </div>
-            <div className="pb-6">
-              <p className="type-compact-subsection">{step.label}</p>
-              <p className="mt-2 type-body">{step.description}</p>
-            </div>
+        {nodes.map(({ label, x, y }) => (
+          <li
+            key={label}
+            className="absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-control border border-line bg-paper px-1 text-center type-compact-subsection shadow-soft"
+            style={{ left: `${x}%`, top: `${y}%`, width: `${cardWidth}%`, height: `${cardHeight}%` }}
+          >
+            {label}
           </li>
         ))}
       </ol>
 
-      {/* mt-4 → mt-3 sm:mt-2.5, and centred/width-matched to the circle
-          at sm+ (was a plain left-aligned paragraph spanning the full
-          `wide` column regardless of the circle's own width above it —
-          reading as an unrelated footnote rather than part of the model
-          it's describing). Mobile keeps its original left-aligned
-          treatment, matching the numbered list above it. */}
       <p className="mt-4 type-caption sm:mx-auto sm:mt-2.5 sm:max-w-sm sm:text-center md:max-w-md">
         <span aria-hidden="true">↻ </span>
         Reward leads back into the next level's Learn step.
       </p>
+
+      <dl className="mt-4 space-y-4 sm:hidden">
+        {steps.map(({ label, description }) => (
+          <div key={label}>
+            <dt className="type-compact-subsection">{label}</dt>
+            <dd className="mt-2 type-body">{description}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
