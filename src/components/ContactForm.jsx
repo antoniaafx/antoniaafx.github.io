@@ -1,14 +1,7 @@
 import { useId, useState } from 'react'
 import Button from './Button'
 
-// Formspree is the standard way a static site (no backend) gets real form
-// submissions emailed to an inbox. Sign up free at https://formspree.io,
-// create a form pointed at your address, and paste its ID (the part after
-// "/f/" in the URL Formspree gives you) in place of the placeholder below.
-// Formspree form IDs aren't secret — they're meant to sit in client-side
-// code — so there's no env-var indirection needed here, just this constant.
-const FORMSPREE_FORM_ID = 'YOUR_FORM_ID'
-const FORMSPREE_ENDPOINT = `https://formspree.io/f/${FORMSPREE_FORM_ID}`
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/myewqkql'
 const CONTACT_EMAIL = 'antoniaafxentiou@gmail.com'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -100,11 +93,6 @@ function messageFieldBorder(hasError, isFocused) {
   return 'border border-line/70'
 }
 
-// Fields, validation, submit states (idle/submitting/success/error) and a
-// hidden honeypot field for basic spam filtering — everything a working
-// contact form needs. The one thing this can't include is a live
-// Formspree form ID, since creating that account is a step only the site
-// owner can take; wired up and ready the moment that ID is dropped in.
 function ContactForm() {
   const nameId = useId()
   const emailId = useId()
@@ -193,7 +181,7 @@ function ContactForm() {
         aria-hidden="true"
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
-      <input type="hidden" name="_subject" value="New message from your portfolio" />
+      <input type="hidden" name="subject" value="New message from your portfolio" />
 
       <div>
         <label htmlFor={nameId} className="type-label">
