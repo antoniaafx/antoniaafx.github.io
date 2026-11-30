@@ -34,7 +34,7 @@ import {
 } from '../../../data/virtualCoach'
 
 // Section order (Hero → Where it started → The challenge → Understanding
-// the users → What the research told me → Mapping the experience →
+// the users → What the research told us → Mapping the experience →
 // Designing how users learn → Building progression → From lesson to
 // challenge → Meet Coach V → Testing the original prototype → Revisiting
 // Virtual Coach → What I'd test next →
@@ -564,7 +564,7 @@ function VirtualCoachCaseStudy() {
       </Section>
 
       <Section animate={false} background="muted" containerSize="content" spacing="chapter">
-        <SectionTitle title="What the research told me" subtitle={research.intro} />
+        <SectionTitle title="What the research told us" subtitle={research.intro} />
         <div className="mt-6 grid divide-y divide-line rounded-panel border border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {research.stats.map((stat) => (
             <div key={stat.value + stat.label} className="p-4 sm:p-5">
