@@ -652,21 +652,21 @@ function VirtualCoachCaseStudy() {
             <h3 className="type-subsection">{beyondLesson.heading}</h3>
             <p className="mt-2 max-w-2xl type-body">{beyondLesson.sectionIntro}</p>
 
-            <div className="mt-6 grid grid-cols-1 gap-y-6 min-[1152px]:grid-cols-[repeat(2,minmax(0,max-content))] min-[1152px]:items-start min-[1152px]:gap-x-16">
-              <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
-                <PhoneScreen screen={screens.habits} size="md" />
+            <div className="mt-6 grid gap-6 min-[1152px]:grid-cols-2">
+              <article className="flex flex-col items-start gap-4 rounded-panel border border-line bg-paper p-4 sm:flex-row sm:gap-6 sm:p-6">
+                <PhoneScreen screen={screens.habits} size="md" className="max-w-full shrink-0" />
                 <div>
-                  <p className="type-compact-subsection">{beyondLesson.items[1].label}</p>
+                  <h4 className="type-compact-subsection">{beyondLesson.items[1].label}</h4>
                   <p className="mt-2 max-w-3xs type-body">{beyondLesson.items[1].body}</p>
                 </div>
-              </div>
-              <div className="flex flex-col gap-y-4 sm:flex-row sm:items-start sm:gap-x-10">
-                <PhoneScreen screen={screens.leaderboard} size="md" />
+              </article>
+              <article className="flex flex-col items-start gap-4 rounded-panel border border-line bg-paper p-4 sm:flex-row sm:gap-6 sm:p-6">
+                <PhoneScreen screen={screens.leaderboard} size="md" className="max-w-full shrink-0" />
                 <div>
-                  <p className="type-compact-subsection">{social.title}</p>
+                  <h4 className="type-compact-subsection">{social.title}</h4>
                   <p className="mt-2 max-w-3xs type-body">{social.intro}</p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </Container>
