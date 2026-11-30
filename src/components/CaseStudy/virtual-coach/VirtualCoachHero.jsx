@@ -56,8 +56,7 @@ function VirtualCoachHero() {
         {/* Full container width, same as CaseHero's own image block — the
             composite is the hero's dominant visual, not a supporting
             device mockup. `aspect-[3/2]` matches the source image's real
-            ratio exactly (1536×1024), so object-cover never has to crop
-            into the three phones or the food styling around them. */}
+            ratio exactly (1536×1024), so the full three-phone composition stays visible. */}
         <motion.div
           {...itemMotion}
           className="mt-10 overflow-hidden rounded-panel border border-line bg-paper-muted shadow-lifted"

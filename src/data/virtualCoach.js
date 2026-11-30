@@ -37,7 +37,7 @@ import vcIntroduction from '../assets/images/projects/virtual-coach/introduction
 import vcOnboardingGoals from '../assets/images/projects/virtual-coach/introduction_4.png'
 import vcWelcome from '../assets/images/projects/virtual-coach/introduction_1.png'
 import vcSplash from '../assets/images/projects/virtual-coach/splash.png'
-import vcCard from '../assets/images/projects/virtual-coach/virtual-coach-card.png'
+import vcRedesignHero from '../assets/images/projects/virtual-coach/virtual-coach-redesign-hero.webp'
 import vcStoryboard from '../assets/images/projects/virtual-coach/Micro-Storyboard_ Virtual Coach.png'
 import vcNormal from '../assets/images/projects/virtual-coach/normal_vc.png?no-inline'
 import vcDetermined from '../assets/images/projects/virtual-coach/determined_vc.png?no-inline'
@@ -167,12 +167,8 @@ export const hero = {
   tools: 'Figma · FigJam · Genially · Google Forms',
   team: '4 students',
   attribution: 'My team built and evaluated the original prototype in Genially. I later redesigned the interface independently in Figma.',
-  // The finished three-phone composite (Profile/Achievements, daily
-  // streak, Levels) also used as the project-grid card cover (see
-  // projects.js) — one real pixel dimension (3:2), so its aspect-ratio
-  // box matches the source exactly with no cropping.
-  image: vcCard,
-  imageAlt: 'Virtual Coach nutrition app shown across achievements, daily streak, and learning levels screens',
+  image: vcRedesignHero,
+  imageAlt: 'Three redesigned Virtual Coach screens: Home on the left, Lessons in the centre, and Achievements on the right.',
   imageWidth: 1536,
   imageHeight: 1024,
 }

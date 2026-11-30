@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom'
 // below), not as a fixed per-card identity.
 //
 // The cover pairs an image and title with a short summary and project link.
-function ProjectCard({ id, title, description, problemStatement, heroImage }) {
+function ProjectCard({ id, title, description, problemStatement, heroImage, heroImageAlt = title }) {
   const summary = problemStatement || description
 
   return (
@@ -30,7 +30,7 @@ function ProjectCard({ id, title, description, problemStatement, heroImage }) {
         <div className="aspect-[3/2] overflow-hidden">
           <img
             src={heroImage}
-            alt={title}
+            alt={heroImageAlt}
             className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.035]"
           />
         </div>

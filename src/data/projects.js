@@ -25,7 +25,7 @@
 // publish more than the grid card.
 
 import kegAndBarrelHero from '../assets/images/projects/keg-and-barrel/hero.webp'
-import virtualCoachCard from '../assets/images/projects/virtual-coach/virtual-coach-card.png'
+import virtualCoachCard from '../assets/images/projects/virtual-coach/virtual-coach-redesign-card.webp'
 import estonia1944Cover from '../assets/images/projects/estonia-1944/cover.webp'
 
 const projects = [
@@ -61,6 +61,7 @@ const projects = [
       'A gamified nutrition-learning app exploring educational UX, gamification and user research — originally a four-person university project, later redesigned independently.',
     problemStatement: 'Turning nutrition education into an interactive learning journey.',
     heroImage: virtualCoachCard,
+    heroImageAlt: 'Three redesigned Virtual Coach screens: Home on the left, Lessons in the centre, and Achievements on the right.',
   },
   {
     id: 'molos-waste',
