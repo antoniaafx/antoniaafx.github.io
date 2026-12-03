@@ -188,11 +188,11 @@ function EmpathyMapCarousel() {
 }
 
 const scenes = [
-  { title: 'A picnic at Molos', detail: 'Friends meet on the grass to unwind and spend time together.' },
-  { title: 'What gets left behind', detail: 'Someone drops litter. The group leaves without clearing the picnic spot.' },
-  { title: 'Someone else picks it up', detail: 'One friend returns for something she forgot and sees a cleaner dealing with what they left behind.' },
-  { title: 'Small acts add up', detail: 'She imagines what Molos could look like if other visitors kept doing the same thing.' },
-  { title: 'One person speaks up', detail: 'The story returns to the picnic. She asks her friends to pick up their litter before they leave.' },
+  { title: 'Friends meet at a café', detail: 'Five friends meet at a sheltered café table near Molos. Outside, the pavement is wet, and the wind catches the edge of a napkin.' },
+  { title: 'A gust scatters the litter', detail: 'The friends leave a paper cup, a napkin and a yellow wrapper on the table. A gust blows them onto the pavement, and one friend stops when she hears the cup hit the ground.' },
+  { title: 'The cup reaches the next café', detail: 'A worker at the neighbouring café pauses to pick up the cup. The friend recognises it and sees the wrapper blow towards the shore.' },
+  { title: 'The wrapper reaches the waterfront', detail: 'The camera follows the wrapper to the edge of the promenade, then cuts to a gull near the shore. The friend looks out to sea and realises how far litter from their table can travel.' },
+  { title: 'One person speaks up', detail: 'She calls her friends back and picks up the napkin. They collect the litter from the pavement and put it in a bin. The closing message is “Before you leave, pick up your litter.”' },
 ]
 
 function ResearchFigure({ src, alt, width, height, caption }) {
@@ -338,9 +338,11 @@ function MolosWasteCaseStudy({ project }) {
       <Section spacing="chapter" animate={false}>
         <SectionTitle title="From fieldwork to storyboard" />
         <p className="mt-4 max-w-2xl type-body">
-          We developed a five-scene storyboard and audiovisual script titled{' '}
-          <strong lang="el">Άλλαξε εσύ, πριν αλλάξουν όλα γύρω σου</strong>. The story makes the
-          cleaner’s work visible and lets one friend model the behaviour we wanted viewers to try.
+          We developed a five-scene storyboard and an audiovisual script titled{' '}
+          <strong lang="el">Μια φωνή κάνει την αρχή</strong> (“One Voice Starts It”). We moved the
+          story from a picnic on the lawn to a sheltered café near Molos. Wind carries litter from
+          the table towards nearby businesses and the shore, showing who can be affected by what
+          visitors leave behind.
         </p>
         <div className="mt-6 aspect-video w-full overflow-hidden rounded-panel border border-line bg-paper">
           <ImagePlaceholder label="Storyboard image coming soon" />
@@ -357,17 +359,6 @@ function MolosWasteCaseStudy({ project }) {
           The storyboard and script are the documented outputs. Whether the message changes what
           visitors do before leaving would need to be tested.
         </p>
-      </Section>
-
-      <Section background="muted" spacing="chapter" animate={false}>
-        <SectionTitle title="Final video" />
-        <p className="mt-4 max-w-2xl type-body">
-          We’re turning the five-scene storyboard into a short video about leaving Molos’s lawns
-          clean. It follows a group of friends on a picnic and shows what they can do before leaving.
-        </p>
-        <div className="mt-6 grid aspect-video w-full place-items-center overflow-hidden rounded-panel border border-line bg-paper">
-          <p className="type-caption">Video coming soon</p>
-        </div>
       </Section>
 
       <ReflectionSection
